@@ -58,7 +58,7 @@ const fr = {
       { title: 'Nos sites', links: ['Madagascar', 'Burkina Faso'] },
       {
         title: 'Nos projets',
-        links: ['Conservation', 'Reboisement', 'Santé', 'Plantes aromatiques', 'Tous les projets'],
+        links: ['Conservation', 'Restauration', 'Santé', 'Plantes aromatiques', 'Tous les projets'],
       },
       { title: "S'engager", links: ['Particuliers', 'Stages et volontariat', 'Entreprises'] },
       { title: 'Ressources', links: ['Rapports et études', 'Galerie photos', 'Contact'] },
@@ -184,7 +184,7 @@ const fr = {
   madagascar: {
     title: 'Madagascar',
     description:
-      "L'Homme & l'Environnement est à l'origine de plusieurs zones protégées à Madagascar : 6 sites, d'une richesse exceptionnelle en espèces endémiques, gérés avec les communautés locales.",
+      "L'Homme & l'Environnement est à l'origine de plusieurs zones protégées à Madagascar : 5 sites, d'une richesse exceptionnelle en espèces endémiques, gérés avec les communautés locales.",
     hero: {
       titleStrong: 'Madagascar,',
       titleLight: "terre de vie et d'avenir.",
@@ -197,7 +197,7 @@ const fr = {
     stats: [
       {
         unit: 'ha',
-        text: 'protégés sur 6 sites, de la forêt humide aux mangroves.',
+        text: 'protégés sur 5 sites, de la forêt humide aux mangroves.',
         illustrationLabel: 'Surface protégée',
       },
       {
@@ -240,36 +240,123 @@ const fr = {
       field: 'Venir sur le terrain',
     },
   },
-  // Page pays Burkina Faso (maquette PaysBurkina). Chiffres dans src/data/chiffres.ts (BURKINA).
+  // Page Burkina Faso (corrections de l'ONG, décembre 2026). Chiffres dans src/data/chiffres.ts (BURKINA).
   burkina: {
     title: 'Burkina Faso',
     description:
-      "Au Burkina Faso, L'Homme & l'Environnement agit à Kollo et Guiaro avec les communautés locales : eau potable solaire, cultures durables et éducation environnementale.",
+      "Au sud du Burkina Faso, L'Homme & l'Environnement soutient depuis 2011 les femmes de trois villages, Kollo, Torem et Koro, et protège avec elles le corridor des éléphants entre Kaboré Tambi et Nazinga.",
     hero: {
       titleStrong: 'Burkina Faso,',
-      titleLight: "l'eau et la terre au cœur du projet.",
-      lead: "Au Burkina Faso, L'Homme & l'Environnement agit sur un site, Kollo et Guiaro, avec les communautés locales : l'accès à l'eau potable grâce à l'énergie solaire, des cultures durables pour remplacer la culture sur brûlis et l'éducation environnementale dans les écoles.",
-      // TODO ONG : texte à fournir.
-      text: "[Texte à compléter : année de début de l'action, contexte du pays.]",
-      cta: 'Découvrir le site',
+      titleLight: 'les femmes et les éléphants au cœur du projet.',
+      lead: "Au sud du Burkina Faso, nous soutenons depuis 2011 les femmes de trois villages qui vivent des fruits de leur écosystème. En les soutenant dans une démarche durable, nous protégeons aussi le corridor qu'empruntent les éléphants, trajectoire déjà modifiée par l'activité humaine.",
+      cta: 'Découvrir nos actions',
       imageAlt: "Un troupeau d'éléphants traverse une piste de terre rouge, Burkina Faso",
     },
     statsLabel: 'Burkina Faso en chiffres',
-    stats: [
-      { unit: 'ha', text: 'protégés à Kollo et Guiaro.', illustrationLabel: 'Surface protégée' },
-      {
-        unit: undefined,
-        text: "familles ayant accès à l'eau potable grâce à l'adduction solaire.",
-        illustrationLabel: "Accès à l'eau",
-      },
-      { unit: undefined, text: 'élèves sensibilisés dans les écoles.', illustrationLabel: 'Élèves sensibilisés' },
-    ],
-    sites: {
-      titleStrong: 'Notre site',
+    /** Dans l'ordre de BurkinaPage : corridor, villages, femmes. */
+    stats: {
+      corridor: { unit: 'ha', text: 'de corridor naturel, sur {km} km.' },
+      villages: { text: 'villages accompagnés : Kollo, Torem et Koro, dans la commune de Guiaro.' },
+      women: { text: 'femmes actives à Kollo et Torem.' },
+    },
+    villages: {
+      titleStrong: 'Trois villages,',
+      titleLight: 'dans la commune de Guiaro',
+      items: [
+        {
+          name: 'Kollo',
+          title: 'Le savon de karité et la Maison des femmes',
+          text: "25 femmes transforment le beurre de karité en savon. Elles disposent d'une Maison des femmes pour se réunir, produire, stocker et vendre. Chacune a aussi reçu des poules pour démarrer un petit élevage. Prochaine étape : relancer le jardin maraîcher.",
+        },
+        {
+          name: 'Torem',
+          title: 'Le soumbala et le miel',
+          text: "20 femmes produisent du soumbala, un condiment traditionnel vendu jusqu'à Ouagadougou. Sept d'entre elles sont apicultrices et entretiennent 21 ruches. Le miel est très demandé : presque toutes les femmes du groupement veulent se former.",
+        },
+        {
+          name: 'Koro',
+          title: 'Les produits du balanites',
+          text: "Les femmes de Koro produisent de l'huile, du savon et du jus à partir des fruits du balanites, un arbre typique de la savane. Elles disposent d'un moulin et cultivent un jardin de moringa.",
+        },
+      ],
+      /** Repère unique : la commune qui regroupe les trois villages. */
+      pin: 'Guiaro',
+    },
+    corridor: {
+      eyebrow: 'Le corridor',
+      titleStrong: 'Un passage vital',
+      titleLight: 'entre deux aires protégées.',
+      paragraphs: [
+        "Au sud du Burkina Faso, dans la province du Nahouri, une savane boisée de 4 500 hectares relie le Parc national de Kaboré Tambi à Nazinga. Les éléphants l'empruntent pour circuler d'une zone à l'autre.",
+        'Ce corridor est couvert de karités et d\'autres arbres utiles. Les éléphants en mangent les feuilles. Les femmes des villages voisins en récoltent les fruits.',
+        "Mais le corridor recule. La culture du coton pousse à couper les arbres pour étendre les champs. Dans des corridors comparables au Ghana voisin, des études récentes montrent que l'avancée des cultures, le pâturage et le bruit obligent les éléphants à changer de route.",
+      ],
+      sources: 'Sources : CIFOR-ICRAF, 2024 ; J. K. Binlinla, Pachyderm n° 63, 2022.',
+    },
+    approach: {
+      eyebrow: 'La démarche',
+      titleStrong: 'Des arbres qui rapportent plus',
+      titleLight: 'debout que coupés.',
+      paragraphs: [
+        "Pour les femmes de Kollo, Torem et Koro, les arbres de la savane sont une ressource : elles en tirent du beurre et du savon de karité, du soumbala, du miel, de l'huile de balanites. Chaque activité qui leur rapporte un revenu est une raison de garder les arbres debout, et donc de préserver le passage des éléphants.",
+        'Nous les soutenons dans cette démarche : formations, matériel, recherche de débouchés. C\'est notre approche Net Positive Impact : aider ceux qui protègent la nature à en vivre mieux.',
+      ],
+    },
+    people: {
+      titleStrong: 'Ceux qui font',
+      titleLight: 'vivre le site',
+      lead: 'Ce sont les femmes des villages qui portent les activités. Nous sommes à leurs côtés, avec Ga Mo Wigna.',
+      items: [
+        { name: 'Le groupement de saponification de Kollo', role: '25 femmes qui transforment le karité en savon' },
+        { name: 'Le groupement soumbala de Torem', role: '20 femmes, dont 7 apicultrices' },
+        { name: 'Les femmes de Koro', role: 'Huile, savon et jus de balanites' },
+        { name: 'Ga Mo Wigna', role: "L'ONG burkinabè qui accompagne les groupements au quotidien depuis 2011" },
+        { name: 'Bernadette Sebego', role: 'Coordinatrice sur le terrain' },
+      ],
+    },
+    projects: {
+      titleStrong: 'Nos projets',
       titleLight: 'au Burkina Faso',
-      lead: "Un site, Kollo et Guiaro, où nous agissons avec les familles pour l'eau, la terre et l'école.",
+      caption: 'Les projets menés au Burkina Faso, ce qui se fait sur place et dans quels villages',
+      columns: { project: 'Projet', what: 'Ce qui se fait au Burkina', villages: 'Villages' },
+      /** Une ligne par projet (identifiant de src/content/projets), dans l'ordre d'affichage. */
+      rows: [
+        {
+          project: 'produits-savane',
+          what: 'Les femmes transforment le karité en savon, le néré en soumbala et les fruits du balanites en huile, savon et jus',
+          villages: 'Kollo, Torem, Koro',
+        },
+        {
+          project: 'apiculture-elevage',
+          what: '7 apicultrices entretiennent 21 ruches ; les femmes de Kollo ont démarré un petit élevage de poules',
+          villages: 'Torem (miel), Kollo (poules)',
+        },
+        {
+          project: 'agroforesterie',
+          what: 'Jardin de moringa ; jardin maraîcher à relancer',
+          villages: 'Koro, Kollo',
+        },
+        {
+          project: 'huiles-essentielles',
+          what: "L'équipe locale maîtrise la distillation de la citronnelle ; les plantations sont à relancer",
+          villages: 'Kollo',
+        },
+        {
+          project: 'corridors-ecologiques',
+          what: 'En vivant des arbres de la savane, les femmes ont intérêt à les protéger, et avec eux le passage des éléphants entre Kaboré Tambi et Nazinga',
+          villages: 'Les 3 villages',
+        },
+        {
+          project: 'education-environnementale',
+          what: 'Sortie « à la rencontre des éléphants » à Nazinga pour 48 élèves (mars 2025) ; formations des groupements',
+          villages: '3 villages',
+        },
+      ],
+    },
+    sites: {
+      /** Libellés de la carte du pays (page Burkina Faso, cartes « Où » des fiches projet). */
       map: {
-        label: 'Carte du site au Burkina Faso',
+        label: 'Carte du Burkina Faso : la commune de Guiaro, qui regroupe Kollo, Torem et Koro',
         capital: 'Ouagadougou',
         north: 'N',
         /** Pays voisins, dans l'ordre des positions de BurkinaMap. */
@@ -277,15 +364,10 @@ const fr = {
         note: 'Position indicative, à confirmer.',
       },
     },
-    projects: {
-      titleStrong: 'Nos projets',
-      titleLight: 'au Burkina Faso',
-      lead: "Trois projets menés avec les familles de Kollo et Guiaro, pour l'eau, la terre et l'école.",
-    },
     cta: {
-      titleStrong: 'Soutenir le Burkina Faso,',
-      titleLight: "c'est sécuriser l'eau des familles de Kollo et Guiaro.",
-      text: 'Votre don finance directement les actions sur le site.',
+      titleStrong: 'Aidez les femmes de Kollo, Torem et Koro',
+      titleLight: 'à aller plus loin.',
+      text: "Les femmes ont elles-mêmes exprimé leurs besoins. Aidez-nous à pérenniser leurs activités pour protéger ce corridor indispensable pour les populations d'éléphants de l'Ouest.",
       projects: 'Tous nos projets',
     },
   },
@@ -324,6 +406,7 @@ const fr = {
     storyMissing: { titleStrong: "L'histoire", titleLight: 'du site.' },
     location: 'Localisation',
     habitat: 'Milieu',
+    status: 'Statut',
     /** {name}, {region} : site mis en avant sur la carte. */
     mapLabel: 'Carte de Madagascar : {name} ({region}), parmi nos autres sites',
     species: {
@@ -340,8 +423,9 @@ const fr = {
       },
     },
     actions: {
-      titleStrong: 'Nos actions',
-      titleLight: 'sur le site',
+      titleStrong: 'Les actions que nous soutenons',
+      /** {name} : nom du site. */
+      titleLight: 'à {name}',
     },
     people: {
       titleStrong: 'Ceux qui font',
@@ -392,9 +476,19 @@ const fr = {
       'Protection de la nature et revenus pour les habitants : les projets de L\'Homme & l\'Environnement, menés avec les communautés locales à Madagascar et au Burkina Faso.',
     hero: {
       titleStrong: 'Nos projets,',
-      titleLight: 'au service du vivant et des communautés.',
-      lead: 'Chaque projet allie protection de la nature et revenus pour les habitants. Ils sont menés avec les communautés locales, sur nos sites à Madagascar et au Burkina Faso.',
+      titleLight: 'portés par les communautés.',
+      lead: 'Sur chacun de nos sites, ce sont les habitants qui protègent la forêt, reboisent et créent leurs propres activités. Nous les soutenons directement, à Madagascar et au Burkina Faso.',
       imageAlt: 'Réunion des habitants sous un arbre, village de Kollo, Burkina Faso',
+    },
+    /** Bloc « Un modèle, plusieurs sites » ; les chiffres sont calculés sur les projets (ProjectsPage). */
+    model: {
+      titleStrong: 'Un modèle,',
+      titleLight: 'plusieurs sites',
+      text: 'Nos méthodes sont nées à Vohimana. Les communautés de nos autres sites les ont adaptées à leur territoire, à Madagascar comme au Burkina Faso.',
+      label: 'Nos projets en chiffres',
+      projects: 'projets.',
+      multiSite: 'menés sur au moins deux sites.',
+      shared: 'modèles partagés entre Madagascar et le Burkina Faso.',
     },
     list: {
       titleStrong: 'Tous nos projets',
@@ -412,9 +506,9 @@ const fr = {
     /** Libellés des thèmes (src/content.config.ts, PROJECT_THEMES). */
     themes: {
       conservation: 'Conservation',
-      reboisement: 'Reboisement',
-      sante: 'Santé',
+      restauration: 'Restauration',
       filieres: 'Filières durables',
+      sante: 'Santé',
       education: 'Éducation',
     },
     /** Libellés des pays (src/content.config.ts, COUNTRIES). */

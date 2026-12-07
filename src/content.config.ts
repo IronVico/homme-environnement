@@ -25,7 +25,19 @@ const figureKey = z.enum([
   'lakes',
   'families',
   'pupils',
+  'associations',
 ]);
+
+/** Section de texte d'une fiche site : sur-titre, titre en deux temps et paragraphes. */
+const textSection = z.object({
+  eyebrow: z.string(),
+  titleStrong: z.string(),
+  titleLight: z.string(),
+  paragraphs: z.array(z.string()).min(1),
+});
+
+/** Titre de section en deux temps, à la place de celui du gabarit (src/i18n, clé `site`). */
+const sectionTitle = z.object({ strong: z.string(), light: z.string() });
 
 /**
  * Sites d'intervention : un fichier Markdown par site (src/content/sites/).
@@ -35,7 +47,7 @@ const figureKey = z.enum([
  * Les chiffres (surface, années, bénéficiaires, espèces) sont à part, dans src/data/chiffres.ts.
  */
 const sites = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/sites' }),
+  loader: glob({ pattern: '*.md', base: './src/content/sites' }),
   schema: ({ image }) =>
     z.object({
       name: z.string(),
@@ -67,6 +79,10 @@ const sites = defineCollection({
       location: z.string().optional(),
       /** Milieu naturel. */
       habitat: z.string().optional(),
+      /** Statut de protection (facultatif, affiché sous le milieu). */
+      status: z.string().optional(),
+      /** Section « L'enjeu aujourd'hui » (ou « L'urgence »), sous l'histoire du site. */
+      challenge: textSection.optional(),
       /**
        * Bande de chiffres de la fiche, dans l'ordre d'affichage : la valeur vient de
        * SITE_FIGURES (clé), le texte qui suit est propre au site.
@@ -82,12 +98,17 @@ const sites = defineCollection({
           }),
         )
         .optional(),
+      /** Titre de la section espèces, à la place de « Les espèces que nous protégeons ». */
+      speciesTitle: sectionTitle.optional(),
       /** Phrase sous le titre de la section espèces. */
       speciesLead: z.string().optional(),
       /** Espèces emblématiques ; le type choisit l'icône, le reste alimente les cartes de la fiche. */
       species: z.array(
         z.object({
+          /** Nom scientifique (en italique, lu en latin). */
           name: z.string(),
+          /** Nom commun, affiché en titre au-dessus du nom scientifique. */
+          commonName: z.string().optional(),
           type: z.enum(['animal', 'oiseau', 'poisson', 'plante']).default('animal'),
           status: speciesStatus.optional(),
           text: z.string().optional(),
@@ -111,6 +132,8 @@ const sites = defineCollection({
             .optional(),
         }),
       ),
+      /** Titre de la section actions, à la place de « Les actions que nous soutenons à <site> ». */
+      actionsTitle: sectionTitle.optional(),
       /** Phrase sous le titre de la section actions. */
       actionsLead: z.string().optional(),
       /**
@@ -120,23 +143,27 @@ const sites = defineCollection({
       actions: z
         .array(
           z.object({
-            icon: z.enum(PROJECT_ICONS),
-            title: z.string(),
+            icon: z.enum(PROJECT_ICONS).optional(),
+            title: z.string().optional(),
             text: z.string(),
             project: reference('projets').optional(),
           }),
         )
         .optional(),
+      /** Section mise en avant après les actions (le conservatoire de plantes rares d'Ambalakalanoro). */
+      feature: textSection.optional(),
       /** Groupements locaux qui portent les activités du site. */
       groups: z
         .object({
+          /** Titre, à la place de « Ceux qui font vivre <site> ». */
+          title: sectionTitle.optional(),
           lead: z.string(),
           /** `icon` : pictogramme de l'activité (par défaut, un groupe de personnes). */
           items: z
             .array(
               z.object({
                 name: z.string(),
-                role: z.string(),
+                role: z.string().optional(),
                 icon: z
                   .enum(['gestion', 'education', 'soins', 'huiles', 'artisanat', 'tourisme'])
                   .default('gestion'),
@@ -145,10 +172,25 @@ const sites = defineCollection({
             .min(1),
         })
         .optional(),
-      /** Partenaires du site ; `url` (facultative) fait de la pastille un lien vers leur site. */
+      /**
+       * Partenaires du site ; `url` (facultative) fait de la pastille un lien vers leur site.
+       * Absent : « [à fournir] » ; liste vide (`[]`) : pas de bloc partenaires.
+       */
       partners: z.array(z.object({ name: z.string(), url: z.url().optional() })).optional(),
       /** Site ouvert à la visite : affiche les boutons « Venir sur le terrain » de la fiche. */
       visitable: z.boolean().default(false),
+      /**
+       * Encart juste avant la carte d'appel (« Protégez votre parcelle de forêt ») :
+       * texte et bouton vers un site extérieur.
+       */
+      parcel: z
+        .object({
+          titleStrong: z.string(),
+          titleLight: z.string(),
+          text: z.string(),
+          button: z.object({ label: z.string(), url: z.url() }),
+        })
+        .optional(),
       /** Carte d'appel en bas de fiche (sinon, texte générique « Soutenir <site> »). */
       cta: z
         .object({
@@ -164,6 +206,11 @@ const sites = defineCollection({
       mapPosition: z.object({ x: z.number(), y: z.number() }),
       /** Ordre d'affichage dans la page pays ; c'est aussi le numéro du repère. */
       order: z.number(),
+      /**
+       * Le site a sa fiche (/sites/<pays>/<site>). Sans fiche (villages du Burkina Faso, présentés
+       * sur la page pays), ses liens mènent à la page du pays.
+       */
+      fiche: z.boolean().default(true),
     }),
 });
 
@@ -176,18 +223,21 @@ const sites = defineCollection({
  * et la fiche n'est pas indexée.
  */
 const projets = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/projets' }),
+  loader: glob({ pattern: '*.md', base: './src/content/projets' }),
   schema: ({ image }) =>
     z.object({
       title: z.string(),
       theme: z.enum(PROJECT_THEMES),
       /** Un ou deux pays ; un projet mené dans les deux pays apparaît sous chacun des filtres. */
       countries: z.array(z.enum(COUNTRIES)).min(1),
-      /** Sites qui ont une fiche (collection sites). */
+      /** Sites du projet (collection sites), dans l'ordre d'affichage : carte « Où » et liste des lieux. */
       sites: z.array(reference('sites')).default([]),
-      /** Lieux sans fiche pour l'instant (« Kollo et Guiaro »), affichés après les sites. */
-      otherSites: z.array(z.string()).default([]),
-      /** Texte court des cartes. */
+      /**
+       * Lieux affichés sur les cartes et dans le hero, à la place des noms des sites : sert à
+       * nommer les villages du Burkina Faso (« Kollo, Torem, Koro »), réunis dans un seul site.
+       */
+      places: z.array(z.string()).optional(),
+      /** Texte court des cartes : le sous-titre du projet. */
       summary: z.string(),
       /** Pictogramme de la carte compacte (pastille menthe). */
       icon: z.enum(PROJECT_ICONS),
@@ -245,8 +295,18 @@ const projets = defineCollection({
       /** Phrase sous le titre « Où se déroule le projet » (sinon, le nombre de sites). */
       whereLead: z.string().optional(),
       /**
+       * Ce que le projet fait sur chaque site : remplace l'accroche du site dans la liste « Où ».
+       * Un site absent de la liste garde son accroche.
+       */
+      where: z.array(z.object({ site: reference('sites'), text: z.string() })).optional(),
+      /** Bouton secondaire du hero vers la fiche d'un site (« Séjourner à Vohimana »). */
+      heroLink: z.object({ label: z.string(), site: reference('sites') }).optional(),
+      /** Projets liés, en bas de fiche (sinon, les trois suivants dans l'ordre de la page). */
+      related: z.array(reference('projets')).optional(),
+      /**
        * Partenaires du projet : identifiant d'un partenaire de src/data/partenaires.ts (nom et
        * lien en viennent), ou partenaire absent de cette liste ({ name, url }).
+       * Absent : « [à fournir] » ; liste vide (`[]`) : pas de bloc partenaires.
        */
       partners: z
         .array(z.union([z.string(), z.object({ name: z.string(), url: z.url().optional() })]))
@@ -264,4 +324,21 @@ const projets = defineCollection({
     }),
 });
 
-export const collections = { sites, projets };
+/**
+ * Traductions anglaises des sites et des projets (src/content/sites-en, src/content/projets-en) :
+ * un fichier par site ou projet, même nom que le fichier français, avec seulement les textes.
+ * Les listes sont dans le même ordre que dans le fichier français (fusion élément par élément,
+ * voir src/lib/content.ts) ; le corps du fichier remplace le texte « Le projet ».
+ * Un fichier ou un champ absent : le texte français est gardé.
+ */
+const translation = z.record(z.string(), z.unknown());
+const sitesEn = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/sites-en' }),
+  schema: translation,
+});
+const projetsEn = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/projets-en' }),
+  schema: translation,
+});
+
+export const collections = { sites, projets, sitesEn, projetsEn };

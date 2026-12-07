@@ -43,7 +43,6 @@ const otherStats = [
     illustrationLabel: mg[1]!.illustrationLabel,
   },
   { value: MADAGASCAR.threatenedSpecies, illustration: 'families', unit: mg[2]!.unit, text: mg[2]!.text, illustrationLabel: mg[2]!.illustrationLabel },
-  { value: dict.site.missing, illustration: 'water', text: dict.burkina.stats[1]!.text, illustrationLabel: dict.burkina.stats[1]!.illustrationLabel },
   { value: `${PROGRAMME.from}–${PROGRAMME.to}`, illustration: 'ticks', count: 10, text: autres.yearsText, illustrationLabel: autres.yearsLabel },
   { value: PROGRAMME.projects, illustration: 'grid', count: PROGRAMME.projects, text: autres.projectsText, illustrationLabel: autres.projectsLabel },
   { value: PROGRAMME.countries, illustration: 'segments', count: PROGRAMME.countries, text: autres.countriesText, illustrationLabel: autres.countriesLabel },
@@ -70,7 +69,7 @@ const iconStats = [
 <LabExample
   id="lab-illustrations"
   title="Illustrations"
-  text="<code>sites</code>, <code>share</code>, <code>families</code> (Madagascar), <code>water</code> avec une valeur à fournir, sans compteur (Burkina Faso), <code>ticks</code>, <code>grid</code>, <code>segments</code> (Autres projets soutenus)."
+  text="<code>sites</code>, <code>share</code>, <code>families</code> (Madagascar), <code>ticks</code>, <code>grid</code>, <code>segments</code> (Autres projets soutenus)."
   tone="section"
 >
   <div class="stats">{otherStats.map((stat) => <StatCard {...stat} />)}</div>
