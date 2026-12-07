@@ -6,7 +6,7 @@
 import Calendar from '@lucide/astro/icons/calendar';
 import MapIcon from '@lucide/astro/icons/map';
 import { getEntry } from 'astro:content';
-import { MADAGASCAR, SITE_FIGURES } from '../../data/chiffres';
+import { HOME, MADAGASCAR, SITE_FIGURES } from '../../data/chiffres';
 import { PROGRAMME } from '../../data/projets-soutenus';
 import { t } from '../../i18n';
 import StatCard from '../StatCard.astro';
@@ -18,13 +18,15 @@ const { home } = dict;
 
 const homeStats = (
   [
-    { value: 30, illustration: 'ring' },
-    { value: 400000, illustration: 'bars' },
-    { value: 5000, illustration: 'dots' },
+    { value: HOME.years, illustration: 'ring' },
+    { value: HOME.madagascarSites, illustration: 'sites' },
+    { value: HOME.hectares, illustration: 'dots' },
+    { value: HOME.treesPlanted, illustration: 'bars' },
+    { value: HOME.peopleSupported, illustration: 'families' },
   ] as const
 ).map((stat, i) => {
-  const text = home.stats[i]!;
-  return { ...stat, unit: text.unit, text: text.text, illustrationLabel: text.illustrationLabel };
+  const { text, ...label } = home.stats[i]!;
+  return { ...stat, ...label, text: text.replace('{villages}', String(HOME.burkinaVillages)) };
 });
 
 const mg = dict.madagascar.stats;
