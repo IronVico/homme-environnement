@@ -3,11 +3,11 @@
 # Listes dans le même ordre que le français ; ~ garde la valeur française.
 photoAlt: A craftswoman preparing plant fibres for basketry, Vohimana
 summary: "The NGO's original site, open to visitors. An ecotourism sanctuary where 12 lemur species live side by side, in partnership with the French National Museum of Natural History."
-tagline: the forest that stood up to slash-and-burn.
+tagline: the forest that stood up to slash-and-burn
 intro: "Our original site, and the place where our models were born. A rainforest home to 12 lemur species, protected with the people who live from it."
 story:
   titleStrong: A doomed forest
-  titleLight: that held on.
+  titleLight: that held on
   paragraphs:
     - "In the early 2000s, the Vohimana forest seemed lost. Slash-and-burn farming was the villages' only resource, and scientists predicted it would disappear within two years."
     - "With our support, local people chose another path: making the forest more useful standing than burnt. Medicinal plants, essential oils, crafts and ecotourism replaced slash-and-burn. In 2017, deforestation stopped. Since then, we have been restoring the degraded land around the forest."
@@ -53,6 +53,6 @@ partners:
   - { name: French National Museum of Natural History }
 cta:
   titleStrong: Visit Vohimana,
-  titleLight: your stay protects the forest.
+  titleLight: your stay protects the forest
   text: Your visit directly funds the protection of the forest corridor and the villages' supply chains.
 ---

@@ -11,14 +11,14 @@ icon: tent
 order: 12
 
 shortTitle: Écotourisme
-tagline: des visiteurs accueillis par les habitants.
+tagline: des visiteurs accueillis par les habitants
 intro: "Gîte, sentiers, guides et hébergeurs locaux : les habitants accueillent visiteurs, chercheurs et volontaires en petit nombre. Chaque visite les fait vivre et finance la protection de la forêt."
 # TODO ONG : « 2 sites » dans le document, pour 3 sites listés (Ambalakalanoro en projet).
 figures:
   - { icon: map-pin, value: 2, text: "sites qui accueillent déjà des visiteurs." }
 story:
   titleStrong: Montrer la forêt
-  titleLight: plutôt que la couper.
+  titleLight: plutôt que la couper
 steps:
   - icon: users
     title: Ce que font les habitants

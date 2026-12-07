@@ -3,13 +3,13 @@
 title: Community management and protected areas
 photoAlt: "Two women dancing at a village celebration, Ambohidravy"
 summary: "Communities managing their own forest."
-tagline: communities managing their own forest.
+tagline: communities managing their own forest
 intro: "Villagers organise themselves into associations to manage their forest, and take the steps needed for it to become a protected area. We support them throughout."
 figures:
   - { text: "sites managed with the communities." }
 story:
   titleStrong: Giving local people the means
-  titleLight: to protect their ecosystem.
+  titleLight: to protect their ecosystem
 steps:
   - { title: What local people do, text: "They set up their association, agree on the rules for using their land, and decide to apply for protected status." }
   - { title: Our support, text: "Mapping, inventories, help with the administrative process with the forestry administration, help drafting the management plan." }

@@ -5,7 +5,7 @@
  */
 import { getCollection } from 'astro:content';
 import { HOME } from '../data/chiffres';
-import { contactPath, donatePath, ongPath, pagePath } from '../data/navigation';
+import { contactPath, donatePath, pagePath } from '../data/navigation';
 import { getLang, t } from '../i18n';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CountryCard from './CountryCard.astro';
@@ -76,7 +76,7 @@ const madagascarSites = (await getCollection('sites', ({ data }) => data.country
       lead={home.hero.lead}
       image={heroArtisane}
       imageAlt={home.hero.imageAlt}
-      secondaryCta={{ label: home.hero.secondaryCta, href: '#' }}
+      secondaryCta={{ label: home.hero.secondaryCta, href: pagePath(lang, 'projets') }}
     />
 
     <StatsBand stats={stats} />
@@ -87,7 +87,7 @@ const madagascarSites = (await getCollection('sites', ({ data }) => data.country
           id="approche-titre"
           strong={home.approach.titleStrong}
           light={home.approach.titleLight}
-          link={{ label: home.approach.link, href: ongPath(lang, 'approach') }}
+          link={{ label: home.approach.link, href: pagePath(lang, 'ong') }}
         />
         <div class="grid grid--pillars">
           {pillars.map((pillar) => <PillarCard {...pillar} />)}
@@ -97,7 +97,8 @@ const madagascarSites = (await getCollection('sites', ({ data }) => data.country
 
     <section class="section section--tinted" aria-labelledby="actions-titre">
       <div class="container stack">
-        <SectionHeading id="actions-titre" strong={home.actions.title} link={{ label: home.actions.link, href: '#' }} /> {/* TODO page « Nos sites » */}
+        {/* Pas de lien « Tous nos sites » tant qu'il n'existe pas de page « Nos sites » : les trois cartes mènent déjà à chaque pays. */}
+        <SectionHeading id="actions-titre" strong={home.actions.title} />
         <div class="countries">
           <CountryCard
             class="countries__main"

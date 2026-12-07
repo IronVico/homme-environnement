@@ -4,7 +4,7 @@ title: Community essential oils
 shortTitle: Essential oils
 photoAlt: "A young woman picking ylang-ylang flowers, Mont-Passot"
 summary: "Local plants distilled by communities."
-tagline: local plants distilled by communities.
+tagline: local plants distilled by communities
 intro: "Ylang-ylang, saro, rainforest plants, lemongrass: communities distil the plants of their land and earn an income from them. One more reason to keep the forest standing."
 figures:
   - { text: "sites, in 2 countries." }
@@ -12,7 +12,7 @@ figures:
   - { text: "people who earn an income from them." }
 story:
   titleStrong: A forest worth more
-  titleLight: standing than cut down.
+  titleLight: standing than cut down
 steps:
   - { title: What local people do, text: "They gather or grow the plants, distil them, and organise into groups or cooperatives." }
   - { title: Our support, text: "Stills, quality training, sales through Aroma Forest, finding new buyers and backers." }

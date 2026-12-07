@@ -9,11 +9,11 @@ photoPosition: 35% 50%
 summary: "Un cirque côtier de falaises, de plages et de forêt sèche, refuge du sifaka de Coquerel et du lémur mongoz. Nous y reboisons pour reconnecter la forêt."
 
 # ---- Fiche du site (corrections de l'ONG, décembre 2026) ----
-tagline: la forêt qui a repoussé.
+tagline: la forêt qui a repoussé
 intro: "Sur la côte nord-ouest, à 80 km de Mahajanga, une forêt brûlée en 2008 a retrouvé ses arbres et ses lémuriens. Un refuge pour le Sifaka de Coquerel et le lémur mongoz, deux espèces en danger critique."
 story:
   titleStrong: De la forêt brûlée
-  titleLight: au retour des sifakas.
+  titleLight: au retour des sifakas
   paragraphs:
     - "En 2008, un incendie détruit une centaine d'hectares de forêt à Ambalakalanoro. Plutôt que d'abandonner le site, nous consultons les Tangalamena, les sages des villages voisins. Après une cérémonie traditionnelle, un accord est conclu en 2009 : restaurer la zone brûlée et protéger la forêt intacte qui l'entoure."
     - "Le reboisement commence en 2011. Aujourd'hui, les 100 hectares brûlés sont de nouveau couverts d'arbres, et le Sifaka de Coquerel, le « lémurien danseur », y est revenu. Deux gardes villageois suffisent à protéger l'ensemble."
@@ -21,7 +21,7 @@ story:
 challenge:
   eyebrow: L'enjeu aujourd'hui
   titleStrong: Une forêt en fragments
-  titleLight: à relier de nouveau.
+  titleLight: à relier de nouveau
   paragraphs:
     - "Les forêts sèches de l'ouest de Madagascar disparaissent de plus en plus vite, surtout à cause des feux. Pourtant, brûler une forêt rapporte très peu : un hectare brûlé donne une dizaine de sacs de charbon, environ 15 €, une seule fois."
     - "À Ambalakalanoro, la forêt est morcelée, ce qui empêche de nombreuses espèces de circuler. Nous reboisons des corridors avec les habitants pour relier ces fragments. Et nous les aidons à vivre de la forêt sans l'abîmer, grâce au saro et au raphia."
@@ -80,7 +80,7 @@ actions:
 feature:
   eyebrow: Le conservatoire de plantes rares
   titleStrong: Une réserve vivante
-  titleLight: de plantes utiles.
+  titleLight: de plantes utiles
   paragraphs:
     - "Sur le site, nous conservons des plantes rares qui pourraient un jour servir à tous : des caféiers et des vanilles sauvages, cousins des plantes cultivées, des ignames qui nourrissent les familles pendant la période de soudure, et des plantes médicinales. Nous y multiplions aussi des espèces menacées et les arbres dont se nourrit le Sifaka de Coquerel. Le conservatoire est suivi par le Dr Rickarlos Bezandry, de l'université de Mahajanga."
 groups:
@@ -100,12 +100,12 @@ partners:
 # Encart placé juste avant l'appel au don (le document laisse le choix : avant, ou à sa place).
 parcel:
   titleStrong: Protégez votre parcelle
-  titleLight: de forêt.
+  titleLight: de forêt
   text: "Pour 10 €, vous protégez 10 m² de forêt à Ambalakalanoro. Vous choisissez votre parcelle sur une carte interactive, chaque mètre carré porte un identifiant unique, et vous recevez un certificat de protecteur puis un bilan d'impact chaque année. L'argent collecté finance les gardes forestiers, le suivi écologique et les projets menés avec les villages."
   button: { label: Choisir ma parcelle, url: "https://ambalakalanoro.com/fr" }
 cta:
   titleStrong: Soutenir Ambalakalanoro,
-  titleLight: c'est protéger un joyau du Nord-Ouest.
+  titleLight: c'est protéger un joyau du Nord-Ouest
   text: "Votre don finance le reboisement des corridors et les filières qui font de la forêt une source de revenus pour les habitants."
 
 # Position du repère sur la carte du pays, en % de sa largeur (x) et de sa hauteur (y).

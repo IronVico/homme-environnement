@@ -3,13 +3,13 @@
 title: Crafts
 photoAlt: "A craftswoman weaving plant fibres outside her house, Vohimana"
 summary: "Women living from raffia and their skills."
-tagline: women living from raffia and their skills.
+tagline: women living from raffia and their skills
 intro: "Raffia, basketry, processing local products: the craftswomen on our sites create their own income. We help them organise and find buyers."
 figures:
   - { text: "sites." }
 story:
   titleStrong: Skills
-  titleLight: that support families.
+  titleLight: that support families
 steps:
   - { title: What the women do, text: "They harvest and work raffia, make and sell their products, and organise into groups." }
   - { title: Our support, text: "Training in fibre quality and raffia palm management, links with buyers." }

@@ -62,7 +62,7 @@ export const BURKINA = {
 };
 
 export const MADAGASCAR = {
-  /** Surface protégée sur l'ensemble des sites (≈) : somme des sites connus, sans Angodroabe. */
+  /** Surface protégée sur l'ensemble des sites (≈) : somme des sites connus. */
   hectares: 5250,
   /** Bénéficiaires directs (≈)… */
   beneficiaries: 3400,
@@ -79,7 +79,7 @@ export const MADAGASCAR = {
 export const HOME = {
   /** Années de présence (« + de 30 ans »), depuis 1993. */
   years: 30,
-  /** Sites protégés à Madagascar (5 dans le document de l'ONG ; la collection en compte 6 avec Angodroabe). */
+  /** Sites protégés à Madagascar (5 : Angodroabe a été fusionné avec Ambalakalanoro). */
   madagascarSites: 5,
   /** Villages accompagnés au Burkina Faso (Kollo, Torem et Koro). */
   burkinaVillages: 3,
@@ -107,14 +107,14 @@ export const ONG = {
   threatenedSpecies: 150,
   /** …dont en danger critique. */
   criticallyEndangered: 18,
-  /** Paysans soutenus dans les filières. TODO à confirmer (6 000 dans le texte de Tadzio). */
+  /** Paysans soutenus dans les filières (6 000, confirmé par l'ONG, recette de décembre 2026). */
   farmers: 6000,
   /**
    * Arbres plantés à Vohimana. TODO à confirmer : 500 000 dans le texte de Tadzio,
    * 400 000 sur l'accueil (HOME.treesPlanted, confirmé par l'ONG en décembre 2026).
    */
   treesPlanted: 500_000,
-  /** Programme Man & Nature : projets accompagnés (minimum : « 20+ ») dans ce nombre de pays. */
+  /** Programme Man & Nature : projets accompagnés (minimum : « 20+ ») dans ce nombre de pays (confirmé par l'ONG, recette de décembre 2026). */
   manNatureProjects: 20,
   manNatureCountries: 15,
   /** Aroma Forest : salariés (environ) et paysans qui en tirent un revenu (minimum). */

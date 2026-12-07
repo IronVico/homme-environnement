@@ -12,13 +12,13 @@ icon: trees
 order: 10
 
 shortTitle: Agroforesterie
-tagline: cultiver sous les arbres plutôt qu'à leur place.
+tagline: cultiver sous les arbres plutôt qu'à leur place
 intro: "Vanille sous le couvert de la forêt, anacardiers en bordure, jardins de moringa : les habitants cultivent sans abattre la forêt. Nous les accompagnons."
 figures:
   - { icon: map-pin, value: 5, text: "sites." }
 story:
   titleStrong: Remplacer
-  titleLight: le brûlis.
+  titleLight: le brûlis
 steps:
   - icon: users
     title: Ce que font les habitants

@@ -3,14 +3,14 @@
 title: Lakes and wetlands
 photoAlt: "A crater lake nestled among wooded hills, Mont-Passot"
 summary: "Protecting the forests that hold water."
-tagline: protecting the forests that hold water.
+tagline: protecting the forests that hold water
 intro: "At Mont-Passot as in Fohisokina, local people protect the forests and banks that hold the soil and keep the water clean, for themselves and for the species that depend on it."
 figures:
   - { text: "sites." }
   - { text: "sacred crater lakes at Mont-Passot." }
 story:
   titleStrong: Without trees,
-  titleLight: water deteriorates.
+  titleLight: water deteriorates
 steps:
   - { title: What local people do, text: "Replanting the slopes, moving crops away from the banks, protecting wetlands." }
   - { title: Our support, text: "Seedlings, monitoring of water quality and species, support for activities that replace farming on the banks." }

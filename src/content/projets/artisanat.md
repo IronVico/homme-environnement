@@ -10,13 +10,13 @@ summary: "Des femmes qui vivent du raphia et de leur savoir-faire."
 icon: scissors
 order: 11
 
-tagline: des femmes qui vivent du raphia et de leur savoir-faire.
+tagline: des femmes qui vivent du raphia et de leur savoir-faire
 intro: "Raphia, vannerie, transformation de produits locaux : les artisanes de nos sites créent leurs propres revenus. Nous les aidons à s'organiser et à trouver des acheteurs."
 figures:
   - { icon: map-pin, value: 2, text: "sites." }
 story:
   titleStrong: Un savoir-faire
-  titleLight: qui fait vivre les familles.
+  titleLight: qui fait vivre les familles
 steps:
   - icon: users
     title: Ce que font les femmes

@@ -4,14 +4,14 @@ title: Beekeeping, small livestock and fish farming
 shortTitle: Beekeeping and livestock
 photoAlt: "Villagers meeting under a tree, village of Kollo, Burkina Faso"
 summary: "Regular income, without clearing land."
-tagline: regular income, without clearing land.
+tagline: regular income, without clearing land
 intro: "Hives, hens, fish ponds: simple activities that local people develop to feed their families and earn an income, without touching the forest."
 figures:
   - { text: "sites, on 2 continents." }
   - { text: "hives in Torem." }
 story:
   titleStrong: Making a living
-  titleLight: alongside the forest.
+  titleLight: alongside the forest
 steps:
   - { title: What local people do, text: "They look after the hives, hens or ponds, and sell what they produce. Each person manages their own income." }
   - { title: Our support, text: "Hives, starter animals, equipment, training." }

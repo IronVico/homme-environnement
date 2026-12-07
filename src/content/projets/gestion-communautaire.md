@@ -10,14 +10,14 @@ summary: "Des communautés qui gèrent elles-mêmes leur forêt."
 icon: users
 order: 2
 
-tagline: des communautés qui gèrent elles-mêmes leur forêt.
+tagline: des communautés qui gèrent elles-mêmes leur forêt
 intro: "Les villageois s'organisent en associations pour gérer leur forêt, et effectuent les démarches pour qu'elle devienne une aire protégée. Nous les accompagnons dans ces processus."
 # TODO ONG : chiffre jugé « pas très pertinent » (à arbitrer).
 figures:
   - { icon: map-pin, value: 4, text: "sites gérés avec les communautés." }
 story:
   titleStrong: Donner aux habitants les moyens
-  titleLight: de protéger leur écosystème.
+  titleLight: de protéger leur écosystème
 steps:
   - icon: users
     title: Ce que font les habitants

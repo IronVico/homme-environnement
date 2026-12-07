@@ -8,11 +8,11 @@ photoAlt: Une artisane prépare des fibres végétales pour la vannerie, Vohiman
 summary: "Le site historique de l'ONG, ouvert à la visite. Un sanctuaire écotouristique où 12 espèces de lémuriens cohabitent, en partenariat avec le Muséum national d'Histoire naturelle."
 
 # ---- Fiche du site (corrections de l'ONG, décembre 2026) ----
-tagline: la forêt qui a défié la culture du brûlis.
+tagline: la forêt qui a défié la culture du brûlis
 intro: "Notre site historique, et celui où sont nés nos modèles. Une forêt humide où vivent 12 espèces de lémuriens, protégée avec les habitants qui en vivent."
 story:
   titleStrong: Une forêt condamnée
-  titleLight: qui a tenu bon.
+  titleLight: qui a tenu bon
   paragraphs:
     - "Au début des années 2000, la forêt de Vohimana semblait perdue. La culture sur brûlis était la seule ressource des villages, et les scientifiques prédisaient sa disparition en deux ans."
     - "Avec notre soutien, les habitants ont choisi une autre voie : rendre la forêt plus utile debout que brûlée. Plantes médicinales, huiles essentielles, artisanat, écotourisme ont remplacé le brûlis. En 2017, la déforestation s'est arrêtée. Depuis, nous restaurons les terres dégradées autour de la forêt."
@@ -115,16 +115,16 @@ partners:
   - { name: Rainforest Trust, url: "https://www.rainforesttrust.org/" }
   - { name: Muséum national d'Histoire naturelle, url: "https://www.mnhn.fr/fr" }
   - { name: La Guilde, url: "https://la-guilde.org/" }
-  - { name: Caméléon Center Conservation } # URL à fournir
-  - { name: Pure Trade } # URL à fournir
-  - { name: Tam Tam Phyto Aroma } # URL à fournir
+  - { name: Caméléon Center Conservation, url: "https://www.cameleoncenterconservation.org/" }
+  - { name: Pure Trade, url: "https://pure-trade.com/" }
+  - { name: Tam Tam Phyto Aroma } # Pas de lien : tamtamphytoaroma.com ne répond plus (décembre 2026), adresse à redemander à l'ONG.
   - { name: Bourrelier Group, url: "https://www.bourrelier-group.com/" }
   - { name: AEFE } # URL à fournir
 # Seul site ouvert à la visite : boutons « Venir sur le terrain » sur la fiche.
 visitable: true
 cta:
   titleStrong: Visitez Vohimana,
-  titleLight: votre séjour protège la forêt.
+  titleLight: votre séjour protège la forêt
   text: Votre visite finance directement la protection du corridor forestier et les filières des villages.
 
 # Position du repère sur la carte du pays, en % de sa largeur (x) et de sa hauteur (y).

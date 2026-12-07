@@ -142,22 +142,22 @@
     },
     {
       "source": "/sites/madagascar/angodroabe",
-      "destination": "/sites/madagascar",
+      "destination": "/sites/madagascar/ambalakalanoro",
       "statusCode": 301
     },
     {
       "source": "/sites/madagascar/angodroabe/",
-      "destination": "/sites/madagascar",
+      "destination": "/sites/madagascar/ambalakalanoro",
       "statusCode": 301
     },
     {
       "source": "/en/sites/madagascar/angodroabe",
-      "destination": "/en/sites/madagascar",
+      "destination": "/en/sites/madagascar/ambalakalanoro",
       "statusCode": 301
     },
     {
       "source": "/en/sites/madagascar/angodroabe/",
-      "destination": "/en/sites/madagascar",
+      "destination": "/en/sites/madagascar/ambalakalanoro",
       "statusCode": 301
     },
     {

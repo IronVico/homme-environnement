@@ -10,14 +10,14 @@ summary: "Protéger les forêts qui conservent l'eau."
 icon: droplets
 order: 6
 
-tagline: protéger les forêts qui conservent l'eau.
+tagline: protéger les forêts qui conservent l'eau
 intro: "Au Mont-Passot comme à Fohisokina, les habitants protègent les forêts et les berges qui retiennent les sols et gardent l'eau saine, pour eux comme pour les espèces qui en dépendent."
 figures:
   - { icon: map-pin, value: 2, text: "sites." }
   - { icon: droplets, value: 8, text: "lacs de cratère sacrés au Mont-Passot." }
 story:
   titleStrong: Sans arbres,
-  titleLight: l'eau se dégrade.
+  titleLight: l'eau se dégrade
 steps:
   - icon: users
     title: Ce que font les habitants

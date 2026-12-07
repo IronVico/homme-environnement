@@ -4,14 +4,14 @@ title: Scientific monitoring of biodiversity
 shortTitle: Scientific monitoring
 photoAlt: "A harlequin frog, black and red, on the ground"
 summary: "Knowing species better to protect them better."
-tagline: knowing species better to protect them better.
+tagline: knowing species better to protect them better
 intro: "Inventories, population monitoring, hosting researchers: we give communities the means to measure the effects of their work on nature."
 figures:
   - { text: "sites monitored." }
   - { unit: years, text: "hosting researchers in Vohimana." }
 story:
   titleStrong: Measuring
-  titleLight: to prove it.
+  titleLight: to prove it
 steps:
   - { title: What local people do, text: "They take part in the monitoring and share their knowledge of the land and its species." }
   - { title: Our support, text: "Monitoring protocols, links with scientists, hosting researchers and interns, equipment." }

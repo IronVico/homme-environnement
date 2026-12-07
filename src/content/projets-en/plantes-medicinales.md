@@ -3,7 +3,7 @@
 title: Medicinal plants
 photoAlt: "Women gatherers carrying large bundles of leaves on their heads, Vohimana"
 summary: "Healers' knowledge, serving everyone."
-tagline: healers' knowledge, serving everyone.
+tagline: healers' knowledge, serving everyone
 intro: "In Vohimana, traditional healers pass on their knowledge of medicinal plants and turn them into remedies and oils on site. We help them preserve and add value to this knowledge."
 figures:
   - { text: "sites." }
@@ -11,7 +11,7 @@ figures:
   - { text: "already used by the cosmetics and pharmaceutical industries." }
 story:
   titleStrong: A pharmacopoeia
-  titleLight: to preserve.
+  titleLight: to preserve
   photoAlt: A girl holding freshly picked leaves
   photoCaption: Gathering leaves
 steps:

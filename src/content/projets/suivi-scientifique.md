@@ -11,14 +11,14 @@ icon: binoculars
 order: 3
 
 shortTitle: Suivi scientifique
-tagline: mieux connaître les espèces pour mieux les protéger.
+tagline: mieux connaître les espèces pour mieux les protéger
 intro: "Inventaires, suivis de populations, accueil de chercheurs : nous apportons aux communautés les moyens de mesurer les effets de leur action sur la nature."
 figures:
   - { icon: map-pin, value: 5, text: "sites suivis." }
   - { icon: calendar, value: 20, suffix: "+", unit: ans, text: "d'accueil de chercheurs à Vohimana." }
 story:
   titleStrong: Mesurer
-  titleLight: pour prouver.
+  titleLight: pour prouver
 steps:
   - icon: users
     title: Ce que font les habitants
