@@ -687,8 +687,8 @@ const fr = {
       newTab: '(nouvel onglet)',
     },
     others: {
-      titleStrong: "D'autres projets",
-      titleLight: 'à découvrir',
+      titleStrong: 'Projets',
+      titleLight: 'liés',
       all: 'Tous les projets',
     },
     /** Bandeau de don par défaut (projet sans champ `cta`). */

@@ -35,6 +35,126 @@
       "source": "/madagascar/",
       "destination": "/sites/madagascar",
       "statusCode": 301
+    },
+    {
+      "source": "/projets/lacs-sacres",
+      "destination": "/projets/lacs-zones-humides",
+      "statusCode": 301
+    },
+    {
+      "source": "/projets/lacs-sacres/",
+      "destination": "/projets/lacs-zones-humides",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/projets/lacs-sacres",
+      "destination": "/en/projets/lacs-zones-humides",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/projets/lacs-sacres/",
+      "destination": "/en/projets/lacs-zones-humides",
+      "statusCode": 301
+    },
+    {
+      "source": "/projets/ylang-ylang",
+      "destination": "/projets/huiles-essentielles",
+      "statusCode": 301
+    },
+    {
+      "source": "/projets/ylang-ylang/",
+      "destination": "/projets/huiles-essentielles",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/projets/ylang-ylang",
+      "destination": "/en/projets/huiles-essentielles",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/projets/ylang-ylang/",
+      "destination": "/en/projets/huiles-essentielles",
+      "statusCode": 301
+    },
+    {
+      "source": "/projets/chaines-de-valeur",
+      "destination": "/projets",
+      "statusCode": 301
+    },
+    {
+      "source": "/projets/chaines-de-valeur/",
+      "destination": "/projets",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/projets/chaines-de-valeur",
+      "destination": "/en/projets",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/projets/chaines-de-valeur/",
+      "destination": "/en/projets",
+      "statusCode": 301
+    },
+    {
+      "source": "/projets/eau-potable-solaire",
+      "destination": "/projets",
+      "statusCode": 301
+    },
+    {
+      "source": "/projets/eau-potable-solaire/",
+      "destination": "/projets",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/projets/eau-potable-solaire",
+      "destination": "/en/projets",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/projets/eau-potable-solaire/",
+      "destination": "/en/projets",
+      "statusCode": 301
+    },
+    {
+      "source": "/sites/madagascar/angodroabe",
+      "destination": "/sites/madagascar",
+      "statusCode": 301
+    },
+    {
+      "source": "/sites/madagascar/angodroabe/",
+      "destination": "/sites/madagascar",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/sites/madagascar/angodroabe",
+      "destination": "/en/sites/madagascar",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/sites/madagascar/angodroabe/",
+      "destination": "/en/sites/madagascar",
+      "statusCode": 301
+    },
+    {
+      "source": "/sites/burkina-faso/kollo-guiaro",
+      "destination": "/sites/burkina-faso",
+      "statusCode": 301
+    },
+    {
+      "source": "/sites/burkina-faso/kollo-guiaro/",
+      "destination": "/sites/burkina-faso",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/sites/burkina-faso/kollo-guiaro",
+      "destination": "/en/sites/burkina-faso",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/sites/burkina-faso/kollo-guiaro/",
+      "destination": "/en/sites/burkina-faso",
+      "statusCode": 301
     }
   ]
 }
