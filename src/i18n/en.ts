@@ -225,8 +225,77 @@ const en: Dictionary = {
   // TODO traduction : page « L'ONG » encore en français (copie de fr.ts).
   ong: structuredClone(fr.ong),
 
-  // TODO traduction : page « Partenaires et bailleurs » encore en français (copie de fr.ts).
-  partenaires: structuredClone(fr.partenaires),
+  // TODO traduction : page « Partenaires et bailleurs » traduite en décembre 2026, à valider par l'ONG.
+  partenaires: {
+    title: 'Partners and funders',
+    description:
+      'Funders, researchers, companies and associations: the partners who move the programs of Man & the Environment forward in Madagascar and Burkina Faso.',
+    hero: {
+      titleStrong: 'They act',
+      titleLight: 'alongside us.',
+      lead: 'Funders, researchers, companies and associations: our programs move forward thanks to partners who share one conviction, protecting nature with those who live from it.',
+      become: 'Become a partner',
+      list: 'See our partners',
+      imageAlt: 'A black-and-white ruffed lemur in the canopy',
+    },
+    ways: {
+      titleStrong: 'Three ways',
+      titleLight: 'to work together',
+      cards: [
+        {
+          title: 'Fund a project',
+          text: 'Funders and foundations help finance a project over several years: protecting a forest, replanting trees, equipping patrol teams. We share our expertise and build a lasting relationship.',
+        },
+        {
+          title: 'Lead research',
+          text: 'Together, we survey species, study plants and measure the impact of our work in the field.',
+        },
+        {
+          title: 'Develop supply chains',
+          text: 'Our partners directly support and add value to local products, such as essential oils, which sustain villages without encroaching on ecosystems.',
+        },
+      ],
+    },
+    list: {
+      titleStrong: 'Our partners',
+      titleLight: 'and funders',
+      lead: 'Foundations, institutions, researchers, companies and associations: they support our work in the field.',
+      filtersLabel: 'Filter by type of partner',
+      all: 'All',
+      countOne: '{count} partner',
+      countMany: '{count} partners',
+      sitesLabel: 'Location:',
+      website: 'Website',
+      newTab: '(new tab)',
+      websiteOf: 'of {name}',
+      join: {
+        title: 'Your organization here?',
+        text: "Foundation, company or laboratory: let's build a partnership around a site or a project.",
+        link: 'Become a partner',
+      },
+    },
+    types: {
+      bailleurs: 'Funders and foundations',
+      entreprises: 'Companies',
+      recherche: 'Research',
+      institutions: 'Institutions',
+      associations: 'Associations and local partners',
+    },
+    featured: {
+      eyebrow: 'Featured partnership',
+      titleStrong: 'Ambalakalanoro,',
+      titleLight: 'a pilot program',
+      text: 'In western Madagascar, together with a growing number of scientific partners, we run a program that involves local communities and companies in restoring biodiversity. The goal: a model that can be replicated elsewhere.',
+      imageAlt: 'The Ambalakalanoro cirque and its forest',
+      link: 'Discover the site',
+    },
+    cta: {
+      titleStrong: 'Become a partner,',
+      titleLight: "let's talk.",
+      text: 'Financial or skills-based sponsorship, the Net Positive Impact program, research partnerships: we build each partnership with you.',
+      write: 'Write to us',
+    },
+  },
 
   // TODO traduction : page « Faire un don » encore en français (copie de fr.ts).
   don: structuredClone(fr.don),

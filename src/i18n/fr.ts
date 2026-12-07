@@ -1081,16 +1081,16 @@ const fr = {
       titleLight: 'de travailler ensemble',
       cards: [
         {
-          title: 'Financer un site',
-          text: "Les bailleurs et fondations financent la protection d'une forêt, le reboisement ou l'équipement des patrouilleurs, sur plusieurs années.",
+          title: 'Financer un projet',
+          text: "Les bailleurs et fondations participent au financement d'un projet sur plusieurs années : protéger une forêt, reboiser, équiper des patrouilleurs. Nous partageons notre expertise et construisons une relation dans la durée.",
         },
         {
           title: 'Mener la recherche',
-          text: "Universités et instituts inventorient les espèces, étudient les plantes et mesurent l'effet de nos actions sur le terrain.",
+          text: "Ensemble, nous inventorions les espèces, étudions les plantes et mesurons l'effet de nos actions sur le terrain.",
         },
         {
-          title: 'Développer une filière',
-          text: 'Les entreprises achètent et valorisent les productions locales, comme les huiles essentielles, qui font vivre les villages sans entamer la forêt.',
+          title: 'Développer les filières',
+          text: 'Nos partenaires valorisent et soutiennent directement les productions locales, comme les huiles essentielles, qui font vivre les villages sans empiéter sur les écosystèmes.',
         },
       ],
     },
@@ -1103,7 +1103,7 @@ const fr = {
       /** {count} : nombre de partenaires affichés. */
       countOne: '{count} partenaire',
       countMany: '{count} partenaires',
-      sitesLabel: 'Site concerné',
+      sitesLabel: 'Site concerné :',
       website: 'Site web',
       /** Lu par les lecteurs d'écran après « Site web ». */
       newTab: '(nouvel onglet)',
@@ -1118,9 +1118,10 @@ const fr = {
     /** Libellés des types de partenaires (src/data/partenaires.ts). */
     types: {
       bailleurs: 'Bailleurs et fondations',
+      entreprises: 'Entreprises',
       recherche: 'Recherche',
-      entreprises: 'Entreprises et filières',
-      associations: 'Associations',
+      institutions: 'Institutions',
+      associations: 'Associations et partenaires locaux',
     },
     featured: {
       eyebrow: 'Partenariat à la une',
