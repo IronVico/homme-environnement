@@ -7,6 +7,10 @@
 # quels à l'enregistrement (ex. `partners` des projets) ; les commentaires YAML à l'intérieur
 # du frontmatter, eux, sont perdus dès que l'ONG enregistre la fiche.
 #
+# Anglais : src/content/sites-en et projets-en ne contiennent que les textes, fusionnés avec le
+# fichier français (src/lib/content.ts) : objets champ par champ, listes élément par élément,
+# dans le même ordre. D'où deux collections « en anglais », aux champs tous facultatifs.
+#
 # Ce qui est encore en TypeScript (src/data/*.ts, src/i18n/*.ts : partenaires, équipe, chiffres,
 # textes de l'accueil et de l'ONG) n'est pas éditable ici : voir le plan de conversion dans la
 # PR du backoffice (issue #60).
@@ -61,9 +65,9 @@ collections:
     label: Sites
     label_singular: Site
     description: >-
-      Fiches des sites d'intervention (/sites/<pays>/<site>). Texte en français ; la version
-      anglaise du site affiche le même texte tant qu'il n'est pas traduit.
-      Les chiffres (hectares, années…) se changent dans src/data/chiffres.ts.
+      Fiches des sites d'intervention (/sites/<pays>/<site>), en français. La traduction anglaise
+      se modifie dans « Sites, en anglais ». Les chiffres (hectares, années…) se changent dans
+      src/data/chiffres.ts.
     folder: src/content/sites
     media_folder: /src/assets/photos
     public_folder: ../../assets/photos
@@ -103,13 +107,24 @@ collections:
           - { name: paragraphs, label: Paragraphes, widget: list, field: { name: paragraph, label: Paragraphe, widget: text } }
       - { name: location, label: Localisation, widget: string, required: false }
       - { name: habitat, label: Milieu naturel, widget: string, required: false }
+      - { name: status, label: Statut de protection, widget: string, required: false }
+      - name: challenge
+        label: "Section « L'enjeu aujourd'hui »"
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+          - { name: eyebrow, label: "Sur-titre (« L'urgence »)", widget: string }
+          - { name: titleStrong, label: Titre (début en gras), widget: string }
+          - { name: titleLight, label: Titre (suite), widget: string }
+          - { name: paragraphs, label: Paragraphes, widget: list, field: { name: paragraph, label: Paragraphe, widget: text } }
       - name: figures
         label: Bande de chiffres
         label_singular: Chiffre
         widget: list
         required: false
         collapsed: true
-        hint: "La valeur vient de src/data/chiffres.ts ; ici, le choix du chiffre et le texte qui suit."
+        hint: "La valeur vient de src/data/chiffres.ts ; ici, le choix du chiffre et le texte qui suit. L'ordre doit rester celui de la traduction anglaise."
         summary: "{{key}} : {{text}}"
         fields:
           - name: key
@@ -133,18 +148,29 @@ collections:
               - { label: Lacs, value: lakes }
               - { label: Familles, value: families }
               - { label: Élèves, value: pupils }
+              - { label: Associations, value: associations }
           - { name: text, label: Texte après le chiffre, widget: string }
           - { name: atLeast, label: "Valeur minimum (« 70+ »)", widget: boolean, required: false, default: false }
           - { name: approx, label: "Valeur approchée (« ≈ 12 »)", widget: boolean, required: false, default: false }
+      - name: speciesTitle
+        label: Titre de la section espèces (facultatif)
+        widget: object
+        required: false
+        collapsed: true
+        hint: "Sinon : « Les espèces que nous protégeons »."
+        fields:
+          - { name: strong, label: Début en gras, widget: string }
+          - { name: light, label: Suite, widget: string }
       - { name: speciesLead, label: Phrase d'introduction des espèces, widget: text, required: false }
       - name: species
         label: Espèces emblématiques
         label_singular: Espèce
         widget: list
         collapsed: true
-        summary: "{{name}}"
+        summary: "{{commonName}} ({{name}})"
         fields:
-          - { name: name, label: Nom, widget: string }
+          - { name: name, label: Nom scientifique, widget: string, hint: Affiché en italique. }
+          - { name: commonName, label: Nom commun, widget: string, required: false }
           - name: type
             label: Type (choisit l'icône)
             widget: select
@@ -180,6 +206,15 @@ collections:
               - { name: license, label: Licence (ex. CC BY-SA 4.0), widget: string, required: false }
               - { name: licenseUrl, label: Adresse de la licence, widget: string, required: false, pattern: ["^https?://", "Une adresse qui commence par https://"] }
               - { name: source, label: Adresse de la photo d'origine, widget: string, required: false, pattern: ["^https?://", "Une adresse qui commence par https://"] }
+      - name: actionsTitle
+        label: Titre de la section actions (facultatif)
+        widget: object
+        required: false
+        collapsed: true
+        hint: "Sinon : « Les actions que nous soutenons à <site> »."
+        fields:
+          - { name: strong, label: Début en gras, widget: string }
+          - { name: light, label: Suite, widget: string }
       - { name: actionsLead, label: Phrase d'introduction des actions, widget: text, required: false }
       - name: actions
         label: Actions sur le site
@@ -187,13 +222,15 @@ collections:
         widget: list
         required: false
         collapsed: true
-        summary: "{{title}}"
+        summary: "{{title}} {{text}}"
+        hint: "Avec un projet lié, la carte prend son icône et son titre."
         fields:
           - name: icon
             label: Pictogramme
             widget: select
+            required: false
             options: [shield, flask, tent, sprout, trees, graduation-cap, flower, droplets, droplet]
-          - { name: title, label: Titre, widget: string }
+          - { name: title, label: Titre, widget: string, required: false }
           - { name: text, label: Texte, widget: text }
           - name: project
             label: Projet lié
@@ -203,12 +240,30 @@ collections:
             search_fields: [title]
             display_fields: [title]
             required: false
+      - name: feature
+        label: Section mise en avant (après les actions)
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+          - { name: eyebrow, label: Sur-titre, widget: string }
+          - { name: titleStrong, label: Titre (début en gras), widget: string }
+          - { name: titleLight, label: Titre (suite), widget: string }
+          - { name: paragraphs, label: Paragraphes, widget: list, field: { name: paragraph, label: Paragraphe, widget: text } }
       - name: groups
         label: Groupements locaux
         widget: object
         required: false
         collapsed: true
         fields:
+          - name: title
+            label: Titre (facultatif)
+            widget: object
+            required: false
+            hint: "Sinon : « Ceux qui font vivre <site> »."
+            fields:
+              - { name: strong, label: Début en gras, widget: string }
+              - { name: light, label: Suite, widget: string }
           - { name: lead, label: Phrase d'introduction, widget: text }
           - name: items
             label: Groupements
@@ -217,7 +272,7 @@ collections:
             summary: "{{name}}"
             fields:
               - { name: name, label: Nom, widget: string }
-              - { name: role, label: Rôle, widget: text }
+              - { name: role, label: Rôle, widget: text, required: false }
               - name: icon
                 label: Pictogramme
                 widget: select
@@ -240,6 +295,21 @@ collections:
           - { name: name, label: Nom, widget: string }
           - { name: url, label: Site web, widget: string, required: false, pattern: ["^https?://", "Une adresse qui commence par https://"] }
       - { name: visitable, label: Site ouvert à la visite, widget: boolean, required: false, default: false, hint: "Affiche les boutons « Venir sur le terrain »." }
+      - name: parcel
+        label: "Encart « Protégez votre parcelle »"
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+          - { name: titleStrong, label: Titre (début en gras), widget: string }
+          - { name: titleLight, label: Titre (suite), widget: string }
+          - { name: text, label: Texte, widget: text }
+          - name: button
+            label: Bouton
+            widget: object
+            fields:
+              - { name: label, label: Libellé, widget: string }
+              - { name: url, label: Adresse, widget: string, pattern: ["^https?://", "Une adresse qui commence par https://"] }
       - name: cta
         label: Carte d'appel au don
         widget: object
@@ -259,24 +329,184 @@ collections:
           - { name: x, label: "Horizontal (%)", widget: number, value_type: float }
           - { name: y, label: "Vertical (%)", widget: number, value_type: float }
       - { name: order, label: Ordre dans la page pays (numéro du repère), widget: number, value_type: int }
+      - { name: fiche, label: Le site a sa fiche, widget: boolean, required: false, default: true, hint: "Décoché : les liens mènent à la page du pays (villages du Burkina Faso)." }
+
+  # ---------------------------------------------------------------------------------------------
+  - name: sites-en
+    label: Sites, en anglais
+    label_singular: Site (anglais)
+    description: >-
+      Traduction anglaise des fiches des sites. Seulement les textes : photos, chiffres et liens
+      viennent de la fiche française. Un champ vide garde le texte français. Dans les listes,
+      chaque élément traduit celui qui est à la même place dans la fiche française.
+    folder: src/content/sites-en
+    extension: md
+    format: frontmatter
+    create: false
+    delete: false
+    identifier_field: summary
+    summary: "{{slug}}"
+    fields:
+      - { name: name, label: Nom du site, widget: string, required: false, hint: "Seulement s'il change en anglais." }
+      - { name: region, label: Région, widget: string, required: false }
+      - { name: photoAlt, label: Description de la photo, widget: string, required: false }
+      - { name: summary, label: Accroche, widget: text, required: false }
+      - { name: tagline, label: Fin du titre de la fiche, widget: string, required: false }
+      - { name: intro, label: Chapeau, widget: text, required: false }
+      - name: story
+        label: Histoire du site
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+          - { name: titleStrong, label: Titre (début en gras), widget: string, required: false }
+          - { name: titleLight, label: Titre (suite), widget: string, required: false }
+          - { name: paragraphs, label: Paragraphes, widget: list, required: false, field: { name: paragraph, label: Paragraphe, widget: text } }
+      - name: challenge
+        label: "Section « L'enjeu aujourd'hui »"
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+          - { name: eyebrow, label: Sur-titre, widget: string, required: false }
+          - { name: titleStrong, label: Titre (début en gras), widget: string, required: false }
+          - { name: titleLight, label: Titre (suite), widget: string, required: false }
+          - { name: paragraphs, label: Paragraphes, widget: list, required: false, field: { name: paragraph, label: Paragraphe, widget: text } }
+      - { name: location, label: Localisation, widget: string, required: false }
+      - { name: habitat, label: Milieu naturel, widget: string, required: false }
+      - { name: status, label: Statut de protection, widget: string, required: false }
+      - name: figures
+        label: Bande de chiffres (textes, dans l'ordre de la fiche française)
+        label_singular: Chiffre
+        widget: list
+        required: false
+        collapsed: true
+        summary: "{{text}}"
+        fields:
+          - { name: text, label: Texte après le chiffre, widget: string, required: false }
+      - name: speciesTitle
+        label: Titre de la section espèces
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+          - { name: strong, label: Début en gras, widget: string, required: false }
+          - { name: light, label: Suite, widget: string, required: false }
+      - { name: speciesLead, label: Phrase d'introduction des espèces, widget: text, required: false }
+      - name: species
+        label: Espèces (dans l'ordre de la fiche française)
+        label_singular: Espèce
+        widget: list
+        required: false
+        collapsed: true
+        summary: "{{commonName}}"
+        fields:
+          - { name: commonName, label: Nom commun, widget: string, required: false }
+          - { name: text, label: Texte, widget: text, required: false }
+          - { name: photoAlt, label: Description de la photo, widget: string, required: false }
+      - name: actionsTitle
+        label: Titre de la section actions
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+          - { name: strong, label: Début en gras, widget: string, required: false }
+          - { name: light, label: Suite, widget: string, required: false }
+      - { name: actionsLead, label: Phrase d'introduction des actions, widget: text, required: false }
+      - name: actions
+        label: Actions (dans l'ordre de la fiche française)
+        label_singular: Action
+        widget: list
+        required: false
+        collapsed: true
+        summary: "{{title}} {{text}}"
+        fields:
+          - { name: title, label: Titre, widget: string, required: false }
+          - { name: text, label: Texte, widget: text, required: false }
+      - name: feature
+        label: Section mise en avant
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+          - { name: eyebrow, label: Sur-titre, widget: string, required: false }
+          - { name: titleStrong, label: Titre (début en gras), widget: string, required: false }
+          - { name: titleLight, label: Titre (suite), widget: string, required: false }
+          - { name: paragraphs, label: Paragraphes, widget: list, required: false, field: { name: paragraph, label: Paragraphe, widget: text } }
+      - name: groups
+        label: Groupements locaux
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+          - name: title
+            label: Titre
+            widget: object
+            required: false
+            fields:
+              - { name: strong, label: Début en gras, widget: string, required: false }
+              - { name: light, label: Suite, widget: string, required: false }
+          - { name: lead, label: Phrase d'introduction, widget: text, required: false }
+          - name: items
+            label: Groupements (dans l'ordre de la fiche française)
+            label_singular: Groupement
+            widget: list
+            required: false
+            summary: "{{name}}"
+            fields:
+              - { name: name, label: Nom, widget: string, required: false }
+              - { name: role, label: Rôle, widget: text, required: false }
+      - name: partners
+        label: Partenaires (dans l'ordre de la fiche française)
+        label_singular: Partenaire
+        widget: list
+        required: false
+        collapsed: true
+        summary: "{{name}}"
+        fields:
+          - { name: name, label: Nom, widget: string, required: false }
+      - name: parcel
+        label: "Encart « Protégez votre parcelle »"
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+          - { name: titleStrong, label: Titre (début en gras), widget: string, required: false }
+          - { name: titleLight, label: Titre (suite), widget: string, required: false }
+          - { name: text, label: Texte, widget: text, required: false }
+          - name: button
+            label: Bouton
+            widget: object
+            required: false
+            fields:
+              - { name: label, label: Libellé, widget: string, required: false }
+      - name: cta
+        label: Carte d'appel au don
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+          - { name: titleStrong, label: Titre (début en gras), widget: string, required: false }
+          - { name: titleLight, label: Titre (suite), widget: string, required: false }
+          - { name: text, label: Texte, widget: text, required: false }
 
   # ---------------------------------------------------------------------------------------------
   - name: projets
     label: Projets
     label_singular: Projet
     description: >-
-      Projets de l'ONG (/projets/<projet>). Texte en français ; la version anglaise du site
-      affiche le même texte tant qu'il n'est pas traduit.
+      Projets de l'ONG (/projets/<projet>), en français. La traduction anglaise se modifie dans
+      « Projets, en anglais ».
     folder: src/content/projets
     media_folder: /src/assets/photos
     public_folder: ../../assets/photos
     extension: md
     format: frontmatter
-    create: true
-    # Un projet peut être cité par une fiche de site : suppression réservée à l'équipe technique.
+    # Un nouveau projet demande sa traduction anglaise (fichier du même nom dans projets-en) ;
+    # un projet peut être cité par un site : création et suppression réservées à l'équipe technique.
+    create: false
     delete: false
     identifier_field: title
-    slug: "{{slug}}"
     summary: "{{title}}"
     sortable_fields: [order, title]
     fields:
@@ -299,7 +529,7 @@ collections:
           - { label: Madagascar, value: madagascar }
           - { label: Burkina Faso, value: burkina-faso }
       - name: sites
-        label: Sites (avec fiche)
+        label: Sites du projet (dans l'ordre d'affichage)
         widget: relation
         collection: sites
         value_field: "{{slug}}"
@@ -307,12 +537,13 @@ collections:
         display_fields: [name]
         multiple: true
         required: false
-      - name: otherSites
-        label: Autres lieux (sans fiche)
+      - name: places
+        label: Lieux affichés (facultatif)
         widget: list
         required: false
+        hint: "À la place des noms des sites, sur les cartes et l'en-tête : « Kollo, Torem, Koro »."
         field: { name: place, label: Lieu, widget: string }
-      - { name: summary, label: Texte court des cartes, widget: text }
+      - { name: summary, label: Sous-titre (texte court des cartes), widget: text }
       - name: icon
         label: Pictogramme de la carte
         widget: select
@@ -326,6 +557,20 @@ collections:
       - { name: heroPhoto, label: Photo d'en-tête (si différente), widget: image, required: false }
       - { name: heroPhotoPosition, label: Cadrage de la photo d'en-tête, widget: string, required: false }
       - { name: photoAlt, label: Description de la photo d'en-tête, widget: string, required: false }
+      - name: heroLink
+        label: Bouton de l'en-tête vers un site (facultatif)
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+          - { name: label, label: "Libellé (« Séjourner à Vohimana »)", widget: string }
+          - name: site
+            label: Site
+            widget: relation
+            collection: sites
+            value_field: "{{slug}}"
+            search_fields: [name]
+            display_fields: [name]
       - name: figures
         label: Bande de chiffres
         label_singular: Chiffre
@@ -378,8 +623,34 @@ collections:
           - { name: title, label: Titre, widget: string }
           - { name: text, label: Texte, widget: text }
       - { name: whereLead, label: Phrase « Où se déroule le projet », widget: text, required: false }
+      - name: where
+        label: Ce que le projet fait sur chaque site (facultatif)
+        label_singular: Site
+        widget: list
+        required: false
+        collapsed: true
+        hint: Remplace l'accroche du site dans la liste « Où ». Un site absent garde son accroche.
+        fields:
+          - name: site
+            label: Site
+            widget: relation
+            collection: sites
+            value_field: "{{slug}}"
+            search_fields: [name]
+            display_fields: [name]
+          - { name: text, label: Texte, widget: text }
       # `partners` (identifiants de src/data/partenaires.ts ou { name, url }) n'est pas éditable
       # ici : le CMS ne sait pas mêler les deux formes. Conservé tel quel à l'enregistrement.
+      - name: related
+        label: Projets liés, en bas de fiche (facultatif)
+        widget: relation
+        collection: projets
+        value_field: "{{slug}}"
+        search_fields: [title]
+        display_fields: [title]
+        multiple: true
+        required: false
+        hint: Sinon, les trois projets suivants.
       - name: cta
         label: Bandeau d'appel au don
         widget: object
@@ -391,4 +662,106 @@ collections:
           - { name: text, label: Texte, widget: text }
           - { name: photo, label: Photo de fond, widget: image, required: false }
           - { name: photoPosition, label: Cadrage de la photo, widget: string, required: false, default: "50% 45%" }
+      - { name: body, label: Texte du projet, widget: markdown, required: false, buttons: [bold, italic, link, bulleted-list, numbered-list], editor_components: [] }
+
+  # ---------------------------------------------------------------------------------------------
+  - name: projets-en
+    label: Projets, en anglais
+    label_singular: Projet (anglais)
+    description: >-
+      Traduction anglaise des projets. Seulement les textes : photos, chiffres et liens viennent
+      du projet français. Un champ vide garde le texte français. Dans les listes, chaque élément
+      traduit celui qui est à la même place dans le projet français.
+    folder: src/content/projets-en
+    extension: md
+    format: frontmatter
+    create: false
+    delete: false
+    identifier_field: title
+    summary: "{{title}}"
+    fields:
+      - { name: title, label: Titre, widget: string, required: false }
+      - name: places
+        label: Lieux affichés
+        widget: list
+        required: false
+        field: { name: place, label: Lieu, widget: string }
+      - { name: summary, label: Sous-titre (texte court des cartes), widget: text, required: false }
+      - { name: shortTitle, label: Nom court (fil d'Ariane), widget: string, required: false }
+      - { name: tagline, label: Fin du titre de la fiche, widget: string, required: false }
+      - { name: intro, label: Chapeau, widget: text, required: false }
+      - { name: photoAlt, label: Description de la photo d'en-tête, widget: string, required: false }
+      - name: heroLink
+        label: Bouton de l'en-tête
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+          - { name: label, label: Libellé, widget: string, required: false }
+      - name: figures
+        label: Bande de chiffres (dans l'ordre du projet français)
+        label_singular: Chiffre
+        widget: list
+        required: false
+        collapsed: true
+        summary: "{{text}}"
+        fields:
+          - { name: unit, label: Unité, widget: string, required: false }
+          - { name: text, label: Texte, widget: string, required: false }
+      - name: story
+        label: Section « Le projet »
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+          - { name: titleStrong, label: Titre (début en gras), widget: string, required: false }
+          - { name: titleLight, label: Titre (suite), widget: string, required: false }
+          - { name: photoAlt, label: Description de la photo, widget: string, required: false }
+          - { name: photoCaption, label: Légende, widget: string, required: false }
+          - name: note
+            label: Encart
+            widget: object
+            required: false
+            fields:
+              - { name: title, label: Début en gras, widget: string, required: false }
+              - { name: text, label: Suite, widget: text, required: false }
+      - name: steps
+        label: Étapes (dans l'ordre du projet français)
+        label_singular: Étape
+        widget: list
+        required: false
+        collapsed: true
+        summary: "{{title}}"
+        fields:
+          - { name: title, label: Titre, widget: string, required: false }
+          - { name: text, label: Texte, widget: text, required: false }
+      - { name: whereLead, label: Phrase « Où se déroule le projet », widget: text, required: false }
+      - name: where
+        label: Ce que le projet fait sur chaque site (dans l'ordre du projet français)
+        label_singular: Site
+        widget: list
+        required: false
+        collapsed: true
+        summary: "{{text}}"
+        fields:
+          - { name: text, label: Texte, widget: text, required: false }
+      - name: partners
+        label: Partenaires (dans l'ordre du projet français)
+        label_singular: Partenaire
+        widget: list
+        required: false
+        collapsed: true
+        hint: "Seulement les partenaires écrits en toutes lettres dans le projet français ; laisser vide la place d'un partenaire de la liste générale (son nom vient de src/data/partenaires.ts)."
+        summary: "{{name}}"
+        fields:
+          - { name: name, label: Nom, widget: string, required: false }
+      - name: cta
+        label: Bandeau d'appel au don
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+          - { name: titleStrong, label: Titre (début en gras), widget: string, required: false }
+          - { name: titleLight, label: Titre (suite), widget: string, required: false }
+          - { name: text, label: Texte, widget: text, required: false }
       - { name: body, label: Texte du projet, widget: markdown, required: false, buttons: [bold, italic, link, bulleted-list, numbered-list], editor_components: [] }

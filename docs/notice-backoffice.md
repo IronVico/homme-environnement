@@ -13,7 +13,7 @@ Le backoffice ne doit pas être partagé : une seule personne s'y connecte, avec
 
 ## 2. Modifier un texte
 
-1. Dans **Contenus**, choisissez **Sites** ou **Projets**, puis la fiche à modifier.
+1. Dans **Contenus**, choisissez **Sites** ou **Projets**, puis la fiche à modifier. La version anglaise se modifie dans **Sites, en anglais** et **Projets, en anglais**.
 2. Modifiez les champs. Les champs marqués d'un astérisque (\*) sont obligatoires ; sous certains champs, une phrase grise explique à quoi ils servent.
 3. Les blocs repliés (« Histoire du site », « Espèces emblématiques »…) s'ouvrent d'un clic sur leur titre. Dans une liste, **Ajouter** crée un élément ; les trois points à droite d'un élément permettent de le déplacer ou de le supprimer.
 4. L'œil en haut à gauche affiche ou masque l'aperçu.
@@ -22,6 +22,7 @@ Quelques règles pour que le site reste lisible et accessible :
 
 - **Description de la photo** : décrivez en une phrase ce que montre la photo (« Deux femmes dansent lors d'une fête de village »). Elle est lue aux personnes aveugles.
 - Phrases courtes, sans majuscules d'emphase ni texte tout en gras.
+- **Anglais** : un champ laissé vide affiche le texte français. Dans les listes (espèces, actions, chiffres…), chaque élément traduit celui qui est à la même place dans la fiche française : si vous ajoutez, retirez ou déplacez un élément en français, faites de même en anglais.
 - Les **chiffres** des sites (hectares, années, espèces) ne se changent pas ici : envoyez-les à Victor.
 
 ## 3. Ajouter ou changer une photo
