@@ -30,6 +30,25 @@ function collectNoindex() {
   };
 }
 
+/**
+ * Backoffice (public/admin/index.html) : le serveur de dev ne sert pas l'index d'un dossier de
+ * public/, /admin/ y répondrait 404. En build, Vercel et Apache le servent d'eux-mêmes.
+ * @returns {import('astro').AstroIntegration}
+ */
+function adminIndexInDev() {
+  return {
+    name: 'lhe-admin-dev',
+    hooks: {
+      'astro:server:setup': ({ server }) => {
+        server.middlewares.use((req, _res, next) => {
+          if (req.url === '/admin' || req.url === '/admin/') req.url = '/admin/index.html';
+          next();
+        });
+      },
+    },
+  };
+}
+
 // https://astro.build/config
 export default defineConfig({
   // Domaine de production : sert aux URL absolues (canonical, Open Graph, hreflang).
@@ -44,6 +63,7 @@ export default defineConfig({
     '/en/actions/madagascar': '/en/sites/madagascar',
   },
   integrations: [
+    adminIndexInDev(),
     // Avant le sitemap : les hooks astro:build:done s'exécutent dans cet ordre.
     collectNoindex(),
     sitemap({
