@@ -1,9 +1,10 @@
 /**
  * Chiffres de Madagascar et de ses sites, réunis ici pour être changés en un seul endroit.
  *
- * Sources : présentations PDF des sites remises par l'ONG en octobre 2026 (Ambalakalanoro,
- * Ambohidravy, Fohisokina, Mont-Passot), qui font référence. Vohimana et les chiffres
- * nationaux viennent encore de l'ancien site et du rapport 2025. Un chiffre absent n'est pas affiché sur la page pays et s'affiche
+ * Sources : corrections de l'ONG (document « Propositions correction site web », décembre 2026),
+ * qui font référence pour les chiffres clés des fiches et la page Burkina Faso ; présentations PDF
+ * des sites (octobre 2026) pour le reste. Les chiffres nationaux de Madagascar viennent encore de
+ * l'ancien site et du rapport 2025. Un chiffre absent n'est pas affiché sur la page pays et s'affiche
  * « [à fournir] » sur la fiche du site ; `null` pour un site affiche « [Chiffres à fournir] »
  * sur la page pays. Les chiffres affichés sur une fiche sont choisis dans le
  * frontmatter du site (champ `figures`).
@@ -44,19 +45,20 @@ export interface SiteFigures {
   families?: number;
   /** Élèves sensibilisés dans les écoles. */
   pupils?: number;
+  /** Associations locales qui portent les activités du site. */
+  associations?: number;
 }
 
-/**
- * Chiffres de la page Burkina Faso (un seul site, Kollo et Guiaro).
- * TODO ONG : valeurs à fournir ; tant qu'elles manquent, la page affiche « [à fournir] ».
- */
-export const BURKINA: { hectares?: number; families?: number; pupils?: number } = {
-  /** Surface protégée à Kollo et Guiaro, en hectares. */
-  hectares: undefined,
-  /** Familles ayant accès à l'eau potable grâce à l'adduction solaire. */
-  families: undefined,
-  /** Élèves sensibilisés dans les écoles. */
-  pupils: undefined,
+/** Chiffres clés de la page Burkina Faso (corrections de l'ONG, décembre 2026). */
+export const BURKINA = {
+  /** Corridor naturel entre Kaboré Tambi et Nazinga, en hectares… */
+  corridorHectares: 4500,
+  /** …et sa longueur, en kilomètres. */
+  corridorKm: 41,
+  /** Villages accompagnés : Kollo, Torem et Koro, commune de Guiaro. */
+  villages: 3,
+  /** Femmes actives à Kollo et Torem. */
+  women: 45,
 };
 
 export const MADAGASCAR = {
@@ -136,16 +138,27 @@ export const ONG = {
 /** Par site, clé = nom du fichier dans src/content/sites. */
 export const SITE_FIGURES: Record<string, SiteFigures | null> = {
   // TODO ONG : années de présence à confirmer (année de création du site de Vohimana).
-  vohimana: { hectares: 2200, years: 30, beneficiaries: 1400, lemurSpecies: 12, frogSpecies: 70, medicinalPlants: 160 },
+  // hectares : surface en gestion (1 545 ha, dont 595 ha de forêt primaire).
+  vohimana: {
+    hectares: 1545,
+    reforested: 400,
+    years: 30,
+    beneficiaries: 1400,
+    lemurSpecies: 12,
+    frogSpecies: 70,
+    medicinalPlants: 160,
+    associations: 9,
+  },
   // years et beneficiaries d'Ambalakalanoro, beneficiaries de Mont-Passot : ancien site, absents des PDF.
+  // TODO ONG : 5 espèces de lémuriens dans les chiffres clés, 6 dans l'intro des espèces (à arbitrer).
   ambalakalanoro: {
-    hectares: 200,
+    hectares: 230,
     naturalForest: 50,
     reforested: 100,
     years: 12,
     beneficiaries: 850,
     animalSpecies: 110,
-    lemurSpecies: 6,
+    lemurSpecies: 5,
   },
   'mont-passot': {
     hectares: 190,
@@ -169,7 +182,6 @@ export const SITE_FIGURES: Record<string, SiteFigures | null> = {
     threatenedSpecies: 24,
     lemurSpecies: 8,
   },
-  angodroabe: null, // À FOURNIR
-  // Burkina Faso : un seul site, mêmes chiffres que la page pays (BURKINA, à fournir).
-  'kollo-guiaro': { hectares: BURKINA.hectares, families: BURKINA.families, pupils: BURKINA.pupils },
+  // Burkina Faso : les trois villages, présentés sur la page pays ; surface du corridor.
+  'kollo-guiaro': { hectares: BURKINA.corridorHectares },
 };

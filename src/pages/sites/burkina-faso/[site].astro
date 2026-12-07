@@ -5,7 +5,7 @@ import SitePage from '../../../components/SitePage.astro';
 
 /** Une fiche par site du Burkina Faso (src/content/sites). */
 export const getStaticPaths = (async () => {
-  const sites = await getCollection('sites', ({ data }) => data.country === 'burkina-faso');
+  const sites = await getCollection('sites', ({ data }) => data.country === 'burkina-faso' && data.fiche);
   return sites.map((site) => ({ params: { site: site.id }, props: { site } }));
 }) satisfies GetStaticPaths;
 

@@ -1,14 +1,15 @@
-import { getCollection } from 'astro:content';
 import { SITE_FIGURES } from '../data/chiffres';
-import { sitePath } from '../data/navigation';
+import { pagePath, sitePath } from '../data/navigation';
 import type { COUNTRIES } from '../data/projets';
 import { t, type Lang } from '../i18n';
+import { getSites } from './content';
 
 const NBSP = ' ';
 
 /**
  * Sites d'un pays mis en forme pour SitesExplorer (carte et cartes des sites),
  * dans l'ordre de la collection. `exclude` : sites à ne pas montrer (identifiants).
+ * Un site sans fiche (villages du Burkina Faso) mène à la section des villages de la page pays.
  */
 export async function getExplorerSites(
   lang: Lang,
@@ -26,10 +27,7 @@ export async function getExplorerSites(
     return hectares === undefined ? undefined : `${formatNumber(hectares)}${NBSP}${labels.hectares}`;
   };
 
-  const sites = await getCollection(
-    'sites',
-    ({ id, data }) => data.country === country && !exclude.includes(id),
-  );
+  const sites = await getSites(lang, ({ id, data }) => data.country === country && !exclude.includes(id));
 
   return sites
     .sort((a, b) => a.data.order - b.data.order)
@@ -44,7 +42,9 @@ export async function getExplorerSites(
       mapPosition: site.data.mapPosition,
       figure: siteHectares(site.id),
       figureMissing: labels.figuresMissing,
-      href: sitePath(lang, site.id, country),
-      linkLabel: labels.link,
+      href: site.data.fiche
+        ? sitePath(lang, site.id, country)
+        : `${pagePath(lang, country === 'burkina-faso' ? 'burkina' : 'madagascar')}#villages`,
+      linkLabel: site.data.fiche ? labels.link : dict.projet.where.all[country],
     }));
 }

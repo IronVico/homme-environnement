@@ -1,5 +1,8 @@
-/** Thèmes des projets ; libellés dans src/i18n (projets.themes), dans cet ordre pour les filtres. */
-export const PROJECT_THEMES = ['conservation', 'reboisement', 'sante', 'filieres', 'education'] as const;
+/**
+ * Catégories des projets ; libellés dans src/i18n (projets.themes), dans cet ordre pour les
+ * filtres et pour la page « Nos projets » (corrections de l'ONG, décembre 2026).
+ */
+export const PROJECT_THEMES = ['conservation', 'restauration', 'filieres', 'sante', 'education'] as const;
 
 /** Pays d'intervention ; libellés dans src/i18n (projets.countries). */
 export const COUNTRIES = ['madagascar', 'burkina-faso'] as const;
@@ -10,14 +13,19 @@ export const COUNTRIES = ['madagascar', 'burkina-faso'] as const;
  */
 export const PROJECT_ICONS = [
   'shield',
-  'flask',
-  'tent',
+  'users',
+  'binoculars',
   'sprout',
-  'trees',
-  'graduation-cap',
-  'flower',
+  'waypoints',
   'droplets',
-  'droplet',
+  'flower',
+  'nut',
+  'hexagon',
+  'trees',
+  'scissors',
+  'tent',
+  'flask',
+  'graduation-cap',
 ] as const;
 
 /**
@@ -26,22 +34,16 @@ export const PROJECT_ICONS = [
  * Contient tous les PROJECT_ICONS : la pastille de thème du hero reprend l'icône du projet.
  */
 export const PROJECT_DETAIL_ICONS = [
-  'droplets',
+  ...PROJECT_ICONS,
   'leaf',
-  'flask',
-  'users',
-  'sprout',
-  'trees',
   'search',
   'store',
-  'shield',
   'map-pin',
   'calendar',
   'droplet',
   'sun',
-  'graduation-cap',
   'hand-heart',
-  'tent',
-  'flower',
   'coins',
+  'school',
+  'globe',
 ] as const;

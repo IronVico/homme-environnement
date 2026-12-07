@@ -60,7 +60,7 @@ const en: Dictionary = {
     footer: [
       { title: 'The NGO', links: ['Our approach', 'Our history', 'Team', 'Partners and funders'] },
       { title: 'Our sites', links: ['Madagascar', 'Burkina Faso'] },
-      { title: 'Our projects', links: ['Conservation', 'Reforestation', 'Health', 'Aromatic plants', 'All projects'] },
+      { title: 'Our projects', links: ['Conservation', 'Restoration', 'Health', 'Aromatic plants', 'All projects'] },
       { title: 'Get involved', links: ['Individuals', 'Internships and volunteering', 'Companies'] },
       { title: 'Resources', links: ['Reports and studies', 'Photo gallery', 'Contact'] },
     ],
@@ -168,27 +168,325 @@ const en: Dictionary = {
     partners: { ...fr.home.partners, link: 'See all our partners' },
   },
 
-  // TODO traduction : contenu de la page Madagascar encore en français (copie de fr.ts).
-  madagascar: structuredClone(fr.madagascar),
+  // TODO traduction : page Madagascar traduite, à relire par l'ONG.
+  madagascar: {
+    title: 'Madagascar',
+    description:
+      'Man & the Environment created several protected areas in Madagascar: 5 sites, exceptionally rich in endemic species, managed with local communities.',
+    hero: {
+      titleStrong: 'Madagascar,',
+      titleLight: 'a land of life and of the future.',
+      lead: 'Man & the Environment created several areas that were not protected, despite their exceptional wealth of endemic species. Today, several projects are being handed over to local stakeholders: proof that the biodiversity, economy and empowerment approach works.',
+      cta: 'Discover our {count} sites',
+      imageAlt: 'Aerial view of forests and mangroves by the sea, Madagascar',
+    },
+    statsLabel: 'Madagascar in figures',
+    stats: [
+      {
+        unit: 'ha',
+        text: 'protected across 5 sites, from rainforest to mangroves.',
+        illustrationLabel: 'Protected area',
+      },
+      {
+        unit: undefined,
+        text: 'direct beneficiaries of our work, out of about 5,700 inhabitants.',
+        illustrationLabel: 'Share of inhabitants who benefit',
+      },
+      {
+        unit: undefined,
+        text: 'threatened animal species found on our sites.',
+        illustrationLabel: 'Threatened species',
+      },
+    ],
+    sites: {
+      titleStrong: 'Our {count} sites',
+      titleLight: 'in Madagascar',
+      lead: 'Forests unique in the world, protected with the local communities who live from them. Choose a site on the map.',
+      figuresMissing: '[Figures to be provided]',
+      hectares: 'ha',
+      link: 'See the site',
+      map: {
+        label: 'Map of our sites in Madagascar',
+        capital: 'Antananarivo',
+        channel: 'Mozambique Channel',
+        ocean: 'Indian Ocean',
+        north: 'N',
+      },
+    },
+    projects: {
+      titleStrong: 'Our projects',
+      titleLight: 'in Madagascar',
+      lead: 'Each project combines nature protection and income for communities, on one or more of our sites.',
+    },
+    cta: {
+      titleStrong: 'Supporting Madagascar',
+      titleLight: 'means protecting species found nowhere else.',
+      text: 'Your donation directly funds the work on our sites.',
+      field: 'Visit the field',
+    },
+  },
 
-  // TODO traduction : contenu de la page Burkina Faso encore en français (copie de fr.ts).
-  burkina: structuredClone(fr.burkina),
+  // TODO traduction : page Burkina Faso traduite, à relire par l'ONG.
+  burkina: {
+    title: 'Burkina Faso',
+    description:
+      'In southern Burkina Faso, Man & the Environment has supported the women of three villages, Kollo, Torem and Koro, since 2011, and protects with them the elephant corridor between Kaboré Tambi and Nazinga.',
+    hero: {
+      titleStrong: 'Burkina Faso,',
+      titleLight: 'women and elephants at the heart of the project.',
+      lead: 'In southern Burkina Faso, since 2011 we have supported the women of three villages who live from the fruits of their ecosystem. By supporting them in a sustainable approach, we also protect the corridor used by elephants, a route already altered by human activity.',
+      cta: 'Discover our work',
+      imageAlt: 'A herd of elephants crosses a red dirt track, Burkina Faso',
+    },
+    statsLabel: 'Burkina Faso in figures',
+    stats: {
+      corridor: { unit: 'ha', text: 'of natural corridor, over {km} km.' },
+      villages: { text: 'villages supported: Kollo, Torem and Koro, in the municipality of Guiaro.' },
+      women: { text: 'women active in Kollo and Torem.' },
+    },
+    villages: {
+      titleStrong: 'Three villages,',
+      titleLight: 'in the municipality of Guiaro',
+      items: [
+        {
+          name: 'Kollo',
+          title: "Shea soap and the Women's House",
+          text: "25 women turn shea butter into soap. They have a Women's House where they meet, produce, store and sell. Each of them was also given hens to start a small poultry farm. Next step: reviving the vegetable garden.",
+        },
+        {
+          name: 'Torem',
+          title: 'Soumbala and honey',
+          text: '20 women produce soumbala, a traditional condiment sold as far as Ouagadougou. Seven of them are beekeepers and look after 21 hives. Honey is in high demand: almost every woman in the group wants to be trained.',
+        },
+        {
+          name: 'Koro',
+          title: 'Balanites products',
+          text: 'The women of Koro make oil, soap and juice from the fruit of the balanites, a typical savannah tree. They have a mill and grow a moringa garden.',
+        },
+      ],
+      pin: 'Guiaro',
+    },
+    corridor: {
+      eyebrow: 'The corridor',
+      titleStrong: 'A vital passage',
+      titleLight: 'between two protected areas.',
+      paragraphs: [
+        'In southern Burkina Faso, in the province of Nahouri, 4,500 hectares of wooded savannah link Kaboré Tambi National Park to Nazinga. Elephants use it to move from one area to the other.',
+        'The corridor is covered with shea and other useful trees. Elephants eat their leaves. The women of the nearby villages harvest their fruit.',
+        'But the corridor is shrinking. Cotton farming drives people to cut down trees to extend their fields. In similar corridors in neighbouring Ghana, recent studies show that advancing crops, grazing and noise force elephants to change their routes.',
+      ],
+      sources: 'Sources: CIFOR-ICRAF, 2024; J. K. Binlinla, Pachyderm no. 63, 2022.',
+    },
+    approach: {
+      eyebrow: 'Our approach',
+      titleStrong: 'Trees worth more',
+      titleLight: 'standing than cut down.',
+      paragraphs: [
+        'For the women of Kollo, Torem and Koro, savannah trees are a resource: from them they make shea butter and soap, soumbala, honey and balanites oil. Every activity that brings them an income is a reason to keep the trees standing, and so to preserve the elephants’ passage.',
+        'We support them in this: training, equipment, finding buyers. This is our Net Positive Impact approach: helping those who protect nature to make a better living from it.',
+      ],
+    },
+    people: {
+      titleStrong: 'The people',
+      titleLight: 'behind the site',
+      lead: 'The women of the villages lead the activities. We stand by them, with Ga Mo Wigna.',
+      items: [
+        { name: 'The Kollo soap-making group', role: '25 women who turn shea into soap' },
+        { name: 'The Torem soumbala group', role: '20 women, including 7 beekeepers' },
+        { name: 'The women of Koro', role: 'Balanites oil, soap and juice' },
+        { name: 'Ga Mo Wigna', role: 'The Burkinabe NGO that has supported the groups day to day since 2011' },
+        { name: 'Bernadette Sebego', role: 'Field coordinator' },
+      ],
+    },
+    projects: {
+      titleStrong: 'Our projects',
+      titleLight: 'in Burkina Faso',
+      caption: 'Projects carried out in Burkina Faso, what is done there and in which villages',
+      columns: { project: 'Project', what: 'What happens in Burkina Faso', villages: 'Villages' },
+      rows: [
+        {
+          project: 'produits-savane',
+          what: 'The women turn shea into soap, néré into soumbala and balanites fruit into oil, soap and juice',
+          villages: 'Kollo, Torem, Koro',
+        },
+        {
+          project: 'apiculture-elevage',
+          what: '7 beekeepers look after 21 hives; the women of Kollo have started a small poultry farm',
+          villages: 'Torem (honey), Kollo (hens)',
+        },
+        {
+          project: 'agroforesterie',
+          what: 'Moringa garden; vegetable garden to be revived',
+          villages: 'Koro, Kollo',
+        },
+        {
+          project: 'huiles-essentielles',
+          what: 'The local team has mastered lemongrass distillation; the plantations need to be revived',
+          villages: 'Kollo',
+        },
+        {
+          project: 'corridors-ecologiques',
+          what: 'By living from savannah trees, the women have every reason to protect them, and with them the elephants’ passage between Kaboré Tambi and Nazinga',
+          villages: 'All 3 villages',
+        },
+        {
+          project: 'education-environnementale',
+          what: '“Meet the elephants” trip to Nazinga for 48 pupils (March 2025); training for the groups',
+          villages: '3 villages',
+        },
+      ],
+    },
+    sites: {
+      map: {
+        label: 'Map of Burkina Faso: the municipality of Guiaro, home to Kollo, Torem and Koro',
+        capital: 'Ouagadougou',
+        north: 'N',
+        neighbours: ['Mali', 'Niger', 'Ghana', "Côte d'Ivoire", 'Togo', 'Benin'],
+        note: 'Approximate position, to be confirmed.',
+      },
+    },
+    cta: {
+      titleStrong: 'Help the women of Kollo, Torem and Koro',
+      titleLight: 'go further.',
+      text: 'The women have expressed their needs themselves. Help us make their activities last, to protect this corridor that West African elephant populations depend on.',
+      projects: 'All our projects',
+    },
+  },
 
   projectCard: {
     link: 'See the project',
     sitesLabel: 'Sites',
   },
 
-  // TODO traduction : fiches site encore en français (copie de fr.ts).
-  site: structuredClone(fr.site),
+  // TODO traduction : gabarit des fiches site traduit, à relire par l'ONG.
+  site: {
+    title: '{name}, Madagascar',
+    country: 'Madagascar',
+    missing: '[to be provided]',
+    photoMissing: '[Photo to be provided]',
+    donate: 'Support {name}',
+    field: 'Visit the field',
+    statsLabel: '{name} in figures',
+    units: {
+      hectares: 'ha',
+      naturalForest: 'ha',
+      mangrove: 'ha',
+      conservationArea: 'ha',
+      reforested: 'ha',
+      years: 'years',
+    } as Partial<Record<string, string>>,
+    defaultFigures: [
+      { key: 'hectares', text: 'protected on the site.' },
+      { key: 'years', text: 'on the site.' },
+      { key: 'beneficiaries', text: 'direct beneficiaries.' },
+    ],
+    storyMissing: { titleStrong: 'The story', titleLight: 'of the site.' },
+    location: 'Location',
+    habitat: 'Habitat',
+    status: 'Status',
+    mapLabel: 'Map of Madagascar: {name} ({region}), among our other sites',
+    species: {
+      titleStrong: 'The species',
+      titleLight: 'we protect',
+      status: {
+        CR: 'Critically Endangered · IUCN CR',
+        EN: 'Endangered · IUCN EN',
+        VU: 'Vulnerable · IUCN VU',
+        NT: 'Near Threatened · IUCN NT',
+        LC: 'Least Concern · IUCN LC',
+        endemique: 'Endemic',
+      },
+    },
+    actions: {
+      titleStrong: 'The work we support',
+      titleLight: 'in {name}',
+    },
+    people: {
+      titleStrong: 'The people',
+      titleLight: 'behind {name}',
+      partners: 'Site partners',
+      newTab: '(new tab)',
+    },
+    cta: {
+      titleStrong: 'Supporting {name}',
+      titleLight: 'means protecting species found nowhere else.',
+      text: 'Your donation directly funds the work on the site.',
+    },
+    nav: {
+      label: 'Other sites',
+      all: 'All our sites in Madagascar',
+      next: 'Next site: {name}',
+    },
+    burkina: {
+      title: '{name}, Burkina Faso',
+      country: 'Burkina Faso',
+      mapLabel: 'Map of Burkina Faso: {name} ({region})',
+      heroActions: 'Our work on the site',
+      projects: 'All our projects',
+      species: {
+        titleStrong: 'Wildlife and plants',
+        titleLight: 'of the site',
+      },
+      nav: {
+        all: 'Burkina Faso',
+        other: 'Our sites in Madagascar',
+      },
+    },
+  },
 
-  // TODO traduction : page « Nos projets » encore en français (copie de fr.ts).
+  // TODO traduction : page « Nos projets » traduite, à relire par l'ONG.
   projets: {
-    ...structuredClone(fr.projets),
+    title: 'Our projects',
+    description:
+      'Protecting nature and providing income for local people: the projects of Man & the Environment, carried out with local communities in Madagascar and Burkina Faso.',
+    hero: {
+      titleStrong: 'Our projects,',
+      titleLight: 'led by communities.',
+      lead: 'On each of our sites, it is local people who protect the forest, replant trees and create their own activities. We support them directly, in Madagascar and Burkina Faso.',
+      imageAlt: 'Villagers meeting under a tree, village of Kollo, Burkina Faso',
+    },
+    model: {
+      titleStrong: 'One model,',
+      titleLight: 'many sites',
+      text: 'Our methods were born in Vohimana. The communities of our other sites have adapted them to their own land, in Madagascar and in Burkina Faso.',
+      label: 'Our projects in figures',
+      projects: 'projects.',
+      multiSite: 'carried out on at least two sites.',
+      shared: 'models shared between Madagascar and Burkina Faso.',
+    },
+    list: {
+      titleStrong: 'All our projects',
+      titleLight: 'in the field',
+      countOne: '{count} project',
+      countMany: '{count} projects',
+      filterTheme: 'Filter by category',
+      filterCountry: 'Filter by country',
+      allThemes: 'All projects',
+      allCountries: 'All countries',
+      empty: 'No project matches this filter.',
+      sitesLabel: 'Sites',
+    },
+    themes: {
+      conservation: 'Conservation',
+      restauration: 'Restoration',
+      filieres: 'Sustainable livelihoods',
+      sante: 'Health',
+      education: 'Education',
+    },
+    countries: {
+      madagascar: 'Madagascar',
+      'burkina-faso': 'Burkina Faso',
+    },
     // TODO traduction : à relire par l'ONG.
     more: {
       text: 'From 2010 to 2019, we also supported other projects around the world.',
       link: 'Other supported projects',
+    },
+    cta: {
+      titleStrong: 'Come and see our projects',
+      titleLight: 'in the field.',
+      text: 'Eco-volunteering, stays and visits: discover the projects with the local teams, or support them with a donation.',
+      field: 'Visit the field',
     },
   },
 
@@ -305,8 +603,50 @@ const en: Dictionary = {
     },
   },
 
-  // TODO traduction : fiches projet encore en français (copie de fr.ts).
-  projet: structuredClone(fr.projet),
+  // TODO traduction : gabarit des fiches projet traduit, à relire par l'ONG.
+  projet: {
+    missing: '[to be provided]',
+    photoMissing: '[Photo to be provided]',
+    donate: 'Support this project',
+    site: 'The {name} site',
+    statsLabel: 'The project in figures',
+    defaultFigures: {
+      sitesOne: 'site where the project is carried out.',
+      sitesMany: 'sites where the project is carried out.',
+      beneficiaries: 'direct beneficiaries.',
+      start: 'year the project started.',
+    },
+    story: {
+      eyebrow: 'The project',
+      missingTitle: '[Title to be provided]',
+    },
+    steps: { titleStrong: 'How', titleLight: 'it works' },
+    where: {
+      titleStrong: 'Where',
+      titleLight: 'the project takes place',
+      leadOne: 'The project is carried out on one of our sites.',
+      leadMany: 'The project is carried out on {count} of our sites.',
+      all: {
+        madagascar: 'See all our sites in Madagascar',
+        'burkina-faso': 'See our work in Burkina Faso',
+      },
+    },
+    partners: {
+      title: 'Project partners',
+      newTab: '(new tab)',
+    },
+    others: {
+      titleStrong: 'Related',
+      titleLight: 'projects',
+      all: 'All projects',
+    },
+    cta: {
+      titleStrong: 'Supporting this project',
+      titleLight: 'means acting with communities.',
+      text: 'Your donation directly funds the project’s work in the field.',
+    },
+    field: 'Visit the field',
+  },
 
   // TODO traduction : page « Stages et volontariat » encore en français (copie de fr.ts).
   stages: structuredClone(fr.stages),

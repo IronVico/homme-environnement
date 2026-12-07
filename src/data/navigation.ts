@@ -134,7 +134,7 @@ const FOOTER_HREFS = [
   // « Plantes aromatiques » : thème Filières durables (ylang-ylang), en attendant d'aligner le libellé.
   [
     projectsByTheme('conservation'),
-    projectsByTheme('reboisement'),
+    projectsByTheme('restauration'),
     projectsByTheme('sante'),
     projectsByTheme('filieres'),
     PAGES.projets,

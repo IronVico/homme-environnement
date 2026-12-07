@@ -5,7 +5,7 @@ import SitePage from '../../../components/SitePage.astro';
 
 /** Une fiche par site de Madagascar (src/content/sites). */
 export const getStaticPaths = (async () => {
-  const sites = await getCollection('sites', ({ data }) => data.country === 'madagascar');
+  const sites = await getCollection('sites', ({ data }) => data.country === 'madagascar' && data.fiche);
   return sites.map((site) => ({ params: { site: site.id }, props: { site } }));
 }) satisfies GetStaticPaths;
 

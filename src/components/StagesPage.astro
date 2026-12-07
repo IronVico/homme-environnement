@@ -49,8 +49,7 @@ const page = dict.stages;
 
 const mailto = `mailto:${STAGES_EMAIL}`;
 
-// Angodroabe n'accueille pas de missions : il n'apparaît ni sur la carte ni dans la liste.
-const sites = await getExplorerSites(lang, ['angodroabe']);
+const sites = await getExplorerSites(lang);
 
 const whyIcons = [Sprout, Users];
 const missionIcons = [Binoculars, Leaf, BarChart, MapIcon, GraduationCap, HandHeart];
