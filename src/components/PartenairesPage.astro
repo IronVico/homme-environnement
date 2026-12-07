@@ -41,14 +41,19 @@ const CONTACT_ID = 'partenariat';
 
 const siteNames = new Map((await getCollection('sites')).map((site) => [site.id, site.data.name]));
 
+// Lieux d'une fiche : ses sites, puis les pays cités sans site précis (« Burkina Faso »).
 const partners = PARTNERS.map((partner) => ({
   ...partner,
   typeLabel: page.types[partner.type],
-  siteNames: (partner.sites ?? []).map((id) => {
-    const name = siteNames.get(id);
-    if (!name) throw new Error(`Site « ${id} » absent de src/content/sites (partenaire ${partner.id}).`);
-    return name;
-  }),
+  roleText: partner.role?.[lang],
+  siteNames: [
+    ...(partner.sites ?? []).map((id) => {
+      const name = siteNames.get(id);
+      if (!name) throw new Error(`Site « ${id} » absent de src/content/sites (partenaire ${partner.id}).`);
+      return name;
+    }),
+    ...(partner.countries ?? []).map((country) => dict.projets.countries[country]),
+  ],
 }));
 
 // Pastilles de filtre : « Tous », puis chaque type présent dans la liste, avec son nombre.
@@ -139,13 +144,13 @@ const breadcrumb = [
           {
             partners.map((partner) => (
               <PartnerCard id={partner.id} partner={partner} typeLabel={partner.typeLabel} data-type={partner.type}>
-                {partner.role && <p class="partner-card__role">{partner.role}</p>}
+                {partner.roleText && <p class="partner-card__role">{partner.roleText}</p>}
                 {(partner.siteNames.length > 0 || partner.url) && (
                   <span class="partner-card__foot">
                     {partner.siteNames.length > 0 && (
                       <span class="partner-card__sites">
                         <MapPin class="partner-card__pin" size={16} />
-                        <span class="visually-hidden">{page.list.sitesLabel} :</span>
+                        <span class="visually-hidden">{page.list.sitesLabel}</span>
                         {partner.siteNames.join(', ')}
                       </span>
                     )}
