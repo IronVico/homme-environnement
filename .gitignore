@@ -22,3 +22,6 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# paramètres de connexion du backoffice (hébergement OVH, jamais versionnés)
+cms-auth-config.php

@@ -1,0 +1,49 @@
+# Modifier le site : notice du backoffice
+
+Le backoffice permet de modifier les **fiches des sites** et les **projets** du site de L'Homme & l'Environnement, sans toucher au code. Les autres textes (accueil, page L'ONG, équipe, partenaires, chiffres) seront ajoutés plus tard : en attendant, envoyez vos modifications à Victor.
+
+## 1. Se connecter
+
+1. Ouvrez l'adresse du backoffice : **https://homme-environnement.vercel.app/admin/** (elle changera quand le site passera chez OVH ; vous serez prévenus).
+2. Cliquez sur **Se connecter avec GitHub**.
+3. Une petite fenêtre s'ouvre : connectez-vous avec le **compte GitHub de l'ONG** (identifiant et mot de passe remis par Victor, avec la double authentification). La première fois, GitHub demande d'autoriser l'application : cliquez sur **Authorize**.
+4. La fenêtre se ferme et la liste des contenus s'affiche.
+
+Le backoffice ne doit pas être partagé : une seule personne s'y connecte, avec ce compte. Gardez le mot de passe et les codes de secours en lieu sûr.
+
+## 2. Modifier un texte
+
+1. Dans **Contenus**, choisissez **Sites** ou **Projets**, puis la fiche à modifier.
+2. Modifiez les champs. Les champs marqués d'un astérisque (\*) sont obligatoires ; sous certains champs, une phrase grise explique à quoi ils servent.
+3. Les blocs repliés (« Histoire du site », « Espèces emblématiques »…) s'ouvrent d'un clic sur leur titre. Dans une liste, **Ajouter** crée un élément ; les trois points à droite d'un élément permettent de le déplacer ou de le supprimer.
+4. L'œil en haut à gauche affiche ou masque l'aperçu.
+
+Quelques règles pour que le site reste lisible et accessible :
+
+- **Description de la photo** : décrivez en une phrase ce que montre la photo (« Deux femmes dansent lors d'une fête de village »). Elle est lue aux personnes aveugles.
+- Phrases courtes, sans majuscules d'emphase ni texte tout en gras.
+- Les **chiffres** des sites (hectares, années, espèces) ne se changent pas ici : envoyez-les à Victor.
+
+## 3. Ajouter ou changer une photo
+
+1. Dans un champ photo, cliquez sur **Remplacer** (ou **Choisir** s'il est vide).
+2. Glissez la photo depuis votre ordinateur, ou choisissez une photo déjà envoyée.
+3. Format conseillé : JPEG, au moins 1600 pixels de large, sans texte incrusté. Le backoffice la réduit et la convertit avant l'envoi.
+4. Remplissez la **description de la photo**, et le **cadrage** si le sujet est sur un bord (ex. `50% 30%` garde le haut de la photo visible).
+5. Vérifiez d'avoir le droit de publier la photo, et notez son auteur dans le champ crédit.
+
+## 4. Publier
+
+1. Cliquez sur **Enregistrer** en haut à droite. C'est la publication : la modification part sur le site, il n'y a pas d'étape de validation en plus.
+2. Pour annuler avant d'enregistrer, quittez la fiche avec la flèche de retour et confirmez l'abandon des modifications.
+3. Une erreur après publication ? Corrigez la fiche et enregistrez de nouveau. Chaque version est gardée : Victor peut revenir à une version précédente.
+
+## 5. Délai de mise en ligne
+
+- La modification est en ligne **2 à 5 minutes** après l'enregistrement, le temps que le site soit reconstruit.
+- Si elle n'apparaît pas, rechargez la page (sur ordinateur, Ctrl + Maj + R ; sur Mac, Cmd + Maj + R).
+- Toujours rien après 15 minutes : une donnée bloque sans doute la construction du site (champ obligatoire vide, adresse web mal écrite). Le site en ligne reste celui d'avant, rien n'est cassé. Prévenez Victor en indiquant la fiche modifiée.
+
+## Besoin d'aide
+
+Écrivez à Victor en précisant la fiche, le champ et ce que vous vouliez faire. Une capture d'écran aide beaucoup.
