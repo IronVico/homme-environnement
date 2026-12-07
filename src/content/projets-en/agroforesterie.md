@@ -4,13 +4,13 @@ title: Agroforestry and forest-grown crops
 shortTitle: Agroforestry
 photoAlt: "Forests and mangroves of Ambohidravy, seen from the air"
 summary: "Growing crops under the trees rather than in their place."
-tagline: growing crops under the trees rather than in their place.
+tagline: growing crops under the trees rather than in their place
 intro: "Vanilla under the forest canopy, cashew trees along the edges, moringa gardens: local people farm without felling the forest. We support them."
 figures:
   - { text: "sites." }
 story:
   titleStrong: Replacing
-  titleLight: slash-and-burn.
+  titleLight: slash-and-burn
 steps:
   - { title: What local people do, text: "They choose the crops, plant, tend and sell their harvests." }
   - { title: Our support, text: "Seedlings, technical advice, finding buyers." }

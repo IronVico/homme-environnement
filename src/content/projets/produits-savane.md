@@ -12,14 +12,14 @@ icon: nut
 order: 8
 
 shortTitle: Produits de la savane
-tagline: trois groupements de femmes qui vivent des arbres de la savane.
+tagline: trois groupements de femmes qui vivent des arbres de la savane
 intro: "À Kollo, Torem et Koro, les femmes transforment les fruits de la savane en savon, en huile et en condiment. Nous les soutenons avec l'ONG burkinabè Ga Mo Wigna."
 figures:
   - { icon: map-pin, value: 3, text: "villages : Kollo, Torem et Koro." }
   - { icon: users, value: 45, text: "femmes actives à Kollo et Torem." }
 story:
   titleStrong: Des arbres qui font vivre
-  titleLight: les familles.
+  titleLight: les familles
 steps:
   - icon: users
     title: Ce que font les femmes

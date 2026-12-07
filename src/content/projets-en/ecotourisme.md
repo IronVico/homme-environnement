@@ -4,13 +4,13 @@ title: Community ecotourism
 shortTitle: Ecotourism
 photoAlt: "A local guide shows visitors the Vohimana forest"
 summary: "Visitors welcomed by local people."
-tagline: visitors welcomed by local people.
+tagline: visitors welcomed by local people
 intro: "Lodge, trails, local guides and hosts: local people welcome small numbers of visitors, researchers and volunteers. Every visit supports them and funds the protection of the forest."
 figures:
   - { text: "sites already welcoming visitors." }
 story:
   titleStrong: Showing the forest
-  titleLight: rather than cutting it down.
+  titleLight: rather than cutting it down
 steps:
   - { title: What local people do, text: "They guide, host, cook and maintain the trails." }
   - { title: Our support, text: "Visitor facilities, guide training, promotion to travellers." }

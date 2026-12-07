@@ -2,11 +2,11 @@
 # Traduction de src/content/sites/fohisokina.md. TODO ONG : à relire.
 photoAlt: "A black and orange harlequin frog on a rock"
 summary: "A few hectares are home to the harlequin frog, one of the rarest in the world. As early as 1988, Olivier Behra called for a ban on its international trade."
-tagline: a village comes to the rescue of the harlequin frog.
+tagline: a village comes to the rescue of the harlequin frog
 intro: "In the Highlands, the people of Fohisokina protect one of the last refuges of Mantella cowanii, one of the rarest frogs in the world. We support them."
 story:
   titleStrong: A unique frog,
-  titleLight: a village getting organised.
+  titleLight: a village getting organised
   paragraphs:
     - "The Highland harlequin frog is one of the rarest amphibians in the world. Its entire range would fit on a few football pitches. Long a victim of the international pet trade, it is now threatened by bushfires and the degradation of its habitat. In the populations monitored, its numbers fell by more than 80% between 2015 and 2023."
     - "As early as 1988, Olivier Behra, founder of Man & the Environment, alerted the Malagasy authorities and the international community to have its trade banned."
@@ -39,6 +39,6 @@ groups:
     - { role: "Site patrols and firebreak maintenance, reforestation, wetland protection, developing activities that support families." }
 cta:
   titleStrong: Support the guardians
-  titleLight: of the harlequin frog.
+  titleLight: of the harlequin frog
   text: "Your donation supports the people of Fohisokina who patrol the site, reforest and protect the wetlands, and helps them develop activities that support their families."
 ---

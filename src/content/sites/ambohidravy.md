@@ -7,18 +7,18 @@ photoAlt: "Deux femmes dansent lors d'une fête de village, Ambohidravy"
 summary: "Une forêt sacrée pour les populations locales, soumise à de fortes pressions extérieures, qui dispose désormais d'un statut de conservation."
 
 # ---- Fiche du site (corrections de l'ONG, décembre 2026) ----
-tagline: une forêt sacrée que ses habitants veulent sauver.
+tagline: une forêt sacrée que ses habitants veulent sauver
 intro: "Près d'Ambanja, une forêt sacrée descend de la colline jusqu'à la mangrove. Les villageois la protègent depuis des générations. Face aux coupes illégales, ils demandent aujourd'hui qu'elle devienne une aire protégée. Nous les soutenons."
 story:
   titleStrong: Une forêt sacrée,
-  titleLight: gardée par ses habitants.
+  titleLight: gardée par ses habitants
   paragraphs:
     - "La forêt d'Ambohidravy est l'un des derniers vestiges de la forêt dense humide qui couvrait autrefois toute la vallée du Sambirano. Si elle est encore debout, c'est grâce aux villageois : sacrée à leurs yeux, elle a été préservée pendant des générations."
     - "Il y a une douzaine d'années, les villageois ont sollicité notre aide. Ensemble, nous avons signé un contrat de gestion avec l'administration forestière. Aujourd'hui, ils demandent que leur forêt devienne officiellement une aire protégée, et le site est inscrit parmi les zones à classer. Nous les accompagnons dans cette démarche."
 challenge:
   eyebrow: L'urgence
   titleStrong: Une forêt sacrée
-  titleLight: sous pression.
+  titleLight: sous pression
   paragraphs:
     - "La ville voisine d'Ambanja grandit, et avec elle les besoins en terres et en bois. Les coupes illégales de bois précieux augmentent fortement. En 2025, face à des trafics de bois et à des défrichements, nous avons alerté l'administration forestière et financé des interventions d'urgence, avec l'appui des autorités locales."
     - "Les patrouilleurs villageois sont en première ligne, mais ils manquent d'effectifs, d'équipement et d'une présence permanente sur le site. Sans soutien rapide, les pertes de forêt risquent de devenir irréversibles."
@@ -82,7 +82,7 @@ partners:
   - { name: "Autorités locales d'Ambanja" }
 cta:
   titleStrong: Soutenez les gardiens de la forêt sacrée,
-  titleLight: tant qu'il est encore temps.
+  titleLight: tant qu'il est encore temps
   text: "Votre don équipe les patrouilleurs villageois et aide les habitants à obtenir la protection officielle de leur forêt."
 
 # Position du repère sur la carte du pays, en % de sa largeur (x) et de sa hauteur (y).

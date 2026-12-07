@@ -10,7 +10,7 @@ summary: "Les savoirs des guérisseurs, au service de tous."
 icon: flask
 order: 13
 
-tagline: les savoirs des guérisseurs, au service de tous.
+tagline: les savoirs des guérisseurs, au service de tous
 intro: "À Vohimana, les tradipraticiens transmettent leur connaissance des plantes médicinales et les transforment sur place en remèdes et en huiles. Nous les aidons à préserver et valoriser ces savoirs."
 figures:
   - { icon: map-pin, value: 2, text: "sites." }
@@ -18,7 +18,7 @@ figures:
   - { icon: flask, value: 6, text: "déjà utilisées par l'industrie cosmétique et pharmaceutique." }
 story:
   titleStrong: Une pharmacopée
-  titleLight: à préserver.
+  titleLight: à préserver
   photo: ../../assets/photos/ong/saro-ambalakalanoro.jpg
   photoAlt: Une jeune fille tient des feuilles fraîchement cueillies
   photoCaption: Cueillette de feuilles

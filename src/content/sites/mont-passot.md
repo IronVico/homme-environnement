@@ -7,18 +7,18 @@ photoAlt: "Un couple de lémurs macaco dans les arbres : le mâle noir et la fem
 summary: "Les hauteurs sacrées de l'île aux parfums : des lacs de cratère qui alimentent Nosy Be en eau, sauvés grâce aux communautés et à la filière ylang-ylang."
 
 # ---- Fiche du site (corrections de l'ONG, décembre 2026) ----
-tagline: les lacs sacrés de Nosy Be.
+tagline: les lacs sacrés de Nosy Be
 intro: "Au sommet de Nosy Be, huit lacs de cratère sacrés, entourés de forêt. Les habitants les ont sauvés de l'érosion. Aidez-nous à consolider ce succès."
 story:
   titleStrong: Des lacs menacés,
-  titleLight: un paysage restauré par ses habitants.
+  titleLight: un paysage restauré par ses habitants
   paragraphs:
     - "Il y a quelques années, la déforestation des versants et les cultures sur les berges menaçaient les lacs du Mont-Passot. Sans arbres pour retenir les sols, l'érosion envasait les lacs et dégradait la qualité de l'eau."
     - "Les habitants ont choisi d'agir. Ils ont reboisé les versants, éloigné leurs cultures des berges et développé une filière d'huile essentielle d'ylang-ylang compatible avec la forêt. Leurs associations se sont renforcées. Nous les avons accompagnés dans cette démarche. Aujourd'hui, le paysage se restaure."
 challenge:
   eyebrow: L'enjeu aujourd'hui
   titleStrong: Un succès menacé
-  titleLight: par la baisse des prix.
+  titleLight: par la baisse des prix
   paragraphs:
     - "Sur Nosy Be, « l'île aux parfums », l'ylang-ylang fait vivre de nombreuses familles. C'est parce que cette fleur leur rapporte un revenu que les habitants ont intérêt à garder la forêt debout. Mais la baisse des prix sur les marchés internationaux fragilise ce modèle. Si l'ylang-ylang ne rapporte plus assez, la pression sur la forêt reviendra."
     - "Les producteurs cherchent des débouchés plus justes et d'autres activités compatibles avec la protection des lacs. Nous les aidons à les trouver."
@@ -71,7 +71,7 @@ groups:
 partners: []
 cta:
   titleStrong: Soutenez les habitants
-  titleLight: du Mont-Passot.
+  titleLight: du Mont-Passot
   text: "Votre don soutient les familles qui reboisent les versants, protègent les lacs et vivent de l'ylang-ylang."
 
 # Position du repère sur la carte du pays, en % de sa largeur (x) et de sa hauteur (y).

@@ -35,7 +35,7 @@ const en: Dictionary = {
     social: 'Social media',
     socialLinkedin: 'Man & the Environment on LinkedIn',
     socialFacebook: 'Man & the Environment on Facebook',
-    footerPitch: 'Preserving biodiversity and supporting the development of local communities since 1993.',
+    footerPitch: 'Preserving biodiversity by supporting the development of local communities, since 1993.',
     stampText: 'SINCE 1993 · MADAGASCAR · BURKINA FASO · ',
     stampLabel: 'Man & the Environment, since 1993, Madagascar and Burkina Faso',
     copyright: '© Man & the Environment · Photos © Day Nabih, © Marc Gansuana, © Langaha Be',
@@ -107,7 +107,7 @@ const en: Dictionary = {
     approach: {
       ...fr.home.approach,
       titleStrong: 'Our approach:',
-      titleLight: 'nature, development and people, together.',
+      titleLight: 'nature, development and people, together',
       pillars: [
         {
           title: 'Protecting biodiversity',
@@ -166,6 +166,11 @@ const en: Dictionary = {
       ],
     },
     partners: { ...fr.home.partners, link: 'See all our partners' },
+    newsletter: {
+      titleStrong: 'News from the field,',
+      titleLight: 'a few times a year',
+      text: 'Project monitoring and results, volunteer departures, protected species, partner visits…',
+    },
   },
 
   // TODO traduction : page Madagascar traduite, à relire par l'ONG.
@@ -175,7 +180,7 @@ const en: Dictionary = {
       'Man & the Environment created several protected areas in Madagascar: 5 sites, exceptionally rich in endemic species, managed with local communities.',
     hero: {
       titleStrong: 'Madagascar,',
-      titleLight: 'a land of life and of the future.',
+      titleLight: 'a land of life and of the future',
       lead: 'Man & the Environment created several areas that were not protected, despite their exceptional wealth of endemic species. Today, several projects are being handed over to local stakeholders: proof that the biodiversity, economy and empowerment approach works.',
       cta: 'Discover our {count} sites',
       imageAlt: 'Aerial view of forests and mangroves by the sea, Madagascar',
@@ -220,7 +225,7 @@ const en: Dictionary = {
     },
     cta: {
       titleStrong: 'Supporting Madagascar',
-      titleLight: 'means protecting species found nowhere else.',
+      titleLight: 'means protecting species found nowhere else',
       text: 'Your donation directly funds the work on our sites.',
       field: 'Visit the field',
     },
@@ -233,7 +238,7 @@ const en: Dictionary = {
       'In southern Burkina Faso, Man & the Environment has supported the women of three villages, Kollo, Torem and Koro, since 2011, and protects with them the elephant corridor between Kaboré Tambi and Nazinga.',
     hero: {
       titleStrong: 'Burkina Faso,',
-      titleLight: 'women and elephants at the heart of the project.',
+      titleLight: 'women and elephants at the heart of the project',
       lead: 'In southern Burkina Faso, since 2011 we have supported the women of three villages who live from the fruits of their ecosystem. By supporting them in a sustainable approach, we also protect the corridor used by elephants, a route already altered by human activity.',
       cta: 'Discover our work',
       imageAlt: 'A herd of elephants crosses a red dirt track, Burkina Faso',
@@ -269,7 +274,7 @@ const en: Dictionary = {
     corridor: {
       eyebrow: 'The corridor',
       titleStrong: 'A vital passage',
-      titleLight: 'between two protected areas.',
+      titleLight: 'between two protected areas',
       paragraphs: [
         'In southern Burkina Faso, in the province of Nahouri, 4,500 hectares of wooded savannah link Kaboré Tambi National Park to Nazinga. Elephants use it to move from one area to the other.',
         'The corridor is covered with shea and other useful trees. Elephants eat their leaves. The women of the nearby villages harvest their fruit.',
@@ -280,7 +285,7 @@ const en: Dictionary = {
     approach: {
       eyebrow: 'Our approach',
       titleStrong: 'Trees worth more',
-      titleLight: 'standing than cut down.',
+      titleLight: 'standing than cut down',
       paragraphs: [
         'For the women of Kollo, Torem and Koro, savannah trees are a resource: from them they make shea butter and soap, soumbala, honey and balanites oil. Every activity that brings them an income is a reason to keep the trees standing, and so to preserve the elephants’ passage.',
         'We support them in this: training, equipment, finding buyers. This is our Net Positive Impact approach: helping those who protect nature to make a better living from it.',
@@ -347,7 +352,7 @@ const en: Dictionary = {
     },
     cta: {
       titleStrong: 'Help the women of Kollo, Torem and Koro',
-      titleLight: 'go further.',
+      titleLight: 'go further',
       text: 'The women have expressed their needs themselves. Help us make their activities last, to protect this corridor that West African elephant populations depend on.',
       projects: 'All our projects',
     },
@@ -380,7 +385,7 @@ const en: Dictionary = {
       { key: 'years', text: 'on the site.' },
       { key: 'beneficiaries', text: 'direct beneficiaries.' },
     ],
-    storyMissing: { titleStrong: 'The story', titleLight: 'of the site.' },
+    storyMissing: { titleStrong: 'The story', titleLight: 'of the site' },
     location: 'Location',
     habitat: 'Habitat',
     status: 'Status',
@@ -409,7 +414,7 @@ const en: Dictionary = {
     },
     cta: {
       titleStrong: 'Supporting {name}',
-      titleLight: 'means protecting species found nowhere else.',
+      titleLight: 'means protecting species found nowhere else',
       text: 'Your donation directly funds the work on the site.',
     },
     nav: {
@@ -441,7 +446,7 @@ const en: Dictionary = {
       'Protecting nature and providing income for local people: the projects of Man & the Environment, carried out with local communities in Madagascar and Burkina Faso.',
     hero: {
       titleStrong: 'Our projects,',
-      titleLight: 'led by communities.',
+      titleLight: 'led by communities',
       lead: 'On each of our sites, it is local people who protect the forest, replant trees and create their own activities. We support them directly, in Madagascar and Burkina Faso.',
       imageAlt: 'Villagers meeting under a tree, village of Kollo, Burkina Faso',
     },
@@ -484,7 +489,7 @@ const en: Dictionary = {
     },
     cta: {
       titleStrong: 'Come and see our projects',
-      titleLight: 'in the field.',
+      titleLight: 'in the field',
       text: 'Eco-volunteering, stays and visits: discover the projects with the local teams, or support them with a donation.',
       field: 'Visit the field',
     },
@@ -497,7 +502,7 @@ const en: Dictionary = {
       'From 2010 to 2019, Man & the Environment developed biodiversity conservation projects around the world, with local communities and private companies.',
     hero: {
       titleStrong: 'Other supported projects,',
-      titleLight: 'all over the world.',
+      titleLight: 'all over the world',
       lead: "From 2010 to 2019, thanks to the commitment to Nature of Xavier Marie, founder of Maisons du Monde, Man & the Environment took up the challenge of showing that biodiversity conservation projects could be developed anywhere in the world, by linking local communities and private companies around natural ingredient supply chains.",
       imageAlt: 'Bird in a palm tree laden with fruit, Nicaragua',
       cta: 'See the projects',
@@ -597,7 +602,7 @@ const en: Dictionary = {
     },
     cta: {
       titleStrong: 'Supporting our projects',
-      titleLight: 'means acting with local communities.',
+      titleLight: 'means acting with local communities',
       text: 'Your donation directly funds action in the field.',
       projects: 'All our projects',
     },
@@ -642,7 +647,7 @@ const en: Dictionary = {
     },
     cta: {
       titleStrong: 'Supporting this project',
-      titleLight: 'means acting with communities.',
+      titleLight: 'means acting with communities',
       text: 'Your donation directly funds the project’s work in the field.',
     },
     field: 'Visit the field',
@@ -669,10 +674,48 @@ const en: Dictionary = {
     },
   },
 
-  // TODO traduction : page « L'ONG » encore en partie en français (copie de fr.ts) ;
-  // méthode, tableau des filières et frise traduits (décembre 2026), à relire par l'ONG.
+  // TODO traduction : page « L'ONG » traduite (décembre 2026), à relire par l'ONG.
   ong: {
     ...structuredClone(fr.ong),
+    title: 'The NGO',
+    description:
+      'Since {founded}, Man & the Environment has involved local communities and companies in preserving biodiversity, in Madagascar and beyond: our approach, our sites and our history.',
+    hero: {
+      titleStrong: 'Protecting nature',
+      titleLight: 'with those who live from it',
+      lead: 'Since {founded}, Man & the Environment has designed programmes that bring local communities and economic development together to preserve biodiversity, in Africa and beyond.',
+      imageAlt: 'Women with their baskets of ylang-ylang flowers in the Mont-Passot plantations',
+      history: 'Our history',
+      team: 'Our team',
+    },
+    statsLabel: 'The NGO in figures',
+    stats: [
+      'threatened species protected in our sanctuaries, {critical} of them critically endangered.',
+      'farmers supported (mostly women), through nature-based supply chains.',
+      'trees planted in Vohimana to restore degraded areas.',
+      'sites managed in Africa, each with its own supply chain.',
+      'projects supported in {countries} tropical countries through the Man & Nature programme.',
+      "Vohimana joins the official list of Madagascar's new protected areas.",
+    ],
+    approach: {
+      titleStrong: 'Our approach,',
+      titleLight: 'three levers',
+      lead: 'Preserving biodiversity only works in the long run if it provides a living for those around it.',
+      cards: [
+        {
+          title: 'Sanctuaries created with local people',
+          text: 'Outside the existing protected area system, we have created sanctuaries for more than {species} threatened species, managed with the communities who live there.',
+        },
+        {
+          title: 'Nature-based solutions',
+          text: 'We involve companies from various industries (cosmetics, perfumery, fashion, personal care…) so that the standing forest keeps sustaining a lasting economy for the farmers who protect it.',
+        },
+        {
+          title: 'Applied research',
+          text: 'With national and international institutions, we test replicable models that serve the Global Biodiversity Framework and resilience to climate change.',
+        },
+      ],
+    },
     method: {
       title: 'Our method',
       text: 'Nothing happens without the agreement of the communities. We help them protect, restore and create sustainable incomes through nature-based solutions. Then we measure the impact: we monitor land areas, species and the development of activities.',
@@ -685,6 +728,11 @@ const en: Dictionary = {
       caption: 'Our supply chains and the sites where they operate',
       sectorHeader: 'Supply chain',
       placesHeader: 'Where',
+      map: {
+        title: 'All our sites on the map',
+        text: 'Land areas, species and projects of each site, in Madagascar and Burkina Faso.',
+        link: 'See the map',
+      },
       rows: [
         {
           sector: 'Essential oils and medicinal plants',
@@ -699,6 +747,11 @@ const en: Dictionary = {
     },
     history: {
       ...fr.ong.history,
+      titleStrong: 'Our history,',
+      titleLight: 'in the field since 1993',
+      imageAlt: 'A waterfall in the Vohimana forest',
+      quote: 'When I saw this landscape, I knew this was where the Vohimana base had to be.',
+      quoteAuthor: 'Olivier Behra, founder',
       now: 'today',
       events: [
         {
@@ -731,6 +784,24 @@ const en: Dictionary = {
         },
       ],
     },
+    models: {
+      ...fr.ong.models,
+      titleStrong: 'Models',
+      titleLight: 'to replicate',
+      paragraphs: [
+        'The Kunming-Montreal Global Biodiversity Framework sets the course. We now need to build on what works to extend the involvement of local communities and companies in restoring biodiversity.',
+        'This is the purpose of the Ambalakalanoro pilot programme in western Madagascar, which we run with a growing number of scientific partners.',
+      ],
+      partners: 'Our research partners',
+      newTab: '(new tab)',
+      allPartners: 'All our partners and funders',
+    },
+    cta: {
+      titleStrong: 'Solutions',
+      titleLight: 'lie within the living world',
+      text: 'Support our programmes with a donation, or come and discover them in the field with our teams.',
+      field: 'Visit the field',
+    },
   },
 
   // TODO traduction : page « Partenaires et bailleurs » traduite en décembre 2026, à valider par l'ONG.
@@ -740,7 +811,7 @@ const en: Dictionary = {
       'Funders, researchers, companies and associations: the partners who move the programs of Man & the Environment forward in Madagascar and Burkina Faso.',
     hero: {
       titleStrong: 'They act',
-      titleLight: 'alongside us.',
+      titleLight: 'alongside us',
       lead: 'Funders, researchers, companies and associations: our programs move forward thanks to partners who share one conviction, protecting nature with those who live from it.',
       become: 'Become a partner',
       list: 'See our partners',
@@ -777,7 +848,7 @@ const en: Dictionary = {
       newTab: '(new tab)',
       websiteOf: 'of {name}',
       join: {
-        title: 'Your organization here?',
+        title: 'And you?',
         text: "Foundation, company or laboratory: let's build a partnership around a site or a project.",
         link: 'Become a partner',
       },
@@ -799,8 +870,8 @@ const en: Dictionary = {
     },
     cta: {
       titleStrong: 'Become a partner,',
-      titleLight: "let's talk.",
-      text: 'Financial or skills-based sponsorship, the Net Positive Impact program, research partnerships: we build each partnership with you.',
+      titleLight: "let's talk",
+      text: 'Financial or skills-based sponsorship, the Net Positive Impact program, research partnerships: we build each collaboration with you.',
       write: 'Write to us',
     },
   },
@@ -831,7 +902,7 @@ const en: Dictionary = {
     description: 'This page does not exist or has moved.',
     eyebrow: 'Error 404',
     titleStrong: 'This page',
-    titleLight: 'cannot be found.',
+    titleLight: 'cannot be found',
     text: 'The link may be out of date, or the address may contain a typo. Start again from the home page or one of the pages below.',
     home: 'Back to the home page',
     linksTitle: 'Useful pages',
@@ -847,7 +918,7 @@ const en: Dictionary = {
     description: 'The site is having a temporary problem.',
     eyebrow: 'Server error',
     titleStrong: 'The site is having',
-    titleLight: 'a problem.',
+    titleLight: 'a problem',
     text: 'This is not your fault: our server is not responding properly right now. Please try again in a few minutes.',
     retry: 'Try again',
     home: 'Back to the home page',

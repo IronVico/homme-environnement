@@ -4,7 +4,7 @@ title: Environmental education and training
 shortTitle: Education and training
 photoAlt: "Pupils working in a wooden classroom, Vohimana"
 summary: "Children and young people who will take over."
-tagline: children and young people who will take over.
+tagline: children and young people who will take over
 intro: "Communities want their children to grow up knowing the nature around them, and their young people to learn a trade. We help them build schools, organise trips and train young people."
 figures:
   - { text: "sites." }
@@ -12,7 +12,7 @@ figures:
   - { text: "pupils went to meet the elephants (Burkina Faso, 2025)." }
 story:
   titleStrong: Protecting the forest tomorrow
-  titleLight: starts today.
+  titleLight: starts today
 steps:
   - { title: What communities do, text: "They enrol their children, get involved in the schools, and host trips and nature classes." }
   - { title: Our support, text: "Building and equipping schools, organising trips, training with the Maison familiale rurale." }

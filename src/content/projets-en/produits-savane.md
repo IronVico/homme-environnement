@@ -4,14 +4,14 @@ title: "Savannah products: shea, balanites and soumbala"
 shortTitle: Savannah products
 photoAlt: "Villagers meeting under a tree, village of Kollo, Burkina Faso"
 summary: "Three women's groups living from savannah trees."
-tagline: three women's groups living from savannah trees.
+tagline: three women's groups living from savannah trees
 intro: "In Kollo, Torem and Koro, women turn the fruits of the savannah into soap, oil and a condiment. We support them with the Burkinabe NGO Ga Mo Wigna."
 figures:
   - { text: "villages: Kollo, Torem and Koro." }
   - { text: "women active in Kollo and Torem." }
 story:
   titleStrong: Trees that support
-  titleLight: families.
+  titleLight: families
 steps:
   - { title: What the women do, text: "They harvest, process and sell, and keep a record of their group sales." }
   - { title: Our support, text: "Processing equipment, training, finding buyers, with Ga Mo Wigna." }

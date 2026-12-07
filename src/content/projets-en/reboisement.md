@@ -4,14 +4,14 @@ title: Reforestation and village tree nurseries
 shortTitle: Reforestation
 photoAlt: "The Ambalakalanoro cirque and its forest"
 summary: "Villages replanting their forest."
-tagline: villages replanting their forest.
+tagline: villages replanting their forest
 intro: "In village nurseries, local people grow seedlings of local, useful species, then replant degraded areas. We support them."
 figures:
   - { text: "sites replanted with the villages." }
   - { text: "replanted." }
 story:
   titleStrong: Proof that a forest
-  titleLight: can come back.
+  titleLight: can come back
 steps:
   - { title: What local people do, text: "They grow seedlings in village nurseries, plant local and useful species, look after the young trees and protect them from fire." }
   - { title: Our support, text: "Equipment and seeds, technical advice, choosing species with specialists, monitoring of the areas planted." }

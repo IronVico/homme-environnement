@@ -11,14 +11,14 @@ icon: sprout
 order: 4
 
 shortTitle: Reboisement
-tagline: des villages qui replantent leur forêt.
+tagline: des villages qui replantent leur forêt
 intro: "Dans des pépinières villageoises, les habitants produisent des plants d'espèces locales et utiles, puis reboisent les zones dégradées. Nous les soutenons."
 figures:
   - { icon: map-pin, value: 5, text: "sites reboisés avec les villages." }
   - { icon: sprout, value: 500, suffix: "+", unit: ha, text: "reboisés." }
 story:
   titleStrong: La preuve qu'une forêt
-  titleLight: peut revenir.
+  titleLight: peut revenir
 steps:
   - icon: users
     title: Ce que font les habitants

@@ -2,18 +2,18 @@
 # Traduction de src/content/sites/ambohidravy.md. TODO ONG : à relire.
 photoAlt: "Two women dancing at a village celebration, Ambohidravy"
 summary: "A forest sacred to local people, under heavy outside pressure, which now has conservation status."
-tagline: a sacred forest its people want to save.
+tagline: a sacred forest its people want to save
 intro: "Near Ambanja, a sacred forest runs down the hill to the mangrove. Villagers have protected it for generations. Faced with illegal logging, they are now asking for it to become a protected area. We support them."
 story:
   titleStrong: A sacred forest,
-  titleLight: guarded by its people.
+  titleLight: guarded by its people
   paragraphs:
     - "The Ambohidravy forest is one of the last remnants of the dense rainforest that once covered the whole Sambirano valley. If it is still standing, it is thanks to the villagers: sacred in their eyes, it has been preserved for generations."
     - "About twelve years ago, the villagers asked for our help. Together, we signed a management contract with the forestry administration. Today, they are asking for their forest to become an official protected area, and the site is listed among the areas to be designated. We are supporting them in this process."
 challenge:
   eyebrow: The emergency
   titleStrong: A sacred forest
-  titleLight: under pressure.
+  titleLight: under pressure
   paragraphs:
     - "The neighbouring town of Ambanja is growing, and with it the demand for land and wood. Illegal logging of precious woods is rising sharply. In 2025, faced with timber trafficking and land clearing, we alerted the forestry administration and funded emergency interventions, with the support of the local authorities."
     - "The village patrollers are on the front line, but they lack staff, equipment and a permanent presence on the site. Without rapid support, the forest losses risk becoming irreversible."
@@ -54,6 +54,6 @@ partners:
   - { name: "Local authorities of Ambanja" }
 cta:
   titleStrong: Support the guardians of the sacred forest,
-  titleLight: while there is still time.
+  titleLight: while there is still time
   text: "Your donation equips the village patrollers and helps local people obtain official protection for their forest."
 ---

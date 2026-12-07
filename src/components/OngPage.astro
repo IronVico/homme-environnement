@@ -58,7 +58,8 @@ const stats = [
   { value: ONG.threatenedSpecies, suffix: '+', Icon: PawPrint, text: fill(page.stats[0]!, { critical: num(ONG.criticallyEndangered) }) },
   { value: ONG.farmers, Icon: Users, text: page.stats[1]! },
   { value: ONG.treesPlanted, Icon: Trees, text: page.stats[2]! },
-  { value: sectorSites.length, Icon: MapPin, text: page.stats[3]! },
+  // « 6 sites gérés en Afrique » (recette de l'ONG) : les 5 sites de Madagascar et Kollo-Guiaro au Burkina Faso.
+  { value: allSites.length, Icon: MapPin, text: page.stats[3]! },
   { value: ONG.manNatureProjects, suffix: '+', Icon: Globe, text: fill(page.stats[4]!, { countries: num(ONG.manNatureCountries) }) },
   // Une année : affichée telle quelle, sans compteur ni séparateur de milliers.
   { value: String(ONG.dates.vohimanaProtected), Icon: Shield, text: page.stats[5]! },

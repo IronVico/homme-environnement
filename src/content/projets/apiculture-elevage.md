@@ -13,14 +13,14 @@ icon: hexagon
 order: 9
 
 shortTitle: Apiculture et élevage
-tagline: des revenus réguliers, sans défricher.
+tagline: des revenus réguliers, sans défricher
 intro: "Ruches, poules, bassins à poissons : des activités simples que les habitants développent pour nourrir leur famille et gagner un revenu, sans toucher à la forêt."
 figures:
   - { icon: map-pin, value: 3, text: "sites, sur 2 continents." }
   - { icon: hexagon, value: 21, text: "ruches à Torem." }
 story:
   titleStrong: Gagner sa vie
-  titleLight: à côté de la forêt.
+  titleLight: à côté de la forêt
 steps:
   - icon: users
     title: Ce que font les habitants

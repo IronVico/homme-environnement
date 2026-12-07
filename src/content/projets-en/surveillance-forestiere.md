@@ -3,14 +3,14 @@
 title: Forest monitoring and forest guards
 photoAlt: A black-and-white ruffed lemur in the forest trees
 summary: "Local people watching over their forest."
-tagline: local people watching over their forest.
+tagline: local people watching over their forest
 intro: "On our sites, people from neighbouring villages monitor the forest, spot logging and fires, and follow the wildlife. We train and equip them."
 figures:
   - { text: "sites where local people monitor the forest." }
   - { text: "guards are enough to protect Ambalakalanoro." }
 story:
   titleStrong: A forest does not
-  titleLight: protect itself.
+  titleLight: protect itself
 steps:
   - { title: What local people do, text: "They patrol, report intrusions to the forestry administration, maintain firebreaks and monitor wildlife." }
   - { title: Our support, text: "Training, equipment (GPS, radios, field gear), allowances, and backup when an emergency response is needed." }

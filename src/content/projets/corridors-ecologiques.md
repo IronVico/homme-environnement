@@ -11,14 +11,14 @@ summary: "Relier les espaces naturels pour assurer des connexions entre les rés
 icon: waypoints
 order: 5
 
-tagline: relier les espaces naturels.
+tagline: relier les espaces naturels
 intro: "À Madagascar comme au Burkina Faso, les habitants reconnectent ou préservent les passages dont la faune a besoin. Pour les lémuriens d'un côté, pour les éléphants de l'autre."
 figures:
   - { icon: globe, value: 2, text: "pays : Madagascar et le Burkina Faso." }
   - { icon: waypoints, value: 4500, unit: ha, text: "de corridor au Burkina Faso, sur 41 km." }
 story:
   titleStrong: Une forêt en morceaux
-  titleLight: ne suffit pas.
+  titleLight: ne suffit pas
 steps:
   - icon: users
     title: Ce que font les habitants

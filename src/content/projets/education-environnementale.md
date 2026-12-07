@@ -12,7 +12,7 @@ icon: graduation-cap
 order: 14
 
 shortTitle: Éducation et formation
-tagline: des enfants et des jeunes qui prendront le relais.
+tagline: des enfants et des jeunes qui prendront le relais
 intro: "Les communautés veulent que leurs enfants grandissent en connaissant la nature qui les entoure, et que leurs jeunes apprennent un métier. Nous les aidons à construire des écoles, à organiser des sorties et à former les jeunes."
 figures:
   - { icon: map-pin, value: 3, text: "sites." }
@@ -20,7 +20,7 @@ figures:
   - { icon: graduation-cap, value: 48, text: "élèves à la rencontre des éléphants (Burkina Faso, 2025)." }
 story:
   titleStrong: Protéger la forêt demain
-  titleLight: commence aujourd'hui.
+  titleLight: commence aujourd'hui
 steps:
   - icon: users
     title: Ce que font les communautés

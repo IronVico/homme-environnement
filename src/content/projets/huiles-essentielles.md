@@ -12,7 +12,7 @@ icon: flower
 order: 7
 
 shortTitle: Huiles essentielles
-tagline: des plantes locales distillées par les communautés.
+tagline: des plantes locales distillées par les communautés
 intro: "Ylang-ylang, saro, plantes de la forêt humide, citronnelle : les communautés distillent les plantes de leur territoire et en tirent un revenu. Une raison de plus de garder la forêt debout."
 figures:
   - { icon: map-pin, value: 4, text: "sites, dans 2 pays." }
@@ -20,7 +20,7 @@ figures:
   - { icon: users, value: 5000, prefix: "≈", text: "personnes qui en tirent un revenu." }
 story:
   titleStrong: Une forêt qui rapporte plus
-  titleLight: debout que coupée.
+  titleLight: debout que coupée
 steps:
   - icon: users
     title: Ce que font les habitants

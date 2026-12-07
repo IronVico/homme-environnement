@@ -10,7 +10,7 @@ summary: "Des habitants qui veillent sur leur forêt."
 icon: shield
 order: 1
 
-tagline: des habitants qui veillent sur leur forêt.
+tagline: des habitants qui veillent sur leur forêt
 intro: "Sur nos sites, ce sont des habitants des villages voisins qui surveillent la forêt, repèrent les coupes et les feux, et suivent la faune. Nous les formons et les équipons."
 # TODO ONG : « peut-être supprimer les chiffres ? Rien d'ultra-pertinent à mettre » (à arbitrer).
 figures:
@@ -18,7 +18,7 @@ figures:
   - { icon: shield, value: 2, text: "gardes suffisent à protéger Ambalakalanoro." }
 story:
   titleStrong: Une forêt ne se protège
-  titleLight: pas toute seule.
+  titleLight: pas toute seule
 steps:
   - icon: users
     title: Ce que font les habitants

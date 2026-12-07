@@ -7,11 +7,11 @@ photoAlt: "Une grenouille arlequin noire et orange posée sur la roche"
 summary: "Sur quelques hectares vit la grenouille arlequin, l'une des plus rares au monde. Dès 1988, Olivier Behra alertait pour interdire son commerce international."
 
 # ---- Fiche du site (corrections de l'ONG, décembre 2026) ----
-tagline: un village au secours de la grenouille arlequin.
+tagline: un village au secours de la grenouille arlequin
 intro: "Sur les Hautes Terres, les habitants de Fohisokina protègent l'un des derniers refuges de Mantella cowanii, l'une des grenouilles les plus rares au monde. Nous les soutenons."
 story:
   titleStrong: Une grenouille unique,
-  titleLight: un village qui s'organise.
+  titleLight: un village qui s'organise
   paragraphs:
     - "La grenouille arlequin des Hautes Terres est l'un des amphibiens les plus rares au monde. Toute son aire de répartition tient sur quelques terrains de football. Longtemps victime du commerce international d'animaux de compagnie, elle est aujourd'hui menacée par les feux de brousse et la dégradation de son habitat. Dans les populations suivies, ses effectifs ont chuté de plus de 80 % entre 2015 et 2023."
     - "Dès 1988, Olivier Behra, fondateur de L'Homme et l'Environnement, alertait les autorités malgaches et la communauté internationale pour faire interdire son commerce."
@@ -56,7 +56,7 @@ groups:
 partners: []
 cta:
   titleStrong: Soutenez les gardiens
-  titleLight: de la grenouille arlequin.
+  titleLight: de la grenouille arlequin
   text: "Votre don soutient les habitants de Fohisokina qui surveillent le site, reboisent et protègent les zones humides, et les aide à développer des activités qui font vivre leurs familles."
   # Photo de la présentation PDF de l'ONG : crédit à fournir.
   photo: ../../assets/photos/cta-mantella-fohisokina.jpg
