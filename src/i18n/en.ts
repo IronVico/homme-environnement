@@ -67,9 +67,104 @@ const en: Dictionary = {
     legal: ['Legal notice', 'Privacy'],
   },
 
-  // TODO traduction : contenu de la home encore en français (copie de fr.ts).
+  // TODO traduction : contenu de la home encore en partie en français (copie de fr.ts) ;
+  // les textes revus par l'ONG en décembre 2026 sont traduits ci-dessous, à relire par l'ONG.
   home: {
     ...structuredClone(fr.home),
+    hero: {
+      ...fr.home.hero,
+      titleStrong: 'Solutions',
+      titleLight: 'lie within the living world',
+      lead: 'Since 1993, Man & the Environment has protected biodiversity where it is under threat, by supporting the communities around it.',
+    },
+    stats: [
+      {
+        suffix: '+',
+        unit: 'years',
+        text: 'in the field, in Madagascar, Burkina Faso and elsewhere.',
+        illustrationLabel: '30 lines, one for each year in the field',
+      },
+      {
+        unit: 'sites',
+        text: 'protected in Madagascar, {villages} villages supported in Burkina Faso.',
+        illustrationLabel: '5 dots in a circle, one for each site',
+      },
+      {
+        unit: 'ha',
+        text: 'of forest protected with local communities.',
+        illustrationLabel: '5 dots, each representing 1,000 hectares',
+      },
+      {
+        text: 'trees planted.',
+        illustrationLabel: 'Growing bars for the number of trees planted',
+      },
+      {
+        prefix: '≈',
+        text: 'people directly supported.',
+        illustrationLabel: 'Two figures, for the people supported',
+      },
+    ],
+    approach: {
+      ...fr.home.approach,
+      titleStrong: 'Our approach:',
+      titleLight: 'nature, development and people, together.',
+      pillars: [
+        {
+          title: 'Protecting biodiversity',
+          text: 'We protect exceptionally rich biodiversity areas, where our action makes a difference: lemurs, frogs, birds and plants found nowhere else.',
+          imageAlt: fr.home.approach.pillars[0]!.imageAlt,
+        },
+        {
+          title: 'Sustaining the local economy',
+          text: "When you earn a living from a tree's fruit, you make sure it is not cut down. Essential oils, shea, honey, crafts: our supply chains support families and ensure these ecosystems survive.",
+          imageAlt: fr.home.approach.pillars[1]!.imageAlt,
+        },
+        {
+          title: 'Empowering communities',
+          text: 'We train and support local stakeholders so that they can ensure lasting protection.',
+          imageAlt: fr.home.approach.pillars[2]!.imageAlt,
+        },
+      ],
+    },
+    actions: {
+      ...fr.home.actions,
+      title: 'Where we work',
+      madagascar: {
+        name: 'Madagascar',
+        description: '{count} sites protected by local communities, exceptionally rich in endemic species.',
+      },
+      burkina: {
+        ...fr.home.actions.burkina,
+        title: 'Burkina Faso',
+        text: 'Three villages, Kollo, Torem and Koro, along the corridor used by elephants between Kaboré Tambi and Nazinga.',
+      },
+      supported: {
+        ...fr.home.actions.supported,
+        title: 'Supported projects',
+        text: 'Nicaragua, Cameroon, Kenya, Senegal, Cambodia…',
+      },
+    },
+    engage: {
+      ...fr.home.engage,
+      eyebrow: 'Get involved',
+      cards: [
+        {
+          title: 'You are an individual',
+          text: 'Support field projects directly, as a one-off or every month.',
+          cta: 'Donate',
+        },
+        {
+          title: 'You are a company',
+          text: 'Fund the protection of an ecosystem and of the supply chains that sustain this balance, with monitored results. Reforestation, CO₂ and conservation: go beyond reducing your impact.',
+          cta: 'Act with us',
+        },
+        {
+          title: 'You want to come to the field',
+          text: 'Ecotourism, internships, volunteering and research missions: take a hands-on part in our conservation programmes.',
+          cta: 'Contact us',
+        },
+      ],
+    },
     partners: { ...fr.home.partners, link: 'See all our partners' },
   },
 
@@ -219,11 +314,84 @@ const en: Dictionary = {
   // TODO traduction : page « Entreprises » encore en français (copie de fr.ts).
   entreprises: structuredClone(fr.entreprises),
 
-  // TODO traduction : page « Équipe » encore en français (copie de fr.ts).
-  equipe: structuredClone(fr.equipe),
+  // TODO traduction : page « Équipe » encore en partie en français (copie de fr.ts) ;
+  // titres des équipes traduits, rôles dans src/data/equipe.ts.
+  equipe: {
+    ...structuredClone(fr.equipe),
+    description:
+      'The team in France, the team in Madagascar and the strategic committee of Man & the Environment: field workers and recognised experts.',
+    teamFrance: { titleStrong: 'The team', titleLight: 'in France' },
+    teamMadagascar: { titleStrong: 'The team', titleLight: 'in Madagascar' },
+    experts: {
+      ...fr.equipe.experts,
+      titleStrong: 'The strategic',
+      titleLight: 'committee',
+    },
+  },
 
-  // TODO traduction : page « L'ONG » encore en français (copie de fr.ts).
-  ong: structuredClone(fr.ong),
+  // TODO traduction : page « L'ONG » encore en partie en français (copie de fr.ts) ;
+  // méthode, tableau des filières et frise traduits (décembre 2026), à relire par l'ONG.
+  ong: {
+    ...structuredClone(fr.ong),
+    method: {
+      title: 'Our method',
+      text: 'Nothing happens without the agreement of the communities. We help them protect, restore and create sustainable incomes through nature-based solutions. Then we measure the impact: we monitor land areas, species and the development of activities.',
+    },
+    sectors: {
+      ...fr.ong.sectors,
+      titleStrong: 'Nature-based',
+      titleLight: 'solutions',
+      lead: 'On each of our sites, the lasting preservation and restoration of biodiversity rely on natural resources that local people add value to.',
+      caption: 'Our supply chains and the sites where they operate',
+      sectorHeader: 'Supply chain',
+      placesHeader: 'Where',
+      rows: [
+        {
+          sector: 'Essential oils and medicinal plants',
+          places: 'Vohimana, Ambalakalanoro (saro), Mont-Passot (ylang-ylang)',
+        },
+        { sector: 'Crafts and raffia', places: 'Vohimana, Ambalakalanoro' },
+        { sector: 'Small livestock and beekeeping', places: 'Kollo, Torem, Fohisokina (fish farming)' },
+        { sector: 'Shea, balanites, soap, soumbala', places: 'Kollo, Koro, Torem' },
+        { sector: 'Shade-grown vanilla', places: 'Ambohidravy' },
+        { sector: 'Ecotourism', places: 'Vohimana, Mont-Passot' },
+      ],
+    },
+    history: {
+      ...fr.ong.history,
+      now: 'today',
+      events: [
+        {
+          title: 'The NGO is born',
+          text: 'After leading, for the United Nations, the first project bringing together local communities and private operators around a wild resource, Olivier Behra founds Man & the Environment.',
+        },
+        {
+          title: 'The first community conservation areas',
+          text: 'The NGO launches programmes to conserve and add value to natural resources with local communities, for the remarkable forests of Vohimana and Vohibola, which lie outside the protected area system.',
+        },
+        {
+          title: 'Aroma Forest',
+          text: 'Creation of the first nature-based social and solidarity enterprise, to export community products (today around fifty employees and incomes for more than {farmers} farmers).',
+        },
+        {
+          title: '3 more sites',
+          text: 'The NGO launches actions to involve local communities in conserving the biodiversity of the Ambalakalanoro, Ambohidravy and Mont-Passot (Nosy Be) sites.',
+        },
+        {
+          title: 'Man & Nature',
+          text: 'The programme helps other local NGOs run supply chains: more than {projects} projects are launched in {countries} tropical countries.',
+        },
+        {
+          title: 'Management models for resilience',
+          text: 'Launch of in-depth work on local management of natural resources that improves the living conditions of local people, makes them resilient and motivates them to preserve biodiversity.',
+        },
+        {
+          title: 'Vohimana protected',
+          text: "The forest once said to be doomed joins Madagascar's official list of new protected areas.",
+        },
+      ],
+    },
+  },
 
   // TODO traduction : page « Partenaires et bailleurs » traduite en décembre 2026, à valider par l'ONG.
   partenaires: {

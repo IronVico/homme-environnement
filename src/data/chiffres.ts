@@ -71,7 +71,27 @@ export const MADAGASCAR = {
 };
 
 /**
- * Chiffres et dates de la page « L'ONG » (texte de Tadzio, comité, octobre 2026).
+ * Chiffres clés de l'accueil (bande sauge), dans l'ordre d'affichage. Valeurs du document
+ * de corrections de l'ONG (décembre 2026). Les textes sont dans src/i18n (home.stats).
+ */
+export const HOME = {
+  /** Années de présence (« + de 30 ans »), depuis 1993. */
+  years: 30,
+  /** Sites protégés à Madagascar (5 dans le document de l'ONG ; la collection en compte 6 avec Angodroabe). */
+  madagascarSites: 5,
+  /** Villages accompagnés au Burkina Faso (Kollo, Torem et Koro). */
+  burkinaVillages: 3,
+  /** Forêts protégées avec les communautés, en hectares. */
+  hectares: 5000,
+  /** Arbres plantés. */
+  treesPlanted: 400_000,
+  /** Personnes soutenues directement (environ). */
+  peopleSupported: 2000,
+} as const;
+
+/**
+ * Chiffres et dates de la page « L'ONG » (texte de Tadzio, comité, octobre 2026 ;
+ * frise revue par l'ONG en décembre 2026).
  * Les textes qui les entourent sont dans src/i18n (clé `ong`), avec des repères {n}.
  * TODO ONG : les valeurs marquées « à confirmer » doivent être validées avant la mise en ligne.
  */
@@ -89,7 +109,7 @@ export const ONG = {
   farmers: 6000,
   /**
    * Arbres plantés à Vohimana. TODO à confirmer : 500 000 dans le texte de Tadzio,
-   * 400 000 sur l'accueil (« en 10 ans d'expériences pilotes », src/components/HomePage.astro).
+   * 400 000 sur l'accueil (HOME.treesPlanted, confirmé par l'ONG en décembre 2026).
    */
   treesPlanted: 500_000,
   /** Programme Man & Nature : projets accompagnés (minimum : « 20+ ») dans ce nombre de pays. */
@@ -98,13 +118,16 @@ export const ONG = {
   /** Aroma Forest : salariés (environ) et paysans qui en tirent un revenu (minimum). */
   aromaForestEmployees: 50,
   aromaForestFarmers: 5000,
-  /** Dates de la frise « Notre histoire ». */
+  /**
+   * Dates de la frise « Notre histoire », dans l'ordre de la frise (document de l'ONG,
+   * décembre 2026). `to: 'now'` s'affiche « aujourd'hui » (texte dans src/i18n, ong.history.now).
+   */
   dates: {
-    firstFight: 1988,
-    manNature: { from: 2010, to: 2015 },
-    aromaForest: 2011,
-    /** Enregistrement comme ONG à Madagascar (Paul, 22/10/2026). */
-    ngoMadagascar: 2013,
+    communityConservation: 2001,
+    aromaForest: 2001,
+    otherSites: { from: 2008, to: 2011 },
+    manNature: { from: 2010, to: 2019 },
+    resilience: { from: 2017, to: 'now' },
     /** Classement de Vohimana en aire protégée. TODO à confirmer : année (2026) et statut officiel. */
     vohimanaProtected: 2026,
   },

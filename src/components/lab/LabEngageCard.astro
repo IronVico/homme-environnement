@@ -1,6 +1,6 @@
 ---
 /** Lab, page EngageCard : variantes engage et country (accueil), et CountryCard. */
-import { donatePath, pagePath } from '../../data/navigation';
+import { contactPath, donatePath, pagePath } from '../../data/navigation';
 import { t } from '../../i18n';
 import { getExplorerSites } from '../../lib/explorer-sites';
 import CountryCard from '../CountryCard.astro';
@@ -18,8 +18,8 @@ const lang = 'fr';
 const { home } = t(lang);
 const media = [
   { href: donatePath(lang), image: engagerDonner, imagePosition: '40% 60%' },
-  { href: pagePath(lang, 'stages'), image: engagerTerrain, imagePosition: '50% 30%' },
   { href: pagePath(lang, 'entreprises'), image: engagerEntreprises, imagePosition: '50% 40%' },
+  { href: contactPath(lang, 'stage'), image: engagerTerrain, imagePosition: '50% 30%' },
 ];
 const engagements = home.engage.cards.map((card, i) => ({ ...card, ...media[i]! }));
 const sites = await getExplorerSites(lang, [], 'madagascar');

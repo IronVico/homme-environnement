@@ -70,47 +70,60 @@ const fr = {
     hero: {
       eyebrow: 'ONG · Madagascar · Burkina Faso · depuis 1993',
       titleStrong: 'Les solutions',
-      titleLight: 'se trouvent au sein du vivant.',
-      lead: 'Nous montrons que lutter contre la pauvreté et préserver la biodiversité peuvent aller de pair, avec et pour les populations locales.',
+      titleLight: 'se trouvent au sein du vivant',
+      lead: "Depuis 1993, L'Homme & l'Environnement protège la biodiversité là où elle est menacée, en soutenant les communautés qui l'entourent.",
       secondaryCta: 'Découvrir nos actions',
       imageAlt: 'Une artisane tresse des fibres végétales devant sa maison, Vohimana',
     },
-    // « 400 000 arbres » est un chiffre de maquette À CONFIRMER avec l'ONG.
+    /**
+     * Dans l'ordre de HOME (src/data/chiffres.ts). {villages} : villages au Burkina Faso.
+     * prefix et suffix entourent le chiffre (« + de 30 ans », « 30+ years »).
+     */
     stats: [
       {
+        prefix: '+ de',
         unit: 'ans',
-        text: 'de présence sur le terrain, à Madagascar et au Burkina Faso.',
+        text: 'de présence sur le terrain, à Madagascar, au Burkina Faso et ailleurs.',
         illustrationLabel: '30 traits, un par année de présence',
       },
       {
-        unit: undefined,
-        text: "arbres plantés en 10 ans d'expériences pilotes, en soutenant d'abord la biodiversité.",
-        illustrationLabel: "Barres en croissance du nombre d'arbres plantés",
+        unit: 'sites',
+        text: 'protégés à Madagascar, {villages} villages accompagnés au Burkina Faso.',
+        illustrationLabel: '5 pastilles en cercle, une par site',
       },
       {
         unit: 'ha',
-        text: 'sanctuarisés, gérés avec les communautés locales.',
+        text: 'de forêts protégées avec les communautés.',
         illustrationLabel: '5 pastilles, chacune représentant 1 000 hectares',
       },
-    ],
+      {
+        text: 'arbres plantés.',
+        illustrationLabel: "Barres en croissance du nombre d'arbres plantés",
+      },
+      {
+        prefix: '≈',
+        text: 'personnes soutenues directement.',
+        illustrationLabel: 'Deux silhouettes, pour les personnes soutenues',
+      },
+    ] as { prefix?: string; suffix?: string; unit?: string; text: string; illustrationLabel: string }[],
     approach: {
       titleStrong: 'Notre approche :',
-      titleLight: "la nature, l'économie et les hommes, ensemble.",
+      titleLight: "la nature, le développement et l'humain, ensemble.",
       link: 'Lire notre philosophie',
       pillars: [
         {
-          title: 'Biodiversité',
-          text: "Créer et protéger des zones d'une richesse exceptionnelle en espèces endémiques, qui n'étaient pas protégées.",
+          title: 'Protéger la biodiversité',
+          text: "Nous protégeons des zones de biodiversité d'une richesse exceptionnelle, là où notre action fait la différence : lémuriens, grenouilles, oiseaux et plantes qu'on ne trouve nulle part ailleurs.",
           imageAlt: 'Souimanga se nourrissant sur une fleur rouge, Vohimana',
         },
         {
-          title: 'Économie locale',
-          text: "Quand on gagne sa vie grâce aux feuilles d'un arbre, on s'assure qu'il ne sera pas coupé. Des filières qui font vivre la forêt.",
+          title: "Faire vivre l'économie locale",
+          text: "Quand on gagne sa vie grâce aux fruits d'un arbre, on s'assure qu'il ne sera pas coupé. Huiles essentielles, karité, miel, artisanat : nos filières font vivre les familles et assurent la survie de ces écosystèmes.",
           imageAlt: "Deux femmes dansent lors d'une fête de village, Ambohidravy",
         },
         {
-          title: 'Responsabilisation',
-          text: "Donner les clés aux acteurs locaux, jusqu'à leur transmettre les projets pour une protection durable.",
+          title: 'Rendre les communautés autonomes',
+          text: "Nous formons et accompagnons les acteurs locaux, pour qu'ils puissent assurer une protection durable.",
           imageAlt: 'Des élèves travaillent dans une salle de classe en bois, Vohimana',
         },
       ],
@@ -120,17 +133,17 @@ const fr = {
       link: 'Tous nos sites',
       madagascar: {
         name: 'Madagascar',
-        /** {count} : nombre de sites (collection « sites »). */
-        description: "{count} sites protégés avec les communautés locales, d'une richesse exceptionnelle en espèces endémiques.",
+        /** {count} : nombre de sites (HOME.madagascarSites, src/data/chiffres.ts). */
+        description: "{count} sites protégés par les communautés locales, d'une richesse exceptionnelle en espèces endémiques.",
       },
       burkina: {
         title: 'Burkina Faso',
-        text: "Protéger les éléphants d'Afrique de l'Ouest avec les populations voisines.",
+        text: 'Trois villages, Kollo, Torem et Koro, situés le long du corridor emprunté par les éléphants entre Kaboré Tambi et Nazinga.',
         imageAlt: "Un troupeau d'éléphants traverse une piste de terre rouge, Burkina Faso",
       },
       supported: {
         title: 'Projets soutenus',
-        text: 'Nicaragua, Cameroun, Kenya, Sénégal, Cambodge.',
+        text: 'Nicaragua, Cameroun, Kenya, Sénégal, Cambodge…',
         imageAlt: 'Oiseau dans un palmier chargé de fruits, Nicaragua',
       },
     },
@@ -138,24 +151,22 @@ const fr = {
       eyebrow: "S'engager",
       titleStrong: 'Chacun peut agir,',
       titleLight: 'à sa mesure.',
+      /** Dans l'ordre d'affichage : don, entreprises, terrain (liens dans HomePage.astro). */
       cards: [
         {
-          eyebrow: 'Particuliers',
-          title: 'Donner',
+          title: 'Vous êtes un particulier',
           text: 'Soutenez directement les projets de terrain, ponctuellement ou chaque mois.',
           cta: 'Faire un don',
         },
         {
-          eyebrow: 'Particuliers',
-          title: 'Venir sur le terrain',
-          text: 'Écotourisme, congés solidaires, volontariat ou stage : des séjours utiles.',
-          cta: 'Voir les formules',
+          title: 'Vous êtes une entreprise',
+          text: "Financez la protection d'un écosystème et des filières qui font vivre cet équilibre, avec des résultats suivis. Reboisement, CO₂ et préservation : allez au-delà de la réduction de votre impact.",
+          cta: 'Agir avec nous',
         },
         {
-          eyebrow: 'Entreprises',
-          title: 'Devenir Net Positive Impact',
-          text: 'Reboisement, CO² et préservation : allez au-delà de la réduction de vos impacts.',
-          cta: 'Découvrir le programme',
+          title: 'Vous voulez venir sur le terrain',
+          text: 'Écotourisme, stage, volontariat et missions de recherche : participez concrètement à nos programmes de conservation.',
+          cta: 'Contactez-nous',
         },
       ],
     },
@@ -906,20 +917,23 @@ const fr = {
       partners: 'Voir nos partenaires',
     },
   },
-  // Page « Équipe » (maquette PageEquipe). Les membres sont dans src/data/equipe.ts.
+  // Page « Équipe » (maquette PageEquipe, membres revus par l'ONG en décembre 2026). Les membres sont dans src/data/equipe.ts.
   equipe: {
     title: 'Équipe',
     description:
-      "Le bureau, l'équipe et le comité d'experts de L'Homme & l'Environnement : des gens de terrain et des experts reconnus, entre la France, Madagascar et le Burkina Faso.",
+      "L'équipe en France, l'équipe à Madagascar et le comité stratégique de L'Homme & l'Environnement : des gens de terrain et des experts reconnus.",
     hero: {
       titleStrong: 'Une équipe',
       titleLight: 'entre la France, Madagascar et le Burkina Faso.',
       lead: 'Des gens de terrain et des experts reconnus, réunis depuis 1993 pour que la protection de la nature profite d\'abord à ceux qui y vivent.',
     },
-    team: {
-      titleStrong: 'Le bureau',
-      titleLight: "et l'équipe",
-      lead: "Ils pilotent l'association et ses projets, en France et sur le terrain.",
+    teamFrance: {
+      titleStrong: "L'équipe",
+      titleLight: 'en France',
+    },
+    teamMadagascar: {
+      titleStrong: "L'équipe",
+      titleLight: 'à Madagascar',
     },
     gallery: {
       label: "L'équipe sur le terrain",
@@ -935,7 +949,7 @@ const fr = {
     },
     experts: {
       titleStrong: 'Le comité',
-      titleLight: "d'experts",
+      titleLight: 'stratégique',
       lead: "Chercheurs, pharmaciens, spécialistes des filières et du climat : ils conseillent l'ONG et apportent la rigueur scientifique à ses projets.",
     },
     join: {
@@ -991,21 +1005,30 @@ const fr = {
         },
       ],
     },
+    /** Notre méthode (proposition de l'ONG, décembre 2026), sous les trois leviers de « Notre approche ». */
+    method: {
+      title: 'Notre méthode',
+      text: "Rien ne se fait sans l'accord des communautés. Nous les aidons à protéger, restaurer et créer des revenus durables grâce aux solutions fondées sur la nature. Ensuite, nous mesurons l'impact : nous suivons les surfaces, les espèces et le développement des activités.",
+    },
+    /** Tableau des filières et des sites où elles sont menées (document de l'ONG, décembre 2026). */
     sectors: {
-      titleStrong: 'Une filière',
-      titleLight: 'par site',
-      lead: "Nos {count} sites à Madagascar s'appuient chacun sur une ressource naturelle valorisée avec les habitants.",
-      /** Filière de chaque site (clé = nom du fichier dans src/content/sites). */
-      filieres: {
-        vohimana: 'Plantes aromatiques et médicinales',
-        'mont-passot': 'Ylang-ylang et fruitiers',
-        ambohidravy: 'Vanille sauvage',
-        ambalakalanoro: 'Saro et raphia',
-        fohisokina: 'Pisciculture',
-      } as Record<string, string>,
-      siteLink: 'Voir la fiche du site',
-      /** Noms affichés sur les cartes quand ils diffèrent du nom du site. */
-      names: { 'mont-passot': 'Mont-Passot, Nosy Be' } as Record<string, string>,
+      titleStrong: 'Des solutions',
+      titleLight: 'fondées sur la nature',
+      lead: "Sur chacun de nos sites, la préservation durable et la restauration de la biodiversité s'appuient sur des ressources naturelles valorisées par les habitants.",
+      caption: 'Nos filières et les sites où elles sont menées',
+      sectorHeader: 'Filière',
+      placesHeader: 'Où',
+      rows: [
+        {
+          sector: 'Huiles essentielles et plantes médicinales',
+          places: 'Vohimana, Ambalakalanoro (saro), Mont-Passot (ylang-ylang)',
+        },
+        { sector: 'Artisanat et raphia', places: 'Vohimana, Ambalakalanoro' },
+        { sector: 'Petit élevage et apiculture', places: 'Kollo, Torem, Fohisokina (pisciculture)' },
+        { sector: 'Karité, balanites, savon, soumbala', places: 'Kollo, Koro, Torem' },
+        { sector: 'Vanille sous couvert forestier', places: 'Ambohidravy' },
+        { sector: 'Écotourisme', places: 'Vohimana, Mont-Passot' },
+      ],
       map: {
         title: 'Tous nos sites sur la carte',
         text: 'Surfaces, espèces et projets de chaque site, à Madagascar et au Burkina Faso.',
@@ -1015,27 +1038,33 @@ const fr = {
     history: {
       titleStrong: 'Notre histoire,',
       titleLight: 'sur le terrain depuis 1993.',
-      /** Dans l'ordre de la frise ; les dates sont dans src/data/chiffres.ts (ONG.dates). */
+      /** Fin d'une période encore en cours (« 2017 – aujourd'hui »). */
+      now: "aujourd'hui",
+      /** Dans l'ordre de la frise ; les dates sont dans src/data/chiffres.ts (ONG.founded, puis ONG.dates). */
       events: [
         {
-          title: 'Un premier combat',
-          text: 'Olivier Behra, biologiste, alerte les autorités malgaches et la communauté internationale pour faire interdire le commerce de la grenouille arlequin.',
+          title: "Naissance de l'ONG",
+          text: "Après avoir dirigé pour les Nations unies le premier projet associant communautés locales et opérateurs privés autour d'une ressource sauvage, Olivier Behra fonde L'Homme & l'Environnement.",
         },
         {
-          title: "Naissance de l'ONG",
-          text: "Après avoir dirigé pour les Nations unies le premier projet associant communautés locales et opérateurs privés autour d'une ressource sauvage, il fonde L'Homme & l'Environnement.",
+          title: 'Les premières zones de conservation communautaires',
+          text: "L'ONG lance des programmes de conservation et de valorisation des ressources naturelles avec les communautés locales pour les incroyables forêts de Vohimana et de Vohibola, qui sont hors du système des aires protégées.",
+        },
+        {
+          title: 'Aroma Forest',
+          text: 'Création de la première entreprise sociale et solidaire fondée sur la nature pour exporter les productions communautaires (actuellement une cinquantaine de salariés et des revenus pour plus de {farmers} paysans).',
+        },
+        {
+          title: '3 autres sites',
+          text: "L'ONG lance des actions pour l'implication des communautés locales dans la conservation de la biodiversité des sites d'Ambalakalanoro, d'Ambohidravy et du Mont-Passot à Nosy Be.",
         },
         {
           title: 'Man & Nature',
           text: "Le programme aide d'autres ONG locales à gérer des filières : plus de {projects} projets voient le jour dans {countries} pays tropicaux.",
         },
         {
-          title: 'Aroma Forest',
-          text: 'Première entreprise sociale et solidaire fondée sur la nature : une cinquantaine de salariés et des revenus pour plus de {farmers} paysans.',
-        },
-        {
-          title: 'ONG à Madagascar',
-          text: "L'association, créée en 1993, est enregistrée comme ONG à Madagascar.",
+          title: 'Modèles de gestion pour la résilience',
+          text: "Lancement d'un travail de fond pour une gestion locale des ressources naturelles qui servent une amélioration des conditions de vie des populations locales résilientes et motivantes pour la préservation de la biodiversité.",
         },
         {
           title: 'Vohimana protégée',
