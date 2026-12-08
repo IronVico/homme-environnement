@@ -37,7 +37,7 @@ export function homeStructuredData(lang: Lang, site: URL) {
   const orgId = `${url}#organisation`;
 
   // Comptes confirmés par l'ONG (une URL « # » n'est pas encore fournie).
-  const sameAs = Object.values(SOCIAL_URLS).filter((link) => link.startsWith('https://'));
+  const sameAs = Object.values(SOCIAL_URLS).filter((link): link is string => link !== null);
 
   return [
     {

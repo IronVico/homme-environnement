@@ -1,5 +1,6 @@
 import { localeUrl, t, type Lang } from '../i18n';
 import { CONTACT_FORM_ANCHOR, CONTACT_SUBJECT_PARAM, type ContactSubject } from '../lib/contact';
+import { COORDONNEES } from './coordonnees';
 import type { COUNTRIES } from './projets';
 
 type Country = (typeof COUNTRIES)[number];
@@ -49,9 +50,9 @@ export const STAGES_EMAIL = 'contact.vsc@homme-environnement.org';
 
 /**
  * Adresse générale de l'ONG, affichée sur la page Contact (et lien mailto de secours si le
- * formulaire ne part pas). Confirmée par l'ONG (recette de décembre 2026).
+ * formulaire ne part pas). Modifiable dans le backoffice : src/data/coordonnees.ts.
  */
-export const CONTACT_EMAIL = 'contact@homme-environnement.org';
+export const CONTACT_EMAIL = COORDONNEES.email;
 
 /**
  * Section « S'engager » de l'accueil : destination des liens S'engager tant que la page
@@ -114,11 +115,8 @@ export function fieldPath(lang: Lang, _site?: string): string {
   return pagePath(lang, 'stages');
 }
 
-export const SOCIAL_URLS = {
-  linkedin: 'https://www.linkedin.com/company/hommeetenvironnement/',
-  facebook: 'https://www.facebook.com/hommeetenvironnement',
-  instagram: '#', // TODO ONG : URL du compte Instagram (pas affiché tant qu'il n'y en a pas)
-};
+/** Réseaux sociaux (backoffice, rubrique « Coordonnées ») : `null` = pas de compte, lien non affiché. */
+export const SOCIAL_URLS = COORDONNEES.socials;
 
 /** Sections de la page L'ONG (ancres) : footer, sous-menu du header et accueil. */
 export const ONG_ANCHORS = { approach: 'approche', history: 'histoire' } as const;

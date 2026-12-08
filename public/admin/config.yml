@@ -12,6 +12,8 @@
 # dans le même ordre. D'où deux collections « en anglais », aux champs tous facultatifs.
 #
 # Équipe, partenaires et chiffres de l'accueil : fichiers JSON de src/content, en fin de fichier.
+# Coordonnées (page Contact, mentions légales, footer) : src/content/coordonnees.json, lu par
+# src/data/coordonnees.ts, qui tolère tout champ vide ou absent.
 # Ce qui est encore en TypeScript (src/data/*.ts, src/i18n/*.ts : chiffres des sites, textes de
 # l'accueil et de l'ONG) n'est pas éditable ici : voir le plan de conversion dans la PR du
 # backoffice (issue #60).
@@ -977,3 +979,50 @@ collections:
             widget: object
             collapsed: true
             fields: *stat
+
+  # =============================================================================================
+  # Coordonnées (issue #77) : src/content/coordonnees.json, lu par src/data/coordonnees.ts, qui
+  # tolère tout champ vide ou absent (« [à fournir] » ou élément masqué).
+  # =============================================================================================
+  - name: coordonnees
+    label: Coordonnées
+    description: >-
+      Adresses, e-mail, téléphone et réseaux sociaux de l'ONG, repris sur la page Contact (en
+      français et en anglais), les mentions légales, la politique de confidentialité et le bas de
+      chaque page.
+    format: json
+    files:
+      - name: coordonnees
+        label: Coordonnées de l'ONG
+        file: src/content/coordonnees.json
+        fields:
+          - name: email
+            label: E-mail de contact
+            widget: string
+            hint: "Affiché sur la page Contact et dans les mentions légales. Les messages du formulaire, eux, arrivent toujours à contact@homme-environnement.org (réglage du serveur)."
+            pattern: ['^[^@\s]+@[^@\s]+\.[^@\s]+$', "Une adresse e-mail complète, par exemple contact@homme-environnement.org."]
+          - name: siege
+            label: Adresse du siège
+            widget: string
+            required: false
+            hint: "Sur une seule ligne, sous la forme « rue, code postal ville, France ». Vide : « [à fournir] » sur la page Contact et les mentions légales."
+          - name: madagascar
+            label: Adresse du bureau à Madagascar
+            widget: list
+            required: false
+            hint: "Une ligne par élément : par exemple le lot ou la rue, puis le quartier, puis la ville. Vide : « [à fournir] » sur la page Contact."
+            field: { name: ligne, label: Ligne, widget: string }
+          - name: telephone
+            label: Téléphone
+            widget: string
+            required: false
+            hint: "Facultatif. Affiché dans les mentions légales, par exemple +33 3 89 00 00 00. Vide : « [à fournir] »."
+          - name: reseaux
+            label: Réseaux sociaux
+            widget: object
+            required: false
+            hint: "Adresse complète de la page, commençant par https://. Un réseau laissé vide n'est pas affiché."
+            fields:
+              - { name: facebook, label: Facebook, widget: string, required: false, pattern: ['^https://\S+$', "L'adresse doit commencer par https://."] }
+              - { name: linkedin, label: LinkedIn, widget: string, required: false, pattern: ['^https://\S+$', "L'adresse doit commencer par https://."] }
+              - { name: instagram, label: Instagram, widget: string, required: false, hint: "Pastille sur la page Contact seulement.", pattern: ['^https://\S+$', "L'adresse doit commencer par https://."] }
