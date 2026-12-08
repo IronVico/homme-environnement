@@ -1,0 +1,57 @@
+{
+  "years": {
+    "value": 30,
+    "fr": {
+      "prefix": "+ de",
+      "unit": "ans",
+      "text": "de présence sur le terrain, à Madagascar, au Burkina Faso et ailleurs."
+    },
+    "en": {
+      "suffix": "+",
+      "unit": "years",
+      "text": "in the field, in Madagascar, Burkina Faso and elsewhere."
+    }
+  },
+  "madagascarSites": {
+    "value": 5,
+    "fr": {
+      "unit": "sites",
+      "text": "protégés à Madagascar, 3 villages accompagnés au Burkina Faso."
+    },
+    "en": {
+      "unit": "sites",
+      "text": "protected in Madagascar, 3 villages supported in Burkina Faso."
+    }
+  },
+  "hectares": {
+    "value": 5000,
+    "fr": {
+      "unit": "ha",
+      "text": "de forêts protégées avec les communautés."
+    },
+    "en": {
+      "unit": "ha",
+      "text": "of forest protected with local communities."
+    }
+  },
+  "treesPlanted": {
+    "value": 400000,
+    "fr": {
+      "text": "arbres plantés."
+    },
+    "en": {
+      "text": "trees planted."
+    }
+  },
+  "peopleSupported": {
+    "value": 2000,
+    "fr": {
+      "prefix": "≈",
+      "text": "personnes soutenues directement."
+    },
+    "en": {
+      "prefix": "≈",
+      "text": "people directly supported."
+    }
+  }
+}

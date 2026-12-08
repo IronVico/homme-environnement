@@ -1,3 +1,8 @@
+import { z } from 'astro/zod';
+import homeData from '../content/chiffres-accueil.json';
+import type { Lang } from '../i18n';
+import { optionalText, parseContent, text } from '../lib/cms';
+
 /**
  * Chiffres de Madagascar et de ses sites, réunis ici pour être changés en un seul endroit.
  *
@@ -72,24 +77,70 @@ export const MADAGASCAR = {
   threatenedSpecies: 84,
 };
 
+/** Textes autour d'un chiffre clé de l'accueil, dans une langue (« + de 30 ans », « 30+ years »). */
+const homeStatText = z.object({
+  /** Avant le chiffre : « + de », « ≈ ». */
+  prefix: optionalText,
+  /** Accolé après le chiffre, sans espace : « + ». */
+  suffix: optionalText,
+  /** Unité : « ans », « ha ». */
+  unit: optionalText,
+  /** Texte sous le chiffre. */
+  text,
+});
+
+const homeStat = z.object({ value: z.number().nonnegative(), fr: homeStatText, en: homeStatText });
+
 /**
- * Chiffres clés de l'accueil (bande sauge), dans l'ordre d'affichage. Valeurs du document
- * de corrections de l'ONG (décembre 2026). Les textes sont dans src/i18n (home.stats).
+ * Chiffres clés de l'accueil (bande sauge), un par carte, dans l'ordre d'affichage : chaque carte
+ * a son illustration (HomePage.astro). Contenu dans src/content/chiffres-accueil.json, modifié
+ * dans le backoffice (rubrique « Chiffres de l'accueil »).
  */
+export const HOME_STATS = parseContent(
+  'src/content/chiffres-accueil.json',
+  z.object({
+    /** Années de présence (« + de 30 ans »), depuis 1993. */
+    years: homeStat,
+    /** Sites protégés à Madagascar (repris dans « Où nous agissons »). */
+    madagascarSites: homeStat,
+    /** Forêts protégées avec les communautés, en hectares. */
+    hectares: homeStat,
+    /** Arbres plantés. */
+    treesPlanted: homeStat,
+    /** Personnes soutenues directement (environ). */
+    peopleSupported: homeStat,
+  }),
+  homeData,
+);
+
+/** Valeurs des chiffres clés de l'accueil. */
 export const HOME = {
-  /** Années de présence (« + de 30 ans »), depuis 1993. */
-  years: 30,
-  /** Sites protégés à Madagascar (5 : Angodroabe a été fusionné avec Ambalakalanoro). */
-  madagascarSites: 5,
-  /** Villages accompagnés au Burkina Faso (Kollo, Torem et Koro). */
-  burkinaVillages: 3,
-  /** Forêts protégées avec les communautés, en hectares. */
-  hectares: 5000,
-  /** Arbres plantés. */
-  treesPlanted: 400_000,
-  /** Personnes soutenues directement (environ). */
-  peopleSupported: 2000,
-} as const;
+  years: HOME_STATS.years.value,
+  madagascarSites: HOME_STATS.madagascarSites.value,
+  hectares: HOME_STATS.hectares.value,
+  treesPlanted: HOME_STATS.treesPlanted.value,
+  peopleSupported: HOME_STATS.peopleSupported.value,
+};
+
+/** Cartes de l'accueil, dans l'ordre d'affichage, avec leur illustration (StatCard). */
+const HOME_CARDS = [
+  { key: 'years', illustration: 'ring' },
+  { key: 'madagascarSites', illustration: 'sites' },
+  { key: 'hectares', illustration: 'dots' },
+  { key: 'treesPlanted', illustration: 'bars' },
+  { key: 'peopleSupported', illustration: 'families' },
+] as const;
+
+/**
+ * Props des cartes de chiffres de l'accueil (StatsBand), dans une langue.
+ * `illustrationLabels` : noms des illustrations, dans l'ordre des cartes (src/i18n, home.statIllustrations).
+ */
+export function homeStatCards(lang: Lang, illustrationLabels: readonly string[]) {
+  return HOME_CARDS.map(({ key, illustration }, i) => {
+    const stat = HOME_STATS[key];
+    return { value: stat.value, ...stat[lang], illustration, illustrationLabel: illustrationLabels[i]! };
+  });
+}
 
 /**
  * Chiffres et dates de la page « L'ONG » (texte de Tadzio, comité, octobre 2026 ;

@@ -4,7 +4,7 @@
  * la langue de Astro.currentLocale (/ = français, /en/ = anglais).
  */
 import { getCollection } from 'astro:content';
-import { HOME } from '../data/chiffres';
+import { HOME, homeStatCards } from '../data/chiffres';
 import { contactPath, donatePath, pagePath } from '../data/navigation';
 import { getLang, t } from '../i18n';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -34,19 +34,8 @@ const lang = getLang(Astro.currentLocale);
 const dict = t(lang);
 const { home } = dict;
 
-// Chiffres clés (identiques dans toutes les langues, src/data/chiffres.ts), dans l'ordre de home.stats.
-const statValues = [
-  { value: HOME.years, illustration: 'ring' },
-  { value: HOME.madagascarSites, illustration: 'sites' },
-  { value: HOME.hectares, illustration: 'dots' },
-  { value: HOME.treesPlanted, illustration: 'bars' },
-  { value: HOME.peopleSupported, illustration: 'families' },
-] as const;
-
-const stats = statValues.map((stat, i) => {
-  const { text, ...label } = home.stats[i]!;
-  return { ...stat, ...label, text: text.replace('{villages}', String(HOME.burkinaVillages)) };
-});
+// Chiffres clés : valeurs et textes dans src/content/chiffres-accueil.json (backoffice).
+const stats = homeStatCards(lang, home.statIllustrations);
 
 const pillarImages = [pilierBiodiversite, pilierEconomie, pilierResponsabilisation];
 const pillars = home.approach.pillars.map((pillar, i) => ({ ...pillar, image: pillarImages[i]! }));

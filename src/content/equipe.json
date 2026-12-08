@@ -1,0 +1,155 @@
+{
+  "founder": {
+    "name": "Olivier Behra",
+    "role": {
+      "fr": "fondateur et responsable stratégique",
+      "en": "founder and head of strategy"
+    },
+    "quote": {
+      "fr": "Innover pour que chaque action génère un impact positif réel et durable.",
+      "en": "Innovating so that every action creates a real and lasting positive impact."
+    }
+  },
+  "france": [
+    {
+      "name": "Olivier Behra",
+      "role": {
+        "fr": "Fondateur & responsable stratégique",
+        "en": "Founder & head of strategy"
+      }
+    },
+    {
+      "name": "Laurent Bignolas",
+      "role": {
+        "fr": "Président",
+        "en": "President"
+      }
+    },
+    {
+      "name": "Denis Huber",
+      "role": {
+        "fr": "Vice-président",
+        "en": "Vice-president"
+      }
+    },
+    {
+      "name": "Jessica Lucas",
+      "role": {
+        "fr": "Trésorière & responsable communication",
+        "en": "Treasurer & head of communications"
+      }
+    },
+    {
+      "name": "Paul Le Bourligu",
+      "role": {
+        "fr": "Coordination & recherche de financements",
+        "en": "Coordination & fundraising"
+      }
+    }
+  ],
+  "madagascar": [
+    {
+      "name": "Saroy Rasoloson",
+      "role": {
+        "fr": "Directrice exécutive à Madagascar",
+        "en": "Executive director in Madagascar"
+      }
+    },
+    {
+      "name": "Myora Andriamihaja",
+      "role": {
+        "fr": "Coordinatrice de programme",
+        "en": "Programme coordinator"
+      }
+    },
+    {
+      "name": "Mahefason Razafimahatratra",
+      "role": {
+        "fr": "Président",
+        "en": "President"
+      }
+    },
+    {
+      "name": "Marc Gansuana",
+      "role": {
+        "fr": "Consultant stratégie & opérationnel",
+        "en": "Strategy & operations consultant"
+      }
+    },
+    {
+      "name": "Nabih Rabeharisoa",
+      "role": {
+        "fr": "Communication & dynamisation",
+        "en": "Communications & community engagement"
+      }
+    },
+    {
+      "name": "Sophie Rakotomalala",
+      "role": {
+        "fr": "Développement des programmes sociaux",
+        "en": "Social programme development"
+      }
+    },
+    {
+      "name": "Julien Rajaonarison",
+      "role": {
+        "fr": "Environnement & production durable",
+        "en": "Environment & sustainable production"
+      }
+    }
+  ],
+  "experts": [
+    {
+      "name": "Stéphane Kirkland",
+      "domain": {
+        "fr": "Architecture durable",
+        "en": "Sustainable architecture"
+      },
+      "description": {
+        "fr": "Expert construction bioclimatique, enseignant à Sciences Po Paris",
+        "en": "Bioclimatic construction expert, lecturer at Sciences Po Paris"
+      }
+    },
+    {
+      "name": "Christian Lubrano",
+      "domain": {
+        "fr": "Architecture durable",
+        "en": "Sustainable architecture"
+      },
+      "description": {
+        "fr": "Expert construction bioclimatique, enseignant à Sciences Po Paris",
+        "en": "Bioclimatic construction expert, lecturer at Sciences Po Paris"
+      }
+    },
+    {
+      "name": "Tadzio Mac Gregor"
+    },
+    {
+      "name": "Mélanie Saulnier"
+    },
+    {
+      "name": "Michael Grimm"
+    },
+    {
+      "name": "Michel Pidoux"
+    },
+    {
+      "name": "Fanny Carbillet"
+    },
+    {
+      "name": "Héloïse Belmont"
+    },
+    {
+      "name": "Christian Busser"
+    },
+    {
+      "name": "Florence Cazanobe"
+    },
+    {
+      "name": "Léonie Pélissier"
+    },
+    {
+      "name": "Laura Betancourt"
+    }
+  ]
+}

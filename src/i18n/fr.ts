@@ -78,36 +78,16 @@ const fr = {
       imageAlt: 'Une artisane tresse des fibres végétales devant sa maison, Vohimana',
     },
     /**
-     * Dans l'ordre de HOME (src/data/chiffres.ts). {villages} : villages au Burkina Faso.
-     * prefix et suffix entourent le chiffre (« + de 30 ans », « 30+ years »).
+     * Noms des illustrations des chiffres clés, pour les lecteurs d'écran, dans l'ordre des cartes.
+     * Les chiffres et leurs textes sont dans src/content/chiffres-accueil.json (backoffice).
      */
-    stats: [
-      {
-        prefix: '+ de',
-        unit: 'ans',
-        text: 'de présence sur le terrain, à Madagascar, au Burkina Faso et ailleurs.',
-        illustrationLabel: '30 traits, un par année de présence',
-      },
-      {
-        unit: 'sites',
-        text: 'protégés à Madagascar, {villages} villages accompagnés au Burkina Faso.',
-        illustrationLabel: '5 pastilles en cercle, une par site',
-      },
-      {
-        unit: 'ha',
-        text: 'de forêts protégées avec les communautés.',
-        illustrationLabel: '5 pastilles, chacune représentant 1 000 hectares',
-      },
-      {
-        text: 'arbres plantés.',
-        illustrationLabel: "Barres en croissance du nombre d'arbres plantés",
-      },
-      {
-        prefix: '≈',
-        text: 'personnes soutenues directement.',
-        illustrationLabel: 'Deux silhouettes, pour les personnes soutenues',
-      },
-    ] as { prefix?: string; suffix?: string; unit?: string; text: string; illustrationLabel: string }[],
+    statIllustrations: [
+      '30 traits, un par année de présence',
+      '5 pastilles en cercle, une par site',
+      '5 pastilles, chacune représentant 1 000 hectares',
+      "Barres en croissance du nombre d'arbres plantés",
+      'Deux silhouettes, pour les personnes soutenues',
+    ],
     approach: {
       titleStrong: 'Notre approche :',
       titleLight: "la nature, le développement et l'humain, ensemble",
@@ -1013,7 +993,7 @@ const fr = {
       partners: 'Voir nos partenaires',
     },
   },
-  // Page « Équipe » (maquette PageEquipe, membres revus par l'ONG en décembre 2026). Les membres sont dans src/data/equipe.ts.
+  // Page « Équipe » (maquette PageEquipe, membres revus par l'ONG en décembre 2026). Les membres sont dans src/content/equipe.json (backoffice).
   equipe: {
     title: 'Équipe',
     description:
@@ -1240,7 +1220,7 @@ const fr = {
         link: 'Devenir partenaire',
       },
     },
-    /** Libellés des types de partenaires (src/data/partenaires.ts). */
+    /** Libellés des types de partenaires (src/content/partenaires.json). */
     types: {
       bailleurs: 'Bailleurs et fondations',
       entreprises: 'Entreprises',

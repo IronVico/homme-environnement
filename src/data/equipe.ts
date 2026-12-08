@@ -1,18 +1,49 @@
 import type { ImageMetadata } from 'astro';
+import { z } from 'astro/zod';
+import data from '../content/equipe.json';
 import type { Lang } from '../i18n';
+import { localized, optionalLocalized, optionalText, parseContent, resolveImage, text } from '../lib/cms';
 
 /**
- * Membres de l'équipe et du comité stratégique (page « Équipe »), d'après la liste
- * envoyée par l'ONG en décembre 2026. Noms en casse homogène, prénom puis nom.
+ * Membres de l'équipe et du comité stratégique (page « Équipe »). Le contenu est dans
+ * src/content/equipe.json, modifié dans le backoffice (rubrique « Équipe ») ; ce module le lit
+ * et le vérifie au build.
  *
- * Photos : les portraits de la maquette sont provisoires (ils ne représentent pas les
- * vraies personnes) et ne sont pas repris. Sans `photo`, la page affiche un avatar neutre
- * (initiales sur fond vert clair, même format). Pour brancher un vrai portrait :
- * déposer le fichier dans src/assets/photos/equipe/, l'importer ici et le passer en `photo`.
+ * Photos : dans src/assets/photos/equipe/. Sans photo, la page affiche un avatar neutre
+ * (initiales sur fond vert clair, même format).
  */
 
 /** Texte en français et en anglais. */
 export type Localized = Record<Lang, string>;
+
+/** Portraits envoyés depuis le backoffice, retrouvés par leur chemin. */
+const photos = import.meta.glob<ImageMetadata>('/src/assets/photos/equipe/*.{jpg,jpeg,png,webp,avif}', {
+  import: 'default',
+  eager: true,
+});
+
+const member = {
+  name: text,
+  /** Chemin du portrait, écrit par le backoffice. */
+  photo: optionalText,
+  /** Cadrage du portrait (object-position), par défaut centré sur le visage. */
+  photoPosition: optionalText,
+};
+
+const schema = z.object({
+  founder: z.object({ ...member, role: localized, quote: localized }),
+  france: z.array(z.object({ ...member, role: localized })),
+  madagascar: z.array(z.object({ ...member, role: localized })),
+  /** Comité stratégique : la plupart n'ont pas de titre, nom seul. */
+  experts: z.array(z.object({ ...member, domain: optionalLocalized, description: optionalLocalized })),
+});
+
+const content = parseContent('src/content/equipe.json', schema, data);
+
+/** Remplace le chemin du portrait par l'image chargée. */
+function withPhoto<T extends { name: string; photo?: string }>(person: T): Omit<T, 'photo'> & { photo?: ImageMetadata } {
+  return { ...person, photo: resolveImage(photos, person.photo, `portrait de ${person.name}, src/content/equipe.json`) };
+}
 
 export interface Member {
   name: string;
@@ -26,7 +57,7 @@ export interface TeamMember extends Member {
   role: Localized;
 }
 
-/** Membre du comité stratégique : la plupart n'ont pas de titre dans la liste de l'ONG. */
+/** Membre du comité stratégique. */
 export interface Expert extends Member {
   /** Domaine d'expertise, affiché en étiquette. */
   domain?: Localized;
@@ -37,67 +68,17 @@ export interface Founder extends TeamMember {
   quote: Localized;
 }
 
-export const FOUNDER: Founder = {
-  name: 'Olivier Behra',
-  role: { fr: 'fondateur et responsable stratégique', en: 'founder and head of strategy' },
-  quote: {
-    fr: 'Innover pour que chaque action génère un impact positif réel et durable.',
-    // TODO traduction : à relire par l'ONG.
-    en: 'Innovating so that every action creates a real and lasting positive impact.',
-  },
-};
+/** Fondateur, en portrait dans l'en-tête de la page. */
+export const FOUNDER: Founder = withPhoto(content.founder);
 
-/** L'équipe en France, dans l'ordre de la liste de l'ONG. */
-export const TEAM_FRANCE: TeamMember[] = [
-  { name: FOUNDER.name, role: { fr: 'Fondateur & responsable stratégique', en: 'Founder & head of strategy' } },
-  { name: 'Laurent Bignolas', role: { fr: 'Président', en: 'President' } },
-  { name: 'Denis Huber', role: { fr: 'Vice-président', en: 'Vice-president' } },
-  { name: 'Jessica Lucas', role: { fr: 'Trésorière & responsable communication', en: 'Treasurer & head of communications' } },
-  { name: 'Paul Le Bourligu', role: { fr: 'Coordination & recherche de financements', en: 'Coordination & fundraising' } },
-];
+/** L'équipe en France, dans l'ordre du backoffice. */
+export const TEAM_FRANCE: TeamMember[] = content.france.map(withPhoto);
 
-/** L'équipe à Madagascar, dans l'ordre de la liste de l'ONG. */
-export const TEAM_MADAGASCAR: TeamMember[] = [
-  { name: 'Saroy Rasoloson', role: { fr: 'Directrice exécutive à Madagascar', en: 'Executive director in Madagascar' } },
-  { name: 'Myora Andriamihaja', role: { fr: 'Coordinatrice de programme', en: 'Programme coordinator' } },
-  // TODO ONG : « Président » d'ONG à Madagascar ? Titre repris tel quel de la liste.
-  { name: 'Mahefason Razafimahatratra', role: { fr: 'Président', en: 'President' } },
-  { name: 'Marc Gansuana', role: { fr: 'Consultant stratégie & opérationnel', en: 'Strategy & operations consultant' } },
-  { name: 'Nabih Rabeharisoa', role: { fr: 'Communication & dynamisation', en: 'Communications & community engagement' } },
-  {
-    name: 'Sophie Rakotomalala',
-    role: { fr: 'Développement des programmes sociaux', en: 'Social programme development' },
-  },
-  {
-    name: 'Julien Rajaonarison',
-    role: { fr: 'Environnement & production durable', en: 'Environment & sustainable production' },
-  },
-];
+/** L'équipe à Madagascar, dans l'ordre du backoffice. */
+export const TEAM_MADAGASCAR: TeamMember[] = content.madagascar.map(withPhoto);
 
-/** Titre de Stéphane Kirkland, repris pour Christian Lubrano (« même titre » dans la liste de l'ONG). */
-const KIRKLAND_TITLE = {
-  domain: { fr: 'Architecture durable', en: 'Sustainable architecture' },
-  description: {
-    fr: 'Expert construction bioclimatique, enseignant à Sciences Po Paris',
-    en: 'Bioclimatic construction expert, lecturer at Sciences Po Paris',
-  },
-};
-
-/** Le comité stratégique, dans l'ordre de la liste de l'ONG. Sans titre : nom seul. */
-export const EXPERTS: Expert[] = [
-  { name: 'Stéphane Kirkland', ...KIRKLAND_TITLE },
-  { name: 'Christian Lubrano', ...KIRKLAND_TITLE },
-  { name: 'Tadzio Mac Gregor' },
-  { name: 'Mélanie Saulnier' },
-  { name: 'Michael Grimm' },
-  { name: 'Michel Pidoux' },
-  { name: 'Fanny Carbillet' },
-  { name: 'Héloïse Belmont' },
-  { name: 'Christian Busser' },
-  { name: 'Florence Cazanobe' },
-  { name: 'Léonie Pélissier' },
-  { name: 'Laura Betancourt' },
-];
+/** Le comité stratégique, dans l'ordre du backoffice. */
+export const EXPERTS: Expert[] = content.experts.map(withPhoto);
 
 /** Initiales de l'avatar : première lettre du prénom et du nom (« Paul Le Bourligu » → « PB »). */
 export function initials(name: string): string {

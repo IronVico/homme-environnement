@@ -86,6 +86,8 @@ src/
   content/sites/      one Markdown file per site (name, country, region, photo, summary, species)
   content/projets.json  projects, linked to the sites where they take place
   content.config.ts   schemas of the "sites" and "projets" collections
+  content/equipe.json, partenaires.json, chiffres-accueil.json
+                      team, partners and home key figures (FR + EN), edited in the back office
   data/chiffres.ts    figures for Madagascar and each site (a single place to edit)
   scripts/stats.ts    key figures animation
   styles/
