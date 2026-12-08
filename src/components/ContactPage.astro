@@ -35,6 +35,10 @@ const page = dict.contact;
 
 const breadcrumb = [{ label: dict.ui.breadcrumbHome, href: localeUrl(lang) }];
 
+// Page indexée une fois toutes les coordonnées fournies (plus de « [à fournir] »), comme les
+// mentions légales. La version anglaise attend en plus sa traduction (contenu encore en français).
+const complete = lang === 'fr' && MADAGASCAR_OFFICE !== null && PUBLISHER.headOffice !== null;
+
 // « Vous cherchez peut-être… » : les demandes fréquentes qui ont déjà leur page.
 // TODO page Entreprises : renvoyer la carte Entreprises vers elle (la maquette pointe vers Partenaires).
 const moreCards = [
@@ -44,7 +48,7 @@ const moreCards = [
 ];
 ---
 
-<BaseLayout title={page.title} description={page.description} noindex>
+<BaseLayout title={page.title} description={page.description} noindex={!complete}>
   <Header current="contact" />
   <Breadcrumb items={breadcrumb} current={page.title} />
 

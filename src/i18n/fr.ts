@@ -6,6 +6,8 @@
 const fr = {
   meta: {
     siteName: "L'Homme & l'Environnement",
+    // Titre de l'accueil dans les résultats de recherche (nom du site + ce que fait l'ONG, 60 signes environ).
+    homeTitle: "L'Homme & l'Environnement | ONG à Madagascar et au Burkina Faso",
     homeDescription:
       "ONG fondée en 1993, L'Homme & l'Environnement montre à Madagascar et au Burkina Faso que lutter contre la pauvreté et préserver la biodiversité peuvent aller de pair.",
     skipLink: 'Aller au contenu',

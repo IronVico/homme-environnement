@@ -15,6 +15,8 @@ ErrorDocument 404 /404.html
   ErrorDocument 404 /en/404/index.html
 </If>
 ErrorDocument 403 /404.html
+# Anciennes pages du WordPress supprimées pour de bon (règles [G] plus bas).
+ErrorDocument 410 /404.html
 ErrorDocument 500 /500.html
 ErrorDocument 502 /500.html
 ErrorDocument 503 /500.html
@@ -54,6 +56,31 @@ ErrorDocument 504 /500.html
   RewriteRule ^(en/)?projets/(chaines-de-valeur|eau-potable-solaire)/?$ https://%{HTTP_HOST}/$1projets/ [R=301,L]
   RewriteRule ^(en/)?sites/madagascar/angodroabe/?$ https://%{HTTP_HOST}/$1sites/madagascar/ambalakalanoro/ [R=301,L]
   RewriteRule ^(en/)?sites/burkina-faso/kollo-guiaro/?$ https://%{HTTP_HOST}/$1sites/burkina-faso/ [R=301,L]
+
+  # Ancien site WordPress (jusqu'au 8 décembre 2026) : ses pages vers la page qui reprend leur
+  # contenu, pour garder leur référencement. Liste relevée dans les archives du Web (Wayback
+  # Machine) ; à compléter avec la recherche « site:homme-environnement.org » et le rapport
+  # « Pages » de la Search Console (URL en 404).
+  RewriteRule ^philosophie/?$ https://%{HTTP_HOST}/ong/ [R=301,L]
+  RewriteRule ^ressources/?$ https://%{HTTP_HOST}/ong/ [R=301,L]
+  RewriteRule ^burkina-faso/?$ https://%{HTTP_HOST}/sites/burkina-faso/ [R=301,L]
+  RewriteRule ^les-projets-quon-aime/?$ https://%{HTTP_HOST}/projets/autres-projets-soutenus/ [R=301,L]
+  RewriteRule ^aller-sur-le-terrain/?$ https://%{HTTP_HOST}/s-engager/stages-volontariat/ [R=301,L]
+  RewriteRule ^(entreprises|simpliquer|autonomisation)/?$ https://%{HTTP_HOST}/s-engager/entreprises/ [R=301,L]
+  RewriteRule ^(cadeau-solidaire|compte-donateur|confirmation-de-don|le-don-a-echoue|donations(/.*)?)/?$ https://%{HTTP_HOST}/s-engager/faire-un-don/ [R=301,L]
+  # Plan du site du WordPress, encore connu des moteurs.
+  RewriteRule ^(sitemap\.xml|sitemap_index\.xml|wp-sitemap\.xml)$ https://%{HTTP_HOST}/sitemap-index.xml [R=301,L]
+  # Site plus ancien (« index.php/fr/nos-sites-d-intervention/… »), encore lié par d'autres sites.
+  RewriteRule ^(index\.php/)?fr/nos-sites-d-intervention/la-reserve-d-ambohidravy/?$ https://%{HTTP_HOST}/sites/madagascar/ambohidravy/ [R=301,L]
+  RewriteRule ^(index\.php/)?fr/nos-sites-d-intervention/la-reserve-de-fohisokina/?$ https://%{HTTP_HOST}/sites/madagascar/fohisokina/ [R=301,L]
+  RewriteRule ^(index\.php/)?fr/nos-sites-d-intervention/la-reserve-de-tsianinkira-ambalakalanoro/?$ https://%{HTTP_HOST}/sites/madagascar/ambalakalanoro/ [R=301,L]
+  RewriteRule ^(index\.php/)?fr/nos-sites-d-intervention/la-reserve-de-vohimana/?$ https://%{HTTP_HOST}/sites/madagascar/vohimana/ [R=301,L]
+  RewriteRule ^(index\.php/)?fr/nos-sites-d-intervention/les-lacs-sacres-du-mont-passot/?$ https://%{HTTP_HOST}/sites/madagascar/mont-passot/ [R=301,L]
+  RewriteRule ^(index\.php/)?fr/nos-sites-d-intervention(/.*)?$ https://%{HTTP_HOST}/sites/madagascar/ [R=301,L]
+  # Pages techniques ou d'exemple du WordPress, sans équivalent : 410 (supprimées pour de bon),
+  # Google les retire de son index plus vite qu'avec une 404.
+  RewriteRule ^(wp-admin|wp-content|wp-includes|wp-json|author|category|tag|feed|comments)(/.*)?$ - [G,L]
+  RewriteRule ^(wp-login\.php|xmlrpc\.php|bonjour-tout-le-monde/?|page-d-exemple/?)$ - [G,L]
 </IfModule>
 
 <IfModule mod_mime.c>
