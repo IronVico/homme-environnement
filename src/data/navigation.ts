@@ -1,5 +1,6 @@
 import { localeUrl, t, type Lang } from '../i18n';
 import { CONTACT_FORM_ANCHOR, CONTACT_SUBJECT_PARAM, type ContactSubject } from '../lib/contact';
+import { COORDONNEES } from './coordonnees';
 import type { COUNTRIES } from './projets';
 
 type Country = (typeof COUNTRIES)[number];
@@ -49,9 +50,9 @@ export const STAGES_EMAIL = 'contact.vsc@homme-environnement.org';
 
 /**
  * Adresse générale de l'ONG, affichée sur la page Contact (et lien mailto de secours si le
- * formulaire ne part pas). TODO ONG : confirmer l'adresse.
+ * formulaire ne part pas). Modifiable dans le backoffice : src/data/coordonnees.ts.
  */
-export const CONTACT_EMAIL = 'contact@homme-environnement.org';
+export const CONTACT_EMAIL = COORDONNEES.email;
 
 /**
  * Section « S'engager » de l'accueil : destination des liens S'engager tant que la page
@@ -106,18 +107,16 @@ export function donatePath(lang: Lang): string {
 }
 
 /**
- * « Venir sur le terrain » : la page Stages et volontariat, à la section des sites.
+ * « Venir sur le terrain » : la page Stages et volontariat, en haut de page (recette de l'ONG :
+ * l'ancre #sites faisait arriver au milieu de la page).
  * TODO offre de séjour (écotourisme) : renvoyer vers la section du site (`site` est déjà passé).
  */
 export function fieldPath(lang: Lang, _site?: string): string {
-  return `${pagePath(lang, 'stages')}#sites`;
+  return pagePath(lang, 'stages');
 }
 
-export const SOCIAL_URLS = {
-  linkedin: '#', // TODO URL de la page LinkedIn de l'ONG
-  facebook: '#', // TODO URL de la page Facebook de l'ONG
-  instagram: '#', // TODO URL du compte Instagram de l'ONG (page Contact ; compte à confirmer)
-};
+/** Réseaux sociaux (backoffice, rubrique « Coordonnées ») : `null` = pas de compte, lien non affiché. */
+export const SOCIAL_URLS = COORDONNEES.socials;
 
 /** Sections de la page L'ONG (ancres) : footer, sous-menu du header et accueil. */
 export const ONG_ANCHORS = { approach: 'approche', history: 'histoire' } as const;
@@ -134,7 +133,7 @@ const FOOTER_HREFS = [
   // « Plantes aromatiques » : thème Filières durables (ylang-ylang), en attendant d'aligner le libellé.
   [
     projectsByTheme('conservation'),
-    projectsByTheme('reboisement'),
+    projectsByTheme('restauration'),
     projectsByTheme('sante'),
     projectsByTheme('filieres'),
     PAGES.projets,

@@ -2,7 +2,7 @@
 /**
  * Page « Entreprises » (S'engager, maquettes Entreprises / EntreprisesMobile), commune aux
  * deux langues (/s-engager/entreprises et /en/s-engager/entreprises).
- * Textes dans src/i18n (clé `entreprises`), partenaires dans src/data/partenaires.ts.
+ * Textes dans src/i18n (clé `entreprises`), partenaires dans src/content/partenaires.json (backoffice, lu par src/data/partenaires.ts).
  */
 import Briefcase from '@lucide/astro/icons/briefcase';
 import Check from '@lucide/astro/icons/check';
@@ -212,8 +212,6 @@ const breadcrumb = [
     box-shadow: var(--shadow-card);
   }
 
-  /* Trois façons de vous engager, puis partenaires : 3 colonnes, 2 en tablette, 1 en mobile. */
-  .offers,
   /* Lien « Site web » en bas à droite de la carte. */
   .partner-foot {
     display: flex;
@@ -221,6 +219,8 @@ const breadcrumb = [
     padding-top: 6px;
   }
 
+  /* Trois façons de vous engager, puis partenaires : 3 colonnes, 2 en tablette, 1 en mobile. */
+  .offers,
   .partners {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));

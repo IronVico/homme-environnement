@@ -21,8 +21,9 @@ export const RESEARCH_PARTNERS: Partner[] = [
 ].map(getPartner);
 
 /**
- * Sites de la section « Une filière par site », dans l'ordre de la maquette
- * (clé = nom du fichier dans src/content/sites). La filière de chaque site est dans
- * src/i18n (ong.sectors.filieres). Angodroabe n'y est pas : pas encore de filière.
+ * Sites de Madagascar présentés sur la page (pastilles « Tous nos sites sur la carte »),
+ * clé = nom du fichier dans src/content/sites. Le tableau des filières et des sites est dans
+ * src/i18n (ong.sectors.rows). Le chiffre « sites gérés en Afrique » compte tous les sites de
+ * la collection (Madagascar et Burkina Faso).
  */
 export const SECTOR_SITES = ['vohimana', 'mont-passot', 'ambohidravy', 'ambalakalanoro', 'fohisokina'] as const;

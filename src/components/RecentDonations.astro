@@ -1,18 +1,38 @@
 ---
 /**
- * Bandeau « derniers dons » au-dessus du formulaire de don : une carte à la fois,
- * qui tourne toutes les 4 s. N'affiche rien si la liste est vide.
- * Ne recevoir que de vrais dons (prénom et ville avec l'accord du donateur).
- * La rotation s'arrête au survol. Pas de bouton Pause : choix de Victor à la recette V1,
- * écart assumé à WCAG 2.2.2 (voir la PR).
- * Avec prefers-reduced-motion : pas de rotation, seul le premier don s'affiche.
+ * Bandeau animé au-dessus du formulaire de don : une carte à la fois, qui tourne toutes les 4,5 s.
+ *
+ * Deux contenus possibles :
+ * - `donations` non vide : derniers dons (cœur pêche). Ne recevoir que de vrais dons (prénom et
+ *   ville avec l'accord du donateur) ; en dev et en recette, les dons fictifs de src/data/don.ts.
+ * - sinon (production, tant que HelloAsso n'est pas branché) : les chiffres clés de l'accueil
+ *   (src/content/chiffres-accueil.json, validés par l'ONG et modifiables dans le backoffice),
+ *   avec une icône par chiffre. Rien qui ressemble à un don en temps réel (issue #69).
+ *
+ * Lecteur d'écran : une liste statique, toutes les cartes lisibles, pas d'aria-live (rien n'est
+ * annoncé à chaque rotation). La rotation s'arrête au survol. Pas de bouton Pause : choix de Victor
+ * à la recette V1, écart assumé à WCAG 2.2.2 ; le mouvement est discret et tout ce qui défile est
+ * aussi lisible ailleurs (accueil) et par les technologies d'assistance.
+ * Avec prefers-reduced-motion : pas de rotation, seule la première carte s'affiche.
  */
 import Heart from '@lucide/astro/icons/heart';
+import Hourglass from '@lucide/astro/icons/hourglass';
+import MapPin from '@lucide/astro/icons/map-pin';
+import Sprout from '@lucide/astro/icons/sprout';
+import Trees from '@lucide/astro/icons/trees';
+import Users from '@lucide/astro/icons/users';
 import type { RecentDonation } from '../data/don';
+import { HOME_STATS } from '../data/chiffres';
 import { getLang, t } from '../i18n';
 
 interface Props {
   donations: RecentDonation[];
+}
+
+type Part = { text: string } | { strong: string };
+interface Item {
+  icon: typeof Heart;
+  parts: Part[];
 }
 
 const { donations } = Astro.props;
@@ -21,29 +41,55 @@ const { recent } = t(lang).don;
 const euros = new Intl.NumberFormat(lang, { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
 
 // Le texte est découpé autour des valeurs, mises en gras.
-const parts = (donation: RecentDonation) =>
+const donationParts = (donation: RecentDonation): Part[] =>
   recent.text.split(/(\{amount\}|\{name\}|\{city\})/).map((part) => {
     if (part === '{amount}') return { strong: euros.format(donation.amount) };
     if (part === '{name}') return { strong: donation.firstName };
     if (part === '{city}') return { text: donation.city };
     return { text: part };
   });
+
+// Chiffres clés de l'accueil, mis en forme comme sur l'accueil (StatCard) : « + de 30 ans », « 400 000 ».
+const NBSP = '\u00a0';
+const numberLocale = lang === 'en' ? 'en-GB' : 'fr-FR';
+const FACTS = [
+  { key: 'years', icon: Hourglass },
+  { key: 'madagascarSites', icon: MapPin },
+  { key: 'hectares', icon: Trees },
+  { key: 'treesPlanted', icon: Sprout },
+  { key: 'peopleSupported', icon: Users },
+] as const;
+const factItems: Item[] = FACTS.map(({ key, icon }) => {
+  const { value, [lang]: { prefix, suffix, unit, text } } = HOME_STATS[key];
+  const number = value.toLocaleString(numberLocale).replace(/\s/g, NBSP);
+  const figure = (prefix ? prefix + NBSP : '') + number + (suffix ?? '') + (unit ? NBSP + unit : '');
+  return { icon, parts: [{ strong: figure }, { text: ' ' + text }] };
+});
+
+const isDonations = donations.length > 0;
+const items: Item[] = isDonations ? donations.map((d) => ({ icon: Heart, parts: donationParts(d) })) : factItems;
 ---
 
 {
-  donations.length > 0 && (
-    <section class:list={['recent', { 'recent--single': donations.length === 1 }]} aria-label={recent.label} data-recent>
+  items.length > 0 && (
+    <section
+      class:list={['recent', { 'recent--single': items.length === 1, 'recent--facts': !isDonations }]}
+      aria-label={isDonations ? recent.label : recent.factsLabel}
+      data-recent
+    >
       <span class="recent__stack" aria-hidden="true" />
-      {donations.map((donation, i) => (
-        <p class:list={['recent__item', { 'is-active': i === 0, 'is-next': i === 1 }]} aria-hidden={i === 0 ? undefined : 'true'}>
-          <span class="recent__icon">
-            <Heart size={22} />
-          </span>
-          <span class="recent__text">
-            {parts(donation).map((part) => ('strong' in part ? <strong>{part.strong}</strong> : part.text))}
-          </span>
-        </p>
-      ))}
+      <ul class="recent__list" role="list">
+        {items.map((item, i) => (
+          <li class:list={['recent__item', { 'is-active': i === 0, 'is-next': i === 1 }]}>
+            <span class="recent__icon" aria-hidden="true">
+              <item.icon size={22} />
+            </span>
+            <span class="recent__text">
+              {item.parts.map((part) => ('strong' in part ? <strong>{part.strong}</strong> : part.text))}
+            </span>
+          </li>
+        ))}
+      </ul>
     </section>
   )
 }
@@ -82,8 +128,6 @@ const parts = (donation: RecentDonation) =>
         item.classList.toggle('is-leaving', item === leaving);
         item.classList.toggle('is-active', i === current);
         item.classList.toggle('is-next', item === next && item !== leaving);
-        if (i === current) item.removeAttribute('aria-hidden');
-        else item.setAttribute('aria-hidden', 'true');
       });
     }, ROTATE_MS);
   });
@@ -93,14 +137,14 @@ const parts = (donation: RecentDonation) =>
   .recent {
     --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     position: relative;
-    height: 92px;
+    /* Place du bord de la carte suivante, qui dépasse sous la carte du dessus. */
+    padding-bottom: 18px;
   }
 
   /* Carte fantôme derrière la carte du dessus quand il n'y a qu'un don. */
   .recent__stack {
     position: absolute;
-    inset: 18px 16px auto;
-    height: 72px;
+    inset: 18px 16px 0;
     border: 1px solid var(--bordure-carte);
     border-radius: 18px;
     background: var(--surface);
@@ -111,9 +155,18 @@ const parts = (donation: RecentDonation) =>
     display: none;
   }
 
+  /* Toutes les cartes dans la même case : le bandeau prend la hauteur de la plus haute
+     (3 ou 4 lignes à 320px), sans chevaucher le formulaire. */
+  .recent__list {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
   .recent__item {
-    position: absolute;
-    inset: 0 0 auto;
+    grid-area: 1 / 1;
+    position: relative;
     display: flex;
     align-items: center;
     gap: 14px;
@@ -190,6 +243,17 @@ const parts = (donation: RecentDonation) =>
     fill: currentColor;
   }
 
+  /* Chiffres de l'ONG : icône au trait sur le disque, comme les autres pages ; pas de pêche
+     (réservée au don) ni de battement de cœur. */
+  .recent--facts .recent__icon {
+    background: var(--disque);
+    color: var(--texte);
+  }
+
+  .recent--facts .recent__icon :global(svg) {
+    fill: none;
+  }
+
   /* Le cœur bat une fois quand la carte arrive devant. */
   @keyframes recent-beat {
     0%,
@@ -204,7 +268,7 @@ const parts = (donation: RecentDonation) =>
     }
   }
 
-  .recent__item.is-active .recent__icon :global(svg) {
+  .recent:not(.recent--facts) .recent__item.is-active .recent__icon :global(svg) {
     animation: recent-beat 700ms ease-out 350ms both;
   }
 
@@ -214,7 +278,7 @@ const parts = (donation: RecentDonation) =>
       transition: none;
     }
 
-    .recent__item.is-active .recent__icon :global(svg) {
+    .recent .recent__item.is-active .recent__icon :global(svg) {
       animation: none;
     }
   }

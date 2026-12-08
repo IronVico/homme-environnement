@@ -58,7 +58,7 @@ export async function ogPages(): Promise<OgPage[]> {
       const name = data.shortTitle ?? data.title;
       add(`${PAGES.projets}/${id}`, data.tagline ? { strong: `${name},`, light: data.tagline } : { strong: name });
     }
-    for (const { id, data } of sites) {
+    for (const { id, data } of sites.filter((site) => site.data.fiche)) {
       const country = data.country === 'burkina-faso' ? PAGES.burkina : PAGES.madagascar;
       add(`${country}/${id}`, data.tagline ? { strong: `${data.name},`, light: data.tagline } : { strong: data.name });
     }

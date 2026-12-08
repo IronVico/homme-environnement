@@ -1,40 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "SITE_ENV=preview npm run build",
   "git": {
     "deploymentEnabled": {
-      "claude/**": false
+      "main": false
     }
-  },
-  "redirects": [
-    {
-      "source": "/actions/madagascar",
-      "destination": "/sites/madagascar",
-      "statusCode": 301
-    },
-    {
-      "source": "/actions/madagascar/",
-      "destination": "/sites/madagascar",
-      "statusCode": 301
-    },
-    {
-      "source": "/en/actions/madagascar",
-      "destination": "/en/sites/madagascar",
-      "statusCode": 301
-    },
-    {
-      "source": "/en/actions/madagascar/",
-      "destination": "/en/sites/madagascar",
-      "statusCode": 301
-    },
-    {
-      "source": "/madagascar",
-      "destination": "/sites/madagascar",
-      "statusCode": 301
-    },
-    {
-      "source": "/madagascar/",
-      "destination": "/sites/madagascar",
-      "statusCode": 301
-    }
-  ]
+  }
 }

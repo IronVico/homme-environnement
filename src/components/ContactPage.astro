@@ -3,7 +3,7 @@
  * Page « Contact » (maquettes Contact / ContactMobile), commune aux deux langues (/contact et
  * /en/contact). Textes dans src/i18n (clé `contact`), coordonnées dans src/data/contact.ts.
  * Haut de page sur courbes de niveau ; la section du formulaire passe au-dessus des courbes.
- * Formulaire : ContactForm (envoi par la fonction Vercel api/contact.ts).
+ * Formulaire : ContactForm (envoi par le script PHP public/api/contact.php).
  */
 import ArrowRight from '@lucide/astro/icons/arrow-right';
 import Building from '@lucide/astro/icons/building';
@@ -16,7 +16,7 @@ import MapPin from '@lucide/astro/icons/map-pin';
 import Share2 from '@lucide/astro/icons/share-2';
 import { CONTACT_SOCIALS, MADAGASCAR_OFFICE } from '../data/contact';
 import { PUBLISHER } from '../data/mentions-legales';
-import { CONTACT_EMAIL, donatePath, pagePath, SOCIAL_URLS } from '../data/navigation';
+import { CONTACT_EMAIL, donatePath, pagePath } from '../data/navigation';
 import { getLang, localeUrl, t } from '../i18n';
 import { CONTACT_FORM_ANCHOR } from '../lib/contact';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -35,6 +35,10 @@ const page = dict.contact;
 
 const breadcrumb = [{ label: dict.ui.breadcrumbHome, href: localeUrl(lang) }];
 
+// Page indexée une fois toutes les coordonnées fournies (plus de « [à fournir] »), comme les
+// mentions légales. La version anglaise attend en plus sa traduction (contenu encore en français).
+const complete = lang === 'fr' && MADAGASCAR_OFFICE !== null && PUBLISHER.headOffice !== null;
+
 // « Vous cherchez peut-être… » : les demandes fréquentes qui ont déjà leur page.
 // TODO page Entreprises : renvoyer la carte Entreprises vers elle (la maquette pointe vers Partenaires).
 const moreCards = [
@@ -44,7 +48,7 @@ const moreCards = [
 ];
 ---
 
-<BaseLayout title={page.title} description={page.description} noindex>
+<BaseLayout title={page.title} description={page.description} noindex={!complete}>
   <Header current="contact" />
   <Breadcrumb items={breadcrumb} current={page.title} />
 
@@ -81,7 +85,6 @@ const moreCards = [
               <h3 class="way__title">{page.ways.write}</h3>
               <p class="way__text">
                 <a class="way__email" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
-                {' '}<TodoPill>{page.todo.toConfirm}</TodoPill>
               </p>
             </div>
           </div>
@@ -123,13 +126,14 @@ const moreCards = [
             <div class="way__body">
               <h3 class="way__title">{page.ways.social}</h3>
               <p class="way__text way__text--sm">
-                {page.ways.socialText} <TodoPill>{page.todo.accounts}</TodoPill>
+                {page.ways.socialText}
               </p>
+              {CONTACT_SOCIALS.length > 0 && (
               <ul class="socials" role="list">
                 {
                   CONTACT_SOCIALS.map((social) => (
                     <li>
-                      <a class="socials__pill" href={SOCIAL_URLS[social.id]} rel="noopener">
+                      <a class="socials__pill" href={social.url} rel="noopener">
                         {/* Tracés des anciennes icônes Lucide de marque (ISC), comme dans le footer. */}
                         {social.id === 'facebook' && (
                           <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
@@ -156,6 +160,7 @@ const moreCards = [
                   ))
                 }
               </ul>
+              )}
             </div>
           </div>
 

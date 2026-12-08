@@ -416,14 +416,16 @@ const tooLong = (max: number) => fill(q.errors.tooLong, { max: String(max) });
     outline-offset: 3px;
   }
 
-  /* Panneau : ~380 × 560px, ancré au-dessus de la bulle (bulle 56px + 16px + écart 12px). */
+  /* Panneau : ~380 × 560px, ancré au-dessus de la bulle (bulle 56px + 16px + écart 12px), et du
+     bandeau cookies s'il est affiché (--bandeau-cookies, src/scripts/consent.ts). */
   .question__panel {
     position: fixed;
-    inset: auto max(16px, env(safe-area-inset-right)) calc(max(16px, env(safe-area-inset-bottom)) + 68px) auto;
+    inset: auto max(16px, env(safe-area-inset-right))
+      calc(max(16px, env(safe-area-inset-bottom)) + 68px + var(--bandeau-cookies, 0px)) auto;
     display: none;
     flex-direction: column;
     width: min(380px, calc(100vw - 32px));
-    height: min(560px, calc(100dvh - 100px));
+    height: min(560px, calc(100dvh - 100px - var(--bandeau-cookies, 0px)));
     max-width: none;
     max-height: none;
     margin: 0;

@@ -30,6 +30,25 @@ function collectNoindex() {
   };
 }
 
+/**
+ * Backoffice (public/admin/index.html) : le serveur de dev ne sert pas l'index d'un dossier de
+ * public/, /admin/ y répondrait 404. En build, Apache le sert de lui-même.
+ * @returns {import('astro').AstroIntegration}
+ */
+function adminIndexInDev() {
+  return {
+    name: 'lhe-admin-dev',
+    hooks: {
+      'astro:server:setup': ({ server }) => {
+        server.middlewares.use((req, _res, next) => {
+          if (req.url === '/admin' || req.url === '/admin/') req.url = '/admin/index.html';
+          next();
+        });
+      },
+    },
+  };
+}
+
 // https://astro.build/config
 export default defineConfig({
   // Domaine de production : sert aux URL absolues (canonical, Open Graph, hreflang).
@@ -37,13 +56,14 @@ export default defineConfig({
   output: 'static',
   devToolbar: { enabled: false },
   // Français par défaut à la racine, anglais sous /en/.
-  // Anciennes URL de la page Madagascar. Sur Vercel, vercel.json répond avant (vraie 301) ;
-  // ces pages de redirection servent en local et sur un autre hébergeur.
+  // Anciennes URL de la page Madagascar. Chez OVH, public/.htaccess répond avant (vraie 301) ;
+  // ces pages de redirection servent en local (npm run dev, npm run preview).
   redirects: {
     '/actions/madagascar': '/sites/madagascar',
     '/en/actions/madagascar': '/en/sites/madagascar',
   },
   integrations: [
+    adminIndexInDev(),
     // Avant le sitemap : les hooks astro:build:done s'exécutent dans cet ordre.
     collectNoindex(),
     sitemap({

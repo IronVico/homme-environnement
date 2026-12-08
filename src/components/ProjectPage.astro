@@ -1,24 +1,31 @@
 ---
 /**
- * Fiche d'un projet, commune aux deux langues et aux 9 projets (/projets/<projet> et
+ * Fiche d'un projet, commune aux deux langues et à tous les projets (/projets/<projet> et
  * /en/projets/<projet>). Contenu du projet dans son fichier src/content/projets/<projet>.md
- * (frontmatter, et corps pour le texte « Le projet »), textes du gabarit dans src/i18n
- * (clé `projet`). Un champ absent s'affiche « [à fournir] » et la page n'est pas indexée.
- * « Où se déroule le projet » reprend la carte de la page pays (SitesExplorer), une carte par pays.
+ * (frontmatter, et corps pour le texte « Le projet »), traduction anglaise dans
+ * src/content/projets-en/<projet>.md, textes du gabarit dans src/i18n (clé `projet`). Un champ absent s'affiche « [à fournir] » et la page n'est pas indexée.
+ * « Où se déroule le projet » reprend la carte de la page pays (SitesExplorer), une carte par pays ;
+ * la carte de chaque site y dit ce que le projet y fait (champ `where`).
  */
 import ArrowRight from '@lucide/astro/icons/arrow-right';
 import Calendar from '@lucide/astro/icons/calendar';
 import Coins from '@lucide/astro/icons/coins';
+import Binoculars from '@lucide/astro/icons/binoculars';
 import Droplet from '@lucide/astro/icons/droplet';
 import Droplets from '@lucide/astro/icons/droplets';
 import ExternalLink from '@lucide/astro/icons/external-link';
 import FlaskConical from '@lucide/astro/icons/flask-conical';
 import Flower from '@lucide/astro/icons/flower';
+import Globe from '@lucide/astro/icons/globe';
 import GraduationCap from '@lucide/astro/icons/graduation-cap';
 import HandHeart from '@lucide/astro/icons/hand-heart';
+import Hexagon from '@lucide/astro/icons/hexagon';
 import Info from '@lucide/astro/icons/info';
 import Leaf from '@lucide/astro/icons/leaf';
 import MapPin from '@lucide/astro/icons/map-pin';
+import Nut from '@lucide/astro/icons/nut';
+import School from '@lucide/astro/icons/school';
+import Scissors from '@lucide/astro/icons/scissors';
 import Search from '@lucide/astro/icons/search';
 import Shield from '@lucide/astro/icons/shield';
 import Sprout from '@lucide/astro/icons/sprout';
@@ -27,13 +34,15 @@ import Sun from '@lucide/astro/icons/sun';
 import Tent from '@lucide/astro/icons/tent';
 import Trees from '@lucide/astro/icons/trees';
 import Users from '@lucide/astro/icons/users';
+import Waypoints from '@lucide/astro/icons/waypoints';
 import { Picture } from 'astro:assets';
-import { getCollection, render, type CollectionEntry } from 'astro:content';
-import { donatePath, fieldPath, pagePath, projectPath } from '../data/navigation';
+import type { CollectionEntry } from 'astro:content';
+import { donatePath, fieldPath, pagePath, projectPath, sitePath } from '../data/navigation';
 import { PARTNERS } from '../data/partenaires';
 import type { PROJECT_DETAIL_ICONS } from '../data/projets';
 import { getLang, localeUrl, t } from '../i18n';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { getProjects, getSites, projectPlaces, renderProjectBody } from '../lib/content';
 import { getExplorerSites } from '../lib/explorer-sites';
 import Breadcrumb from './Breadcrumb.astro';
 import Button from './Button.astro';
@@ -55,9 +64,11 @@ interface Props {
   project: CollectionEntry<'projets'>;
 }
 
-const { project } = Astro.props;
-const { data } = project;
 const lang = getLang(Astro.currentLocale);
+// Projets dans la langue de la page (traduction anglaise fusionnée, voir src/lib/content.ts).
+const projects = await getProjects(lang);
+const project = projects.find((entry) => entry.id === Astro.props.project.id)!;
+const { data } = project;
 const dict = t(lang);
 const page = dict.projet;
 const missing = page.missing;
@@ -84,26 +95,38 @@ const ICONS = {
   tent: Tent,
   flower: Flower,
   coins: Coins,
+  binoculars: Binoculars,
+  waypoints: Waypoints,
+  nut: Nut,
+  hexagon: Hexagon,
+  scissors: Scissors,
+  school: School,
+  globe: Globe,
 } satisfies Record<(typeof PROJECT_DETAIL_ICONS)[number], unknown>;
 
 const name = data.shortTitle ?? data.title;
 const ThemeIcon = ICONS[data.icon];
-const { Content } = await render(project);
-const hasBody = Boolean(project.body?.trim());
+const { Content, hasBody } = await renderProjectBody(Astro.props.project, lang);
 
 // Sites du projet, par pays (dans l'ordre des pays du projet), numérotés à la suite sur toute la page.
-const allSites = await getCollection('sites');
+// La carte de chaque site dit ce que le projet y fait (`where`), sinon l'accroche du site.
+const allSites = await getSites(lang);
 const siteNames = new Map(allSites.map((site) => [site.id, site.data.name]));
 const projectSiteIds = data.sites.map((ref) => ref.id);
+const whereTexts = new Map((data.where ?? []).map((item) => [item.site.id, item.text]));
 let num = 0;
 const countryMaps = await Promise.all(
   data.countries.map(async (country) => {
     const others = allSites.filter((site) => site.data.country === country && !projectSiteIds.includes(site.id));
-    const sites = await getExplorerSites(
-      lang,
-      others.map((site) => site.id),
-      country,
-    );
+    const sites = (
+      await getExplorerSites(
+        lang,
+        others.map((site) => site.id),
+        country,
+      )
+    )
+      .sort((a, b) => projectSiteIds.indexOf(a.id) - projectSiteIds.indexOf(b.id))
+      .map((site) => ({ ...site, summary: whereTexts.get(site.id) ?? site.summary, fullSummary: whereTexts.has(site.id) }));
     return {
       country,
       label: dict.projets.countries[country],
@@ -117,17 +140,29 @@ for (const group of countryMaps) for (const site of group.sites) site.num = ++nu
 const siteCount = num;
 const twoCountries = countryMaps.length > 1;
 
-// Pastilles du hero : pays et sites (« Madagascar · Vohimana »), un par pays.
+// Pastilles du hero : pays et lieux (« Madagascar · Vohimana »), un par pays. Les lieux de `places`
+// qui ne sont pas des noms de sites (villages du Burkina Faso) remplacent le site qui les réunit.
+const places = data.places;
+const extraPlaces = places?.filter((place) => !allSites.some((site) => site.data.name === place)) ?? [];
 const placeChips = countryMaps.map((group) => ({
   country: group.country,
-  label: [group.label, group.sites.map((site) => site.name).join(', ')].filter(Boolean).join(' · '),
+  label: [
+    group.label,
+    group.sites.flatMap((site) => (places && !places.includes(site.name) ? extraPlaces : [site.name])).join(', '),
+  ]
+    .filter(Boolean)
+    .join(' · '),
 }));
 
-// Bouton secondaire du hero : la fiche du site quand le projet n'a qu'un site, sinon la carte.
+// Bouton secondaire du hero : le lien propre au projet (« Séjourner à Vohimana »), la fiche du site
+// quand le projet n'a qu'un site, sinon la carte.
 const singleSite = siteCount === 1 ? countryMaps[0]?.sites[0] : undefined;
-const heroCta = singleSite
-  ? { label: fill(page.site, { name: singleSite.name }), href: singleSite.href }
-  : { label: `${page.where.titleStrong} ${page.where.titleLight}`, href: '#ou' };
+const linkedSite = data.heroLink && allSites.find((site) => site.id === data.heroLink!.site.id);
+const heroCta = data.heroLink && linkedSite
+  ? { label: data.heroLink.label, href: sitePath(lang, linkedSite.id, linkedSite.data.country) }
+  : singleSite
+    ? { label: fill(page.site, { name: singleSite.name }), href: singleSite.href }
+    : { label: `${page.where.titleStrong} ${page.where.titleLight}`, href: '#ou' };
 
 // Bande de chiffres : celle du projet, sinon le nombre de sites et deux chiffres à fournir.
 const figures = data.figures ?? [
@@ -140,30 +175,38 @@ const figures = data.figures ?? [
   { icon: 'calendar' as const, value: missing, text: page.defaultFigures.start },
 ];
 
-// Partenaires : un identifiant de src/data/partenaires.ts, ou un nom (et un lien) propre au projet.
+// Partenaires : un identifiant de src/content/partenaires.json, ou un nom (et un lien) propre au projet.
 const partners = (data.partners ?? []).map((partner) => {
   if (typeof partner !== 'string') return partner;
   const known = PARTNERS.find((candidate) => candidate.id === partner);
-  if (!known) throw new Error(`Projet ${project.id} : partenaire « ${partner} » absent de src/data/partenaires.ts`);
+  if (!known) throw new Error(`Projet ${project.id} : partenaire « ${partner} » absent de src/content/partenaires.json (rubrique « Partenaires » du backoffice)`);
   return { name: known.name, url: known.url };
 });
 
-// D'autres projets : les trois suivants dans l'ordre de la page « Nos projets ».
-const projects = (await getCollection('projets')).sort((a, b) => a.data.order - b.data.order);
+// Projets liés (`related`), sinon les trois suivants dans l'ordre de la page « Nos projets ».
 const index = projects.findIndex((other) => other.id === project.id);
-const others = [1, 2, 3].map((step) => projects[(index + step) % projects.length]!).filter((other) => other.id !== project.id);
+const others = data.related
+  ? data.related.map((ref) => {
+      const other = projects.find((candidate) => candidate.id === ref.id);
+      if (!other) throw new Error(`Projet ${project.id} : projet lié « ${ref.id} » introuvable.`);
+      return other;
+    })
+  : [1, 2, 3].map((step) => projects[(index + step) % projects.length]!).filter((other) => other.id !== project.id);
 
-// Fiche complète : tous les contenus propres au projet sont fournis.
+// Pas de bloc partenaires quand l'ONG n'en annonce aucun (`partners: []`).
+const showPartners = data.partners === undefined || data.partners.length > 0;
+
+// Fiche complète : tous les contenus propres au projet sont fournis (la photo de « Le projet » est facultative).
 const complete = Boolean(
   data.tagline &&
     data.intro &&
     data.photoAlt &&
     data.figures &&
-    data.story?.photo &&
-    data.story.photoAlt &&
+    data.story &&
+    (!data.story.photo || data.story.photoAlt) &&
     hasBody &&
     data.steps?.length &&
-    data.partners?.length,
+    data.partners !== undefined,
 );
 
 const cta = data.cta ?? page.cta;
@@ -178,7 +221,7 @@ const breadcrumb = [
 
 <BaseLayout
   title={name}
-  description={data.summary}
+  description={data.intro ?? data.summary}
  
  
   noindex={!complete}
@@ -186,8 +229,7 @@ const breadcrumb = [
   <Header current="projets" />
   <Breadcrumb items={breadcrumb} current={name} />
 
-  {/* TODO traduction : sur /en/, le contenu de la fiche est encore en français. */}
-  <main id="contenu" lang={lang === 'en' ? 'fr' : undefined}>
+  <main id="contenu">
     <PageHero
       titleStrong={`${name},`}
       titleLight={data.tagline ?? missing}
@@ -230,7 +272,7 @@ const breadcrumb = [
     </section>
 
     <section class="section" aria-labelledby="projet-titre">
-      <div class="container two-cols">
+      <div class:list={['container', data.story?.photo ? 'two-cols' : 'one-col']}>
         <div class="story" data-reveal>
           <p class="eyebrow">{page.story.eyebrow}</p>
           <h2 id="projet-titre" class="title-h2">
@@ -248,9 +290,9 @@ const breadcrumb = [
           <div class="story__text">{hasBody ? <Content /> : <p>{missing}</p>}</div>
           {data.story?.note && <InfoNote icon={Info} title={data.story.note.title} text={data.story.note.text} />}
         </div>
-        <figure class="story__figure" data-reveal>
-          {
-            data.story?.photo ? (
+        {
+          data.story?.photo && (
+            <figure class="story__figure" data-reveal>
               <Picture
                 class="story__photo"
                 src={data.story.photo}
@@ -260,12 +302,10 @@ const breadcrumb = [
                 widths={[400, 640, 900, 1260]}
                 sizes="(max-width: 900px) 100vw, 600px"
               />
-            ) : (
-              <div class="story__photo story__photo--missing">{page.photoMissing}</div>
-            )
-          }
-          {data.story?.photoCaption && <figcaption class="caption">{data.story.photoCaption}</figcaption>}
-        </figure>
+              {data.story.photoCaption && <figcaption class="caption">{data.story.photoCaption}</figcaption>}
+            </figure>
+          )
+        }
       </div>
     </section>
 
@@ -274,7 +314,7 @@ const breadcrumb = [
         <SectionHeading id="etapes-titre" strong={page.steps.titleStrong} light={page.steps.titleLight} />
         {
           data.steps?.length ? (
-            <ol class="steps">
+            <ol class:list={['steps', { 'steps--two': data.steps.length === 2 }]}>
               {data.steps.map((step) => {
                 const StepIcon = ICONS[step.icon];
                 return (
@@ -324,6 +364,7 @@ const breadcrumb = [
           ))
         }
 
+        {showPartners && (
         <div class="partners">
           <h3 class="partners__title">{page.partners.title}</h3>
           {
@@ -348,6 +389,7 @@ const breadcrumb = [
             )
           }
         </div>
+        )}
       </div>
     </section>
 
@@ -366,7 +408,7 @@ const breadcrumb = [
                 icon={other.data.icon}
                 title={other.data.title}
                 text={other.data.summary}
-                sites={[...other.data.sites.map((ref) => siteNames.get(ref.id) ?? ref.id), ...other.data.otherSites]}
+                sites={projectPlaces(other, siteNames)}
                 sitesLabel={dict.projectCard.sitesLabel}
                 href={projectPath(lang, other.id)}
                 linkLabel={dict.projectCard.link}
@@ -428,6 +470,10 @@ const breadcrumb = [
 
   .title-h2__light {
     font-weight: 300;
+  }
+
+  .one-col {
+    max-width: 760px;
   }
 
   .two-cols {
@@ -548,6 +594,10 @@ const breadcrumb = [
     counter-reset: step;
   }
 
+  .steps--two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   @media (max-width: 1000px) {
     .steps {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -555,7 +605,8 @@ const breadcrumb = [
   }
 
   @media (max-width: 700px) {
-    .steps {
+    .steps,
+    .steps--two {
       grid-template-columns: minmax(0, 1fr);
     }
   }

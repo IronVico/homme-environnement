@@ -14,11 +14,10 @@ import PawPrint from '@lucide/astro/icons/paw-print';
 import Shield from '@lucide/astro/icons/shield';
 import Trees from '@lucide/astro/icons/trees';
 import Users from '@lucide/astro/icons/users';
-import type { ImageMetadata } from 'astro';
 import { Picture } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import { ONG } from '../data/chiffres';
-import { donatePath, fieldPath, ONG_ANCHORS, pagePath, sitePath } from '../data/navigation';
+import { donatePath, fieldPath, ONG_ANCHORS, pagePath } from '../data/navigation';
 import { RESEARCH_PARTNERS, SECTOR_SITES } from '../data/ong';
 import { getLang, localeUrl, t } from '../i18n';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -34,10 +33,8 @@ import SectionHeading from './SectionHeading.astro';
 import StatsBand from './StatsBand.astro';
 
 import heroPhoto from '../assets/photos/equipe-ylang-mont-passot.jpg';
-import ylangPhoto from '../assets/photos/don/impact-ylang-ylang.jpg';
 import ctaPhoto from '../assets/photos/ong/appel-paysage.jpg';
 import cascadePhoto from '../assets/photos/ong/cascade-vohimana.jpg';
-import saroPhoto from '../assets/photos/ong/saro-ambalakalanoro.jpg';
 
 const lang = getLang(Astro.currentLocale);
 const dict = t(lang);
@@ -47,30 +44,12 @@ const page = dict.ong;
 const numberLocale = lang === 'en' ? 'en-GB' : 'fr-FR';
 const num = (value: number) => value.toLocaleString(numberLocale).replace(/\s/g, ' ');
 
-// Sites de la section « Une filière par site », dans l'ordre de SECTOR_SITES.
+// Sites de Madagascar présentés par l'ONG (pastilles de la carte, chiffre « sites gérés »).
 const allSites = await getCollection('sites');
 const sectorSites = SECTOR_SITES.map((id) => {
   const site = allSites.find((entry) => entry.id === id);
   if (!site) throw new Error(`Site « ${id} » absent de src/content/sites (SECTOR_SITES).`);
   return site;
-});
-
-// Photos des cartes quand elles diffèrent de la photo du site (maquette) ; la cascade
-// de Vohimana, prévue aussi sur sa carte, n'apparaît qu'une fois, dans « Notre histoire ».
-const cardPhotos: Record<string, { image: ImageMetadata; position?: string }> = {
-  'mont-passot': { image: ylangPhoto, position: '50% 45%' },
-  ambalakalanoro: { image: saroPhoto, position: '50% 30%' },
-};
-
-const sectorCards = sectorSites.map((site) => {
-  const photo = cardPhotos[site.id] ?? { image: site.data.photo, position: site.data.photoPosition };
-  return {
-    id: site.id,
-    name: page.sectors.names[site.id] ?? site.data.name,
-    filiere: page.sectors.filieres[site.id] ?? '',
-    href: sitePath(lang, site.id),
-    ...photo,
-  };
 });
 
 const mapDots = sectorSites.map((site) => islandPoint(site.data.mapPosition));
@@ -79,7 +58,8 @@ const stats = [
   { value: ONG.threatenedSpecies, suffix: '+', Icon: PawPrint, text: fill(page.stats[0]!, { critical: num(ONG.criticallyEndangered) }) },
   { value: ONG.farmers, Icon: Users, text: page.stats[1]! },
   { value: ONG.treesPlanted, Icon: Trees, text: page.stats[2]! },
-  { value: sectorSites.length, Icon: MapPin, text: page.stats[3]! },
+  // « 6 sites gérés en Afrique » (recette de l'ONG) : les 5 sites de Madagascar et Kollo-Guiaro au Burkina Faso.
+  { value: allSites.length, Icon: MapPin, text: page.stats[3]! },
   { value: ONG.manNatureProjects, suffix: '+', Icon: Globe, text: fill(page.stats[4]!, { countries: num(ONG.manNatureCountries) }) },
   // Une année : affichée telle quelle, sans compteur ni séparateur de milliers.
   { value: String(ONG.dates.vohimanaProtected), Icon: Shield, text: page.stats[5]! },
@@ -93,12 +73,15 @@ const approachCards = page.approach.cards.map((card, i) => ({
 }));
 
 const { dates } = ONG;
+const period = ({ from, to }: { from: number; to: number | 'now' }) =>
+  `${from} – ${to === 'now' ? page.history.now : to}`;
 const eventDates = [
-  String(dates.firstFight),
   String(ONG.founded),
-  `${dates.manNature.from} – ${dates.manNature.to}`,
+  String(dates.communityConservation),
   String(dates.aromaForest),
-  String(dates.ngoMadagascar),
+  period(dates.otherSites),
+  period(dates.manNature),
+  period(dates.resilience),
   String(dates.vohimanaProtected),
 ];
 const events = page.history.events.map((event, i) => ({
@@ -159,6 +142,10 @@ const breadcrumb = [{ label: dict.ui.breadcrumbHome, href: localeUrl(lang) }];
             ))
           }
         </div>
+        <div class="method" data-reveal>
+          <h3 class="method__title">{page.method.title}</h3>
+          <p class="method__text">{page.method.text}</p>
+        </div>
       </div>
     </section>
 
@@ -168,51 +155,45 @@ const breadcrumb = [{ label: dict.ui.breadcrumbHome, href: localeUrl(lang) }];
           id="filieres-titre"
           strong={page.sectors.titleStrong}
           light={page.sectors.titleLight}
-          lead={fill(page.sectors.lead, { count: num(sectorCards.length) })}
+          lead={page.sectors.lead}
         />
-        <ul class="sectors">
-          {
-            sectorCards.map((card) => (
-              <li data-reveal>
-                <a class="card card-lift sector-card" href={card.href}>
-                  <Picture
-                    class="sector-card__photo"
-                    src={card.image}
-                    alt=""
-                    style={`object-position: ${card.position ?? '50% 50%'}`}
-                    formats={['avif', 'webp']}
-                    widths={[400, 640, 860]}
-                    sizes="(max-width: 700px) 100vw, (max-width: 1000px) 50vw, 420px"
-                  />
-                  <span class="sector-card__body">
-                    <span class="sector-card__name">{card.name}</span>
-                    <span class="sector-card__filiere">{card.filiere}</span>
-                    <span class="sector-card__more">
-                      {page.sectors.siteLink}
-                      <ArrowRight class="sector-card__arrow" size={18} />
-                    </span>
-                  </span>
-                </a>
-              </li>
-            ))
-          }
-          <li data-reveal>
-            <a class="card-lift map-card" href={pagePath(lang, 'madagascar')}>
-              <svg class="map-card__map" viewBox={ISLAND_VIEWBOX} aria-hidden="true" focusable="false">
-                <path class="map-card__island" d={ISLAND_PATH} />
-                {mapDots.map((dot) => <circle class="map-card__dot" cx={dot.cx.toFixed(1)} cy={dot.cy.toFixed(1)} r="11" />)}
-              </svg>
-              <span class="map-card__text">
-                <span class="map-card__title">{page.sectors.map.title}</span>
-                <span class="map-card__lead">{page.sectors.map.text}</span>
-              </span>
-              <span class="map-card__more">
-                {page.sectors.map.link}
-                <ArrowRight class="sector-card__arrow" size={18} />
-              </span>
-            </a>
-          </li>
-        </ul>
+        <div class="sectors">
+          <div class="card sectors__table-card" data-reveal>
+            <table class="sectors__table">
+              <caption class="visually-hidden">{page.sectors.caption}</caption>
+              <thead>
+                <tr>
+                  <th scope="col">{page.sectors.sectorHeader}</th>
+                  <th scope="col">{page.sectors.placesHeader}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {
+                  page.sectors.rows.map((row) => (
+                    <tr>
+                      <th scope="row">{row.sector}</th>
+                      <td>{row.places}</td>
+                    </tr>
+                  ))
+                }
+              </tbody>
+            </table>
+          </div>
+          <a class="card-lift map-card" href={pagePath(lang, 'madagascar')} data-reveal>
+            <svg class="map-card__map" viewBox={ISLAND_VIEWBOX} aria-hidden="true" focusable="false">
+              <path class="map-card__island" d={ISLAND_PATH} />
+              {mapDots.map((dot) => <circle class="map-card__dot" cx={dot.cx.toFixed(1)} cy={dot.cy.toFixed(1)} r="11" />)}
+            </svg>
+            <span class="map-card__text">
+              <span class="map-card__title">{page.sectors.map.title}</span>
+              <span class="map-card__lead">{page.sectors.map.text}</span>
+            </span>
+            <span class="map-card__more">
+              {page.sectors.map.link}
+              <ArrowRight class="map-card__arrow" size={18} />
+            </span>
+          </a>
+        </div>
       </div>
     </section>
 
@@ -391,35 +372,113 @@ const breadcrumb = [{ label: dict.ui.breadcrumbHome, href: localeUrl(lang) }];
     line-height: 1.6;
   }
 
-  /* Une filière par site : 3 colonnes, 2 en tablette, 1 en mobile. */
+  /* Notre méthode : sous les trois leviers, filet sauge à gauche (décoratif). */
+  .method {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 860px;
+    padding-left: var(--space-5);
+    border-left: 3px solid var(--accent);
+  }
+
+  .method__title {
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+
+  .method__text {
+    font-size: var(--fs-body);
+    line-height: 1.6;
+  }
+
+  /* Des solutions fondées sur la nature : tableau des filières, carte des sites à côté. */
   .sectors {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
     gap: var(--space-6);
-    margin: 0;
-    padding: 0;
-    list-style: none;
   }
 
   @media (max-width: 1000px) {
-    .sectors {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  @media (max-width: 700px) {
     .sectors {
       grid-template-columns: minmax(0, 1fr);
     }
   }
 
-  .sectors > li {
-    display: flex;
+  .sectors__table-card {
+    overflow: hidden;
+    border-radius: var(--radius-card);
   }
 
-  .sector-card,
+  .sectors__table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--fs-body-sm);
+    line-height: 1.5;
+    text-align: left;
+  }
+
+  .sectors__table th,
+  .sectors__table td {
+    padding: 14px 20px;
+    vertical-align: top;
+  }
+
+  .sectors__table thead th {
+    font-size: var(--fs-caption);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--trait);
+  }
+
+  .sectors__table tbody th {
+    width: 45%;
+    font-weight: 700;
+  }
+
+  .sectors__table tbody tr + tr > * {
+    border-top: 1px solid var(--trait);
+  }
+
+  /* Mobile : chaque ligne devient un bloc, la filière au-dessus de ses sites. */
+  @media (max-width: 600px) {
+    .sectors__table thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .sectors__table tr,
+    .sectors__table th,
+    .sectors__table td {
+      display: block;
+      width: auto;
+    }
+
+    .sectors__table tbody th {
+      width: auto;
+      padding-bottom: 2px;
+    }
+
+    .sectors__table tbody td {
+      padding-top: 0;
+    }
+
+    .sectors__table tbody tr + tr > * {
+      border-top: 0;
+    }
+
+    .sectors__table tbody tr + tr {
+      border-top: 1px solid var(--trait);
+    }
+  }
+
   .map-card {
-    flex: 1;
     display: flex;
     flex-direction: column;
     overflow: hidden;
@@ -427,41 +486,6 @@ const breadcrumb = [{ label: dict.ui.breadcrumbHome, href: localeUrl(lang) }];
     text-decoration: none;
   }
 
-  .sector-card {
-    color: var(--texte);
-  }
-
-  .sector-card:hover {
-    color: var(--texte);
-  }
-
-  .sector-card :global(.sector-card__photo) {
-    width: 100%;
-    height: 180px;
-    object-fit: cover;
-  }
-
-  .sector-card__body {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    padding: 18px 20px 20px;
-  }
-
-  .sector-card__name {
-    font-size: 20px;
-    font-weight: 800;
-    line-height: 1.2;
-  }
-
-  .sector-card__filiere {
-    font-size: var(--fs-body-sm);
-    line-height: 1.45;
-  }
-
-  /* Lien aligné en bas de la carte, quelle que soit la longueur du texte. */
-  .sector-card__more,
   .map-card__more {
     margin-top: auto;
     display: inline-flex;
@@ -470,25 +494,18 @@ const breadcrumb = [{ label: dict.ui.breadcrumbHome, href: localeUrl(lang) }];
     font-weight: 600;
   }
 
-  .sector-card__more {
-    padding-top: 10px;
-    font-size: var(--fs-body-sm);
-  }
-
-  .sectors :global(.sector-card__arrow) {
+  .map-card :global(.map-card__arrow) {
     flex-shrink: 0;
     transition: transform var(--transition-ui);
   }
 
-  .sector-card:hover :global(.sector-card__arrow),
-  .sector-card:focus-visible :global(.sector-card__arrow),
-  .map-card:hover :global(.sector-card__arrow),
-  .map-card:focus-visible :global(.sector-card__arrow) {
+  .map-card:hover :global(.map-card__arrow),
+  .map-card:focus-visible :global(.map-card__arrow) {
     transform: translateX(var(--nudge-arrow-hover));
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .sectors :global(.sector-card__arrow) {
+    .map-card :global(.map-card__arrow) {
       transition: none;
     }
   }

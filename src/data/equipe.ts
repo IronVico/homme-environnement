@@ -1,15 +1,50 @@
 import type { ImageMetadata } from 'astro';
+import { z } from 'astro/zod';
+import data from '../content/equipe.json';
+import type { Lang } from '../i18n';
+import { localized, optionalLocalized, optionalText, parseContent, resolveImage, text } from '../lib/cms';
 
 /**
- * Membres de l'équipe et du comité d'experts (page « Équipe »).
+ * Membres de l'équipe et du comité stratégique (page « Équipe »). Le contenu est dans
+ * src/content/equipe.json, modifié dans le backoffice (rubrique « Équipe ») ; ce module le lit
+ * et le vérifie au build.
  *
- * Photos : les portraits de la maquette sont provisoires (ils ne représentent pas les
- * vraies personnes) et ne sont pas repris. Sans `photo`, la page affiche un avatar neutre
- * (initiales sur fond vert clair, même format). Pour brancher un vrai portrait :
- * déposer le fichier dans src/assets/photos/equipe/, l'importer ici et le passer en `photo`.
- *
- * TODO traduction : rôles, domaines et descriptions encore en français sur /en/.
+ * Photos : dans src/assets/photos/equipe/. Sans photo, la page affiche un avatar neutre
+ * (initiales sur fond vert clair, même format).
  */
+
+/** Texte en français et en anglais. */
+export type Localized = Record<Lang, string>;
+
+/** Portraits envoyés depuis le backoffice, retrouvés par leur chemin. */
+const photos = import.meta.glob<ImageMetadata>('/src/assets/photos/equipe/*.{jpg,jpeg,png,webp,avif}', {
+  import: 'default',
+  eager: true,
+});
+
+const member = {
+  name: text,
+  /** Chemin du portrait, écrit par le backoffice. */
+  photo: optionalText,
+  /** Cadrage du portrait (object-position), par défaut centré sur le visage. */
+  photoPosition: optionalText,
+};
+
+const schema = z.object({
+  founder: z.object({ ...member, role: localized, quote: localized }),
+  france: z.array(z.object({ ...member, role: localized })),
+  madagascar: z.array(z.object({ ...member, role: localized })),
+  /** Comité stratégique : la plupart n'ont pas de titre, nom seul. */
+  experts: z.array(z.object({ ...member, domain: optionalLocalized, description: optionalLocalized })),
+});
+
+const content = parseContent('src/content/equipe.json', schema, data);
+
+/** Remplace le chemin du portrait par l'image chargée. */
+function withPhoto<T extends { name: string; photo?: string }>(person: T): Omit<T, 'photo'> & { photo?: ImageMetadata } {
+  return { ...person, photo: resolveImage(photos, person.photo, `portrait de ${person.name}, src/content/equipe.json`) };
+}
+
 export interface Member {
   name: string;
   /** Portrait (fourni par l'ONG). Sans photo : avatar aux initiales. */
@@ -19,89 +54,31 @@ export interface Member {
 }
 
 export interface TeamMember extends Member {
-  role: string;
+  role: Localized;
 }
 
+/** Membre du comité stratégique. */
 export interface Expert extends Member {
   /** Domaine d'expertise, affiché en étiquette. */
-  domain: string;
-  description: string;
+  domain?: Localized;
+  description?: Localized;
 }
 
-export interface Founder extends Member {
-  role: string;
-  quote: string;
+export interface Founder extends TeamMember {
+  quote: Localized;
 }
 
-export const FOUNDER: Founder = {
-  name: 'Olivier Behra',
-  role: 'fondateur et directeur stratégique',
-  quote: 'Innover pour que chaque action génère un impact positif réel et durable.',
-};
+/** Fondateur, en portrait dans l'en-tête de la page. */
+export const FOUNDER: Founder = withPhoto(content.founder);
 
-/** Le bureau et l'équipe, dans l'ordre de la maquette. */
-export const TEAM: TeamMember[] = [
-  { name: 'Laurent Bignolas', role: 'Président' },
-  { name: 'Saroy Rasoloson', role: 'Ingénieure agronome, direction opérationnelle à Madagascar' },
-  { name: 'Héloïse Belmont', role: 'Directrice communication & RSE' },
-  { name: 'Jessica Lucas', role: 'Trésorière & responsable communication' },
-  { name: 'Paul Le Bourligu', role: 'Responsable lien secteur privé & philanthropique' },
-];
+/** L'équipe en France, dans l'ordre du backoffice. */
+export const TEAM_FRANCE: TeamMember[] = content.france.map(withPhoto);
 
-/** Le comité d'experts, dans l'ordre de la maquette. */
-export const EXPERTS: Expert[] = [
-  {
-    name: 'Christian Busser',
-    domain: 'Ethnopharmacie',
-    description:
-      "Docteur en pharmacie & ethnologie, ex-directeur du séminaire d'ethnomédecine, Université de Strasbourg",
-  },
-  {
-    name: 'Mélanie Saulnier',
-    domain: 'Écologie forestière',
-    description: 'Chercheuse CNRS, docteure en écologie forestière, laboratoire GEODE, Université Jean Jaurès',
-  },
-  {
-    name: 'Michael Grimm',
-    domain: 'Agroécologie',
-    description: 'Coordinateur, Designing Resilient Regenerative Systems, ETH Zurich',
-  },
-  {
-    name: 'Léonie Pellissier',
-    domain: 'Ethnopharmacie',
-    description: 'Docteure en pharmacie, chercheuse, projets Vohimana & Ambalakalanoro',
-  },
-  {
-    name: 'Michel Pidoux',
-    domain: 'Huiles essentielles',
-    description: 'Formateur en huiles essentielles, AROVA Madagascar',
-  },
-  {
-    name: 'Christian Lubrano',
-    domain: 'Filières végétales',
-    description: "Fondateur d'Apex Botanicals, expert filières végétales durables",
-  },
-  {
-    name: 'Tadzio Mac Gregor',
-    domain: 'Climat et eau',
-    description: 'Climate & Water Strategist, co-fondateur de Javari Project & Droplett',
-  },
-  {
-    name: 'Fanny Carbillet',
-    domain: 'Entreprises à impact',
-    description: 'Co-fondatrice & présidente, Alara Group',
-  },
-  {
-    name: 'Stéphane Kirkland',
-    domain: 'Construction bioclimatique',
-    description: 'Expert construction bioclimatique, enseignant à Sciences Po Paris',
-  },
-  {
-    name: 'Florence Cazanobe',
-    domain: 'Afrique et grands singes',
-    description: 'Présidente de Gazelle Harambee, experte projets Afrique & grands singes',
-  },
-];
+/** L'équipe à Madagascar, dans l'ordre du backoffice. */
+export const TEAM_MADAGASCAR: TeamMember[] = content.madagascar.map(withPhoto);
+
+/** Le comité stratégique, dans l'ordre du backoffice. */
+export const EXPERTS: Expert[] = content.experts.map(withPhoto);
 
 /** Initiales de l'avatar : première lettre du prénom et du nom (« Paul Le Bourligu » → « PB »). */
 export function initials(name: string): string {

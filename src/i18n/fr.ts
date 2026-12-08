@@ -6,6 +6,8 @@
 const fr = {
   meta: {
     siteName: "L'Homme & l'Environnement",
+    // Titre de l'accueil dans les résultats de recherche (nom du site + ce que fait l'ONG, 60 signes environ).
+    homeTitle: "L'Homme & l'Environnement | ONG à Madagascar et au Burkina Faso",
     homeDescription:
       "ONG fondée en 1993, L'Homme & l'Environnement montre à Madagascar et au Burkina Faso que lutter contre la pauvreté et préserver la biodiversité peuvent aller de pair.",
     skipLink: 'Aller au contenu',
@@ -27,11 +29,12 @@ const fr = {
     themeLight: 'Clair',
     themeDark: 'Sombre',
     otherLanguage: 'English version',
+    manageCookies: 'Gérer les cookies',
     sitemap: 'Plan du site',
     social: 'Réseaux sociaux',
     socialLinkedin: "L'Homme & l'Environnement sur LinkedIn",
     socialFacebook: "L'Homme & l'Environnement sur Facebook",
-    footerPitch: 'Préserver la biodiversité et soutenir le développement des populations locales, depuis 1993.',
+    footerPitch: 'Préserver la biodiversité en soutenant le développement des populations locales, depuis 1993.',
     stampText: 'DEPUIS 1993 · MADAGASCAR · BURKINA FASO · ',
     stampLabel: "L'Homme & l'Environnement, depuis 1993, Madagascar et Burkina Faso",
     copyright: "© L'Homme & l'Environnement · Photos © Day Nabih, © Marc Gansuana, © Langaha Be",
@@ -58,7 +61,7 @@ const fr = {
       { title: 'Nos sites', links: ['Madagascar', 'Burkina Faso'] },
       {
         title: 'Nos projets',
-        links: ['Conservation', 'Reboisement', 'Santé', 'Plantes aromatiques', 'Tous les projets'],
+        links: ['Conservation', 'Restauration', 'Santé', 'Plantes aromatiques', 'Tous les projets'],
       },
       { title: "S'engager", links: ['Particuliers', 'Stages et volontariat', 'Entreprises'] },
       { title: 'Ressources', links: ['Rapports et études', 'Galerie photos', 'Contact'] },
@@ -70,47 +73,40 @@ const fr = {
     hero: {
       eyebrow: 'ONG · Madagascar · Burkina Faso · depuis 1993',
       titleStrong: 'Les solutions',
-      titleLight: 'se trouvent au sein du vivant.',
-      lead: 'Nous montrons que lutter contre la pauvreté et préserver la biodiversité peuvent aller de pair, avec et pour les populations locales.',
+      titleLight: 'se trouvent au sein du vivant',
+      lead: "Depuis 1993, L'Homme & l'Environnement protège la biodiversité là où elle est menacée, en soutenant les communautés qui l'entourent.",
       secondaryCta: 'Découvrir nos actions',
       imageAlt: 'Une artisane tresse des fibres végétales devant sa maison, Vohimana',
     },
-    // « 400 000 arbres » est un chiffre de maquette À CONFIRMER avec l'ONG.
-    stats: [
-      {
-        unit: 'ans',
-        text: 'de présence sur le terrain, à Madagascar et au Burkina Faso.',
-        illustrationLabel: '30 traits, un par année de présence',
-      },
-      {
-        unit: undefined,
-        text: "arbres plantés en 10 ans d'expériences pilotes, en soutenant d'abord la biodiversité.",
-        illustrationLabel: "Barres en croissance du nombre d'arbres plantés",
-      },
-      {
-        unit: 'ha',
-        text: 'sanctuarisés, gérés avec les communautés locales.',
-        illustrationLabel: '5 pastilles, chacune représentant 1 000 hectares',
-      },
+    /**
+     * Noms des illustrations des chiffres clés, pour les lecteurs d'écran, dans l'ordre des cartes.
+     * Les chiffres et leurs textes sont dans src/content/chiffres-accueil.json (backoffice).
+     */
+    statIllustrations: [
+      '30 traits, un par année de présence',
+      '5 pastilles en cercle, une par site',
+      '5 pastilles, chacune représentant 1 000 hectares',
+      "Barres en croissance du nombre d'arbres plantés",
+      'Deux silhouettes, pour les personnes soutenues',
     ],
     approach: {
       titleStrong: 'Notre approche :',
-      titleLight: "la nature, l'économie et les hommes, ensemble.",
+      titleLight: "la nature, le développement et l'humain, ensemble",
       link: 'Lire notre philosophie',
       pillars: [
         {
-          title: 'Biodiversité',
-          text: "Créer et protéger des zones d'une richesse exceptionnelle en espèces endémiques, qui n'étaient pas protégées.",
+          title: 'Protéger la biodiversité',
+          text: "Nous protégeons des zones de biodiversité d'une richesse exceptionnelle, là où notre action fait la différence : lémuriens, grenouilles, oiseaux et plantes qu'on ne trouve nulle part ailleurs.",
           imageAlt: 'Souimanga se nourrissant sur une fleur rouge, Vohimana',
         },
         {
-          title: 'Économie locale',
-          text: "Quand on gagne sa vie grâce aux feuilles d'un arbre, on s'assure qu'il ne sera pas coupé. Des filières qui font vivre la forêt.",
+          title: "Faire vivre l'économie locale",
+          text: "Quand on gagne sa vie grâce aux fruits d'un arbre, on s'assure qu'il ne sera pas coupé. Huiles essentielles, karité, miel, artisanat : nos filières font vivre les familles et assurent la survie de ces écosystèmes.",
           imageAlt: "Deux femmes dansent lors d'une fête de village, Ambohidravy",
         },
         {
-          title: 'Responsabilisation',
-          text: "Donner les clés aux acteurs locaux, jusqu'à leur transmettre les projets pour une protection durable.",
+          title: 'Rendre les communautés autonomes',
+          text: "Nous formons et accompagnons les acteurs locaux, pour qu'ils puissent assurer une protection durable.",
           imageAlt: 'Des élèves travaillent dans une salle de classe en bois, Vohimana',
         },
       ],
@@ -120,62 +116,61 @@ const fr = {
       link: 'Tous nos sites',
       madagascar: {
         name: 'Madagascar',
-        /** {count} : nombre de sites (collection « sites »). */
-        description: "{count} sites protégés avec les communautés locales, d'une richesse exceptionnelle en espèces endémiques.",
+        /** {count} : nombre de sites (HOME.madagascarSites, src/data/chiffres.ts). */
+        description: "{count} sites protégés par les communautés locales, d'une richesse exceptionnelle en espèces endémiques.",
       },
       burkina: {
         title: 'Burkina Faso',
-        text: "Protéger les éléphants d'Afrique de l'Ouest avec les populations voisines.",
+        text: 'Trois villages, Kollo, Torem et Koro, situés le long du corridor emprunté par les éléphants entre Kaboré Tambi et Nazinga.',
         imageAlt: "Un troupeau d'éléphants traverse une piste de terre rouge, Burkina Faso",
       },
       supported: {
         title: 'Projets soutenus',
-        text: 'Nicaragua, Cameroun, Kenya, Sénégal, Cambodge.',
+        text: 'Nicaragua, Cameroun, Kenya, Sénégal, Cambodge…',
         imageAlt: 'Oiseau dans un palmier chargé de fruits, Nicaragua',
       },
     },
     engage: {
       eyebrow: "S'engager",
       titleStrong: 'Chacun peut agir,',
-      titleLight: 'à sa mesure.',
+      titleLight: 'à sa mesure',
+      /** Dans l'ordre d'affichage : don, entreprises, terrain (liens dans HomePage.astro). */
       cards: [
         {
-          eyebrow: 'Particuliers',
-          title: 'Donner',
+          title: 'Vous êtes un particulier',
           text: 'Soutenez directement les projets de terrain, ponctuellement ou chaque mois.',
           cta: 'Faire un don',
         },
         {
-          eyebrow: 'Particuliers',
-          title: 'Venir sur le terrain',
-          text: 'Écotourisme, congés solidaires, volontariat ou stage : des séjours utiles.',
-          cta: 'Voir les formules',
+          title: 'Vous êtes une entreprise',
+          text: "Financez la protection d'un écosystème et des filières qui font vivre cet équilibre, avec des résultats suivis. Reboisement, CO₂ et préservation : allez au-delà de la réduction de votre impact.",
+          cta: 'Agir avec nous',
         },
         {
-          eyebrow: 'Entreprises',
-          title: 'Devenir Net Positive Impact',
-          text: 'Reboisement, CO² et préservation : allez au-delà de la réduction de vos impacts.',
-          cta: 'Découvrir le programme',
+          title: 'Vous voulez venir sur le terrain',
+          text: 'Écotourisme, stage, volontariat et missions de recherche : participez concrètement à nos programmes de conservation.',
+          cta: 'Contactez-nous',
         },
       ],
     },
     partners: {
       title: 'Ils nous font confiance',
+      link: 'Voir tous nos partenaires',
     },
     newsletter: {
       titleStrong: 'Des nouvelles du terrain,',
-      titleLight: 'quelques fois par an.',
-      text: 'Résultats des projets, départs de volontaires, appels à soutien.',
+      titleLight: 'quelques fois par an',
+      text: 'Suivi & résultats de projets, départs de volontariat, espèces protégées, visites de partenaires…',
     },
   },
   // Page pays Madagascar. Contenu de la maquette PaysMadagascar (canvas v81) ; chiffres dans src/data/chiffres.ts.
   madagascar: {
     title: 'Madagascar',
     description:
-      "L'Homme & l'Environnement est à l'origine de plusieurs zones protégées à Madagascar : 6 sites, d'une richesse exceptionnelle en espèces endémiques, gérés avec les communautés locales.",
+      "L'Homme & l'Environnement est à l'origine de plusieurs zones protégées à Madagascar : 5 sites, d'une richesse exceptionnelle en espèces endémiques, gérés avec les communautés locales.",
     hero: {
       titleStrong: 'Madagascar,',
-      titleLight: "terre de vie et d'avenir.",
+      titleLight: "terre de vie et d'avenir",
       lead: "L'Homme & l'Environnement est à l'origine de la création de plusieurs zones qui n'étaient pas protégées, malgré leur richesse exceptionnelle en espèces endémiques. Aujourd'hui, plusieurs projets se transmettent aux acteurs locaux : la preuve que l'approche biodiversité, économie et responsabilisation fonctionne.",
       /** {count} : nombre de sites. */
       cta: 'Découvrir nos {count} sites',
@@ -185,7 +180,7 @@ const fr = {
     stats: [
       {
         unit: 'ha',
-        text: 'protégés sur 6 sites, de la forêt humide aux mangroves.',
+        text: 'protégés sur 5 sites, de la forêt humide aux mangroves.',
         illustrationLabel: 'Surface protégée',
       },
       {
@@ -223,41 +218,128 @@ const fr = {
     },
     cta: {
       titleStrong: 'Soutenir Madagascar,',
-      titleLight: "c'est protéger des espèces uniques au monde.",
+      titleLight: "c'est protéger des espèces uniques au monde",
       text: 'Votre don finance directement les actions sur les sites.',
       field: 'Venir sur le terrain',
     },
   },
-  // Page pays Burkina Faso (maquette PaysBurkina). Chiffres dans src/data/chiffres.ts (BURKINA).
+  // Page Burkina Faso (corrections de l'ONG, décembre 2026). Chiffres dans src/data/chiffres.ts (BURKINA).
   burkina: {
     title: 'Burkina Faso',
     description:
-      "Au Burkina Faso, L'Homme & l'Environnement agit à Kollo et Guiaro avec les communautés locales : eau potable solaire, cultures durables et éducation environnementale.",
+      "Au sud du Burkina Faso, L'Homme & l'Environnement soutient depuis 2011 les femmes de trois villages, Kollo, Torem et Koro, et protège avec elles le corridor des éléphants entre Kaboré Tambi et Nazinga.",
     hero: {
       titleStrong: 'Burkina Faso,',
-      titleLight: "l'eau et la terre au cœur du projet.",
-      lead: "Au Burkina Faso, L'Homme & l'Environnement agit sur un site, Kollo et Guiaro, avec les communautés locales : l'accès à l'eau potable grâce à l'énergie solaire, des cultures durables pour remplacer la culture sur brûlis et l'éducation environnementale dans les écoles.",
-      // TODO ONG : texte à fournir.
-      text: "[Texte à compléter : année de début de l'action, contexte du pays.]",
-      cta: 'Découvrir le site',
+      titleLight: 'les femmes et les éléphants au cœur du projet',
+      lead: "Au sud du Burkina Faso, nous soutenons depuis 2011 les femmes de trois villages qui vivent des fruits de leur écosystème. En les soutenant dans une démarche durable, nous protégeons aussi le corridor qu'empruntent les éléphants, trajectoire déjà modifiée par l'activité humaine.",
+      cta: 'Découvrir nos actions',
       imageAlt: "Un troupeau d'éléphants traverse une piste de terre rouge, Burkina Faso",
     },
     statsLabel: 'Burkina Faso en chiffres',
-    stats: [
-      { unit: 'ha', text: 'protégés à Kollo et Guiaro.', illustrationLabel: 'Surface protégée' },
-      {
-        unit: undefined,
-        text: "familles ayant accès à l'eau potable grâce à l'adduction solaire.",
-        illustrationLabel: "Accès à l'eau",
-      },
-      { unit: undefined, text: 'élèves sensibilisés dans les écoles.', illustrationLabel: 'Élèves sensibilisés' },
-    ],
-    sites: {
-      titleStrong: 'Notre site',
+    /** Dans l'ordre de BurkinaPage : corridor, villages, femmes. */
+    stats: {
+      corridor: { unit: 'ha', text: 'de corridor naturel, sur {km} km.' },
+      villages: { text: 'villages accompagnés : Kollo, Torem et Koro, dans la commune de Guiaro.' },
+      women: { text: 'femmes actives à Kollo et Torem.' },
+    },
+    villages: {
+      titleStrong: 'Trois villages,',
+      titleLight: 'dans la commune de Guiaro',
+      items: [
+        {
+          name: 'Kollo',
+          title: 'Le savon de karité et la Maison des femmes',
+          text: "25 femmes transforment le beurre de karité en savon. Elles disposent d'une Maison des femmes pour se réunir, produire, stocker et vendre. Chacune a aussi reçu des poules pour démarrer un petit élevage. Prochaine étape : relancer le jardin maraîcher.",
+        },
+        {
+          name: 'Torem',
+          title: 'Le soumbala et le miel',
+          text: "20 femmes produisent du soumbala, un condiment traditionnel vendu jusqu'à Ouagadougou. Sept d'entre elles sont apicultrices et entretiennent 21 ruches. Le miel est très demandé : presque toutes les femmes du groupement veulent se former.",
+        },
+        {
+          name: 'Koro',
+          title: 'Les produits du balanites',
+          text: "Les femmes de Koro produisent de l'huile, du savon et du jus à partir des fruits du balanites, un arbre typique de la savane. Elles disposent d'un moulin et cultivent un jardin de moringa.",
+        },
+      ],
+      /** Repère unique : la commune qui regroupe les trois villages. */
+      pin: 'Guiaro',
+    },
+    corridor: {
+      eyebrow: 'Le corridor',
+      titleStrong: 'Un passage vital',
+      titleLight: 'entre deux aires protégées',
+      paragraphs: [
+        "Au sud du Burkina Faso, dans la province du Nahouri, une savane boisée de 4 500 hectares relie le Parc national de Kaboré Tambi à Nazinga. Les éléphants l'empruntent pour circuler d'une zone à l'autre.",
+        'Ce corridor est couvert de karités et d\'autres arbres utiles. Les éléphants en mangent les feuilles. Les femmes des villages voisins en récoltent les fruits.',
+        "Mais le corridor recule. La culture du coton pousse à couper les arbres pour étendre les champs. Dans des corridors comparables au Ghana voisin, des études récentes montrent que l'avancée des cultures, le pâturage et le bruit obligent les éléphants à changer de route.",
+      ],
+      sources: 'Sources : CIFOR-ICRAF, 2024 ; J. K. Binlinla, Pachyderm n° 63, 2022.',
+    },
+    approach: {
+      eyebrow: 'La démarche',
+      titleStrong: 'Des arbres qui rapportent plus',
+      titleLight: 'debout que coupés',
+      paragraphs: [
+        "Pour les femmes de Kollo, Torem et Koro, les arbres de la savane sont une ressource : elles en tirent du beurre et du savon de karité, du soumbala, du miel, de l'huile de balanites. Chaque activité qui leur rapporte un revenu est une raison de garder les arbres debout, et donc de préserver le passage des éléphants.",
+        'Nous les soutenons dans cette démarche : formations, matériel, recherche de débouchés. C\'est notre approche Net Positive Impact : aider ceux qui protègent la nature à en vivre mieux.',
+      ],
+    },
+    people: {
+      titleStrong: 'Ceux qui font',
+      titleLight: 'vivre le site',
+      lead: 'Ce sont les femmes des villages qui portent les activités. Nous sommes à leurs côtés, avec Ga Mo Wigna.',
+      items: [
+        { name: 'Le groupement de saponification de Kollo', role: '25 femmes qui transforment le karité en savon' },
+        { name: 'Le groupement soumbala de Torem', role: '20 femmes, dont 7 apicultrices' },
+        { name: 'Les femmes de Koro', role: 'Huile, savon et jus de balanites' },
+        { name: 'Ga Mo Wigna', role: "L'ONG burkinabè qui accompagne les groupements au quotidien depuis 2011" },
+        { name: 'Bernadette Sebego', role: 'Coordinatrice sur le terrain' },
+      ],
+    },
+    projects: {
+      titleStrong: 'Nos projets',
       titleLight: 'au Burkina Faso',
-      lead: "Un site, Kollo et Guiaro, où nous agissons avec les familles pour l'eau, la terre et l'école.",
+      caption: 'Les projets menés au Burkina Faso, ce qui se fait sur place et dans quels villages',
+      columns: { project: 'Projet', what: 'Ce qui se fait au Burkina', villages: 'Villages' },
+      /** Une ligne par projet (identifiant de src/content/projets), dans l'ordre d'affichage. */
+      rows: [
+        {
+          project: 'produits-savane',
+          what: 'Les femmes transforment le karité en savon, le néré en soumbala et les fruits du balanites en huile, savon et jus',
+          villages: 'Kollo, Torem, Koro',
+        },
+        {
+          project: 'apiculture-elevage',
+          what: '7 apicultrices entretiennent 21 ruches ; les femmes de Kollo ont démarré un petit élevage de poules',
+          villages: 'Torem (miel), Kollo (poules)',
+        },
+        {
+          project: 'agroforesterie',
+          what: 'Jardin de moringa ; jardin maraîcher à relancer',
+          villages: 'Koro, Kollo',
+        },
+        {
+          project: 'huiles-essentielles',
+          what: "L'équipe locale maîtrise la distillation de la citronnelle ; les plantations sont à relancer",
+          villages: 'Kollo',
+        },
+        {
+          project: 'corridors-ecologiques',
+          what: 'En vivant des arbres de la savane, les femmes ont intérêt à les protéger, et avec eux le passage des éléphants entre Kaboré Tambi et Nazinga',
+          villages: 'Les 3 villages',
+        },
+        {
+          project: 'education-environnementale',
+          what: 'Sortie « à la rencontre des éléphants » à Nazinga pour 48 élèves (mars 2025) ; formations des groupements',
+          villages: '3 villages',
+        },
+      ],
+    },
+    sites: {
+      /** Libellés de la carte du pays (page Burkina Faso, cartes « Où » des fiches projet). */
       map: {
-        label: 'Carte du site au Burkina Faso',
+        label: 'Carte du Burkina Faso : la commune de Guiaro, qui regroupe Kollo, Torem et Koro',
         capital: 'Ouagadougou',
         north: 'N',
         /** Pays voisins, dans l'ordre des positions de BurkinaMap. */
@@ -265,15 +347,10 @@ const fr = {
         note: 'Position indicative, à confirmer.',
       },
     },
-    projects: {
-      titleStrong: 'Nos projets',
-      titleLight: 'au Burkina Faso',
-      lead: "Trois projets menés avec les familles de Kollo et Guiaro, pour l'eau, la terre et l'école.",
-    },
     cta: {
-      titleStrong: 'Soutenir le Burkina Faso,',
-      titleLight: "c'est sécuriser l'eau des familles de Kollo et Guiaro.",
-      text: 'Votre don finance directement les actions sur le site.',
+      titleStrong: 'Aidez les femmes de Kollo, Torem et Koro',
+      titleLight: 'à aller plus loin',
+      text: "Les femmes ont elles-mêmes exprimé leurs besoins. Aidez-nous à pérenniser leurs activités pour protéger ce corridor indispensable pour les populations d'éléphants de l'Ouest.",
       projects: 'Tous nos projets',
     },
   },
@@ -309,9 +386,10 @@ const fr = {
       { key: 'years', text: 'de présence sur le site.' },
       { key: 'beneficiaries', text: 'bénéficiaires directs.' },
     ],
-    storyMissing: { titleStrong: "L'histoire", titleLight: 'du site.' },
+    storyMissing: { titleStrong: "L'histoire", titleLight: 'du site' },
     location: 'Localisation',
     habitat: 'Milieu',
+    status: 'Statut',
     /** {name}, {region} : site mis en avant sur la carte. */
     mapLabel: 'Carte de Madagascar : {name} ({region}), parmi nos autres sites',
     species: {
@@ -328,8 +406,9 @@ const fr = {
       },
     },
     actions: {
-      titleStrong: 'Nos actions',
-      titleLight: 'sur le site',
+      titleStrong: 'Les actions que nous soutenons',
+      /** {name} : nom du site. */
+      titleLight: 'à {name}',
     },
     people: {
       titleStrong: 'Ceux qui font',
@@ -342,7 +421,7 @@ const fr = {
     /** Carte d'appel par défaut (site sans champ `cta`). */
     cta: {
       titleStrong: 'Soutenir {name},',
-      titleLight: "c'est protéger des espèces uniques au monde.",
+      titleLight: "c'est protéger des espèces uniques au monde",
       text: 'Votre don finance directement les actions sur le site.',
     },
     nav: {
@@ -380,9 +459,19 @@ const fr = {
       'Protection de la nature et revenus pour les habitants : les projets de L\'Homme & l\'Environnement, menés avec les communautés locales à Madagascar et au Burkina Faso.',
     hero: {
       titleStrong: 'Nos projets,',
-      titleLight: 'au service du vivant et des communautés.',
-      lead: 'Chaque projet allie protection de la nature et revenus pour les habitants. Ils sont menés avec les communautés locales, sur nos sites à Madagascar et au Burkina Faso.',
+      titleLight: 'portés par les communautés',
+      lead: 'Sur chacun de nos sites, ce sont les habitants qui protègent la forêt, reboisent et créent leurs propres activités. Nous les soutenons directement, à Madagascar et au Burkina Faso.',
       imageAlt: 'Réunion des habitants sous un arbre, village de Kollo, Burkina Faso',
+    },
+    /** Bloc « Un modèle, plusieurs sites » ; les chiffres sont calculés sur les projets (ProjectsPage). */
+    model: {
+      titleStrong: 'Un modèle,',
+      titleLight: 'plusieurs sites',
+      text: 'Nos méthodes sont nées à Vohimana. Les communautés de nos autres sites les ont adaptées à leur territoire, à Madagascar comme au Burkina Faso.',
+      label: 'Nos projets en chiffres',
+      projects: 'projets.',
+      multiSite: 'menés sur au moins deux sites.',
+      shared: 'modèles partagés entre Madagascar et le Burkina Faso.',
     },
     list: {
       titleStrong: 'Tous nos projets',
@@ -400,9 +489,9 @@ const fr = {
     /** Libellés des thèmes (src/content.config.ts, PROJECT_THEMES). */
     themes: {
       conservation: 'Conservation',
-      reboisement: 'Reboisement',
-      sante: 'Santé',
+      restauration: 'Restauration',
       filieres: 'Filières durables',
+      sante: 'Santé',
       education: 'Éducation',
     },
     /** Libellés des pays (src/content.config.ts, COUNTRIES). */
@@ -417,7 +506,7 @@ const fr = {
     },
     cta: {
       titleStrong: 'Venez voir nos projets',
-      titleLight: 'sur le terrain.',
+      titleLight: 'sur le terrain',
       text: 'Écovolontariat, séjours et visites : découvrez les projets avec les équipes locales, ou soutenez-les par un don.',
       field: 'Venir sur le terrain',
     },
@@ -430,7 +519,7 @@ const fr = {
       "De 2010 à 2019, L'Homme & l'Environnement a développé partout dans le monde des projets de conservation de la biodiversité, avec les communautés locales et des entreprises privées.",
     hero: {
       titleStrong: 'Autres projets soutenus,',
-      titleLight: 'partout dans le monde.',
+      titleLight: 'partout dans le monde',
       lead: "De 2010 à 2019, grâce à l'engagement pour la Nature de Xavier Marie, fondateur de Maisons du Monde, L'Homme & l'Environnement a relevé le challenge de montrer que partout dans le monde il était possible de développer des projets de conservation de la biodiversité, en créant le lien entre les communautés locales et des entreprises privées autour de filières d'ingrédients naturels.",
       imageAlt: 'Oiseau dans un palmier chargé de fruits, Nicaragua',
       cta: 'Voir les projets',
@@ -536,7 +625,7 @@ const fr = {
     },
     cta: {
       titleStrong: 'Soutenir nos projets,',
-      titleLight: "c'est agir avec les communautés locales.",
+      titleLight: "c'est agir avec les communautés locales",
       text: 'Votre don finance directement les actions sur le terrain.',
       projects: 'Tous nos projets',
     },
@@ -581,14 +670,14 @@ const fr = {
       newTab: '(nouvel onglet)',
     },
     others: {
-      titleStrong: "D'autres projets",
-      titleLight: 'à découvrir',
+      titleStrong: 'Projets',
+      titleLight: 'liés',
       all: 'Tous les projets',
     },
     /** Bandeau de don par défaut (projet sans champ `cta`). */
     cta: {
       titleStrong: 'Soutenir ce projet,',
-      titleLight: "c'est agir avec les communautés.",
+      titleLight: "c'est agir avec les communautés",
       text: 'Votre don finance directement les actions du projet sur le terrain.',
     },
     field: 'Venir sur le terrain',
@@ -601,7 +690,7 @@ const fr = {
     hero: {
       tags: ['Volontariat', 'Stage', 'Recherche'],
       titleStrong: 'Engagez-vous',
-      titleLight: 'sur le terrain à Madagascar.',
+      titleLight: 'sur le terrain à Madagascar',
       lead: "Chaque année, nous accueillons des volontaires, des stagiaires et des chercheurs, malgaches comme internationaux. Vous travaillez aux côtés des communautés locales, au cœur de l'un des plus grands hotspots de biodiversité de la planète.",
       text: 'Étudiant, jeune diplômé, chercheur confirmé ou simplement motivé : nous construisons avec vous une mission adaptée à votre profil et aux besoins du terrain.',
       apply: 'Candidater',
@@ -687,7 +776,7 @@ const fr = {
     },
     apply: {
       titleStrong: 'Candidater,',
-      titleLight: "à tout moment de l'année.",
+      titleLight: "à tout moment de l'année",
       text: "Que vous viviez à Madagascar ou à l'étranger, nous étudions chaque candidature pour vous proposer des modalités adaptées. Vous êtes chercheur ? Écrivez-nous directement pour présenter votre projet.",
       button: 'Envoyer ma candidature',
       steps: [
@@ -797,7 +886,7 @@ const fr = {
       "Mécénat financier, mécénat de compétences ou programme Net Positive Impact : engagez votre entreprise avec L'Homme & l'Environnement pour la biodiversité et les communautés locales.",
     hero: {
       titleStrong: 'Engager votre entreprise',
-      titleLight: 'pour le vivant.',
+      titleLight: 'pour le vivant',
       lead: 'Depuis 1993, nous associons des entreprises à la protection de la biodiversité avec les communautés locales. Mécénat, compétences ou filières : construisons ensemble un engagement concret et mesurable.',
       write: 'Nous écrire',
       offers: 'Nos formes de partenariat',
@@ -805,7 +894,7 @@ const fr = {
     },
     offers: {
       titleStrong: 'Trois façons',
-      titleLight: 'de vous engager.',
+      titleLight: 'de vous engager',
       lead: 'Chaque partenariat est construit sur mesure, selon vos enjeux et nos besoins sur le terrain.',
       cards: [
         {
@@ -878,7 +967,7 @@ const fr = {
         {
           question: 'Quelle déduction fiscale pour mon entreprise ?',
           answer:
-            "Les dons des entreprises à notre association ouvrent droit à une réduction d'impôt de 60 % de leur montant, dans la limite prévue par la loi [à confirmer]. Un reçu fiscal est émis pour chaque versement.",
+            "Les dons des entreprises à notre association ouvrent droit à une réduction de 60 % de leur montant sur l'impôt sur les sociétés, dans la limite de 20 000 € ou de 5 ‰ du chiffre d'affaires annuel hors taxes. En cas de dépassement, l'excédent est reportable sur les cinq exercices suivants. Un reçu fiscal est émis pour chaque versement.",
         },
         {
           question: 'Existe-t-il un montant minimum ?',
@@ -899,26 +988,29 @@ const fr = {
     },
     cta: {
       titleStrong: 'Parlons',
-      titleLight: 'de votre projet.',
+      titleLight: 'de votre projet',
       text: 'Écrivez-nous pour un premier échange.',
       write: 'Nous écrire',
       partners: 'Voir nos partenaires',
     },
   },
-  // Page « Équipe » (maquette PageEquipe). Les membres sont dans src/data/equipe.ts.
+  // Page « Équipe » (maquette PageEquipe, membres revus par l'ONG en décembre 2026). Les membres sont dans src/content/equipe.json (backoffice).
   equipe: {
     title: 'Équipe',
     description:
-      "Le bureau, l'équipe et le comité d'experts de L'Homme & l'Environnement : des gens de terrain et des experts reconnus, entre la France, Madagascar et le Burkina Faso.",
+      "L'équipe en France, l'équipe à Madagascar et le comité stratégique de L'Homme & l'Environnement : des gens de terrain et des experts reconnus.",
     hero: {
       titleStrong: 'Une équipe',
-      titleLight: 'entre la France, Madagascar et le Burkina Faso.',
+      titleLight: 'entre la France, Madagascar et le Burkina Faso',
       lead: 'Des gens de terrain et des experts reconnus, réunis depuis 1993 pour que la protection de la nature profite d\'abord à ceux qui y vivent.',
     },
-    team: {
-      titleStrong: 'Le bureau',
-      titleLight: "et l'équipe",
-      lead: "Ils pilotent l'association et ses projets, en France et sur le terrain.",
+    teamFrance: {
+      titleStrong: "L'équipe",
+      titleLight: 'en France',
+    },
+    teamMadagascar: {
+      titleStrong: "L'équipe",
+      titleLight: 'à Madagascar',
     },
     gallery: {
       label: "L'équipe sur le terrain",
@@ -934,12 +1026,12 @@ const fr = {
     },
     experts: {
       titleStrong: 'Le comité',
-      titleLight: "d'experts",
+      titleLight: 'stratégique',
       lead: "Chercheurs, pharmaciens, spécialistes des filières et du climat : ils conseillent l'ONG et apportent la rigueur scientifique à ses projets.",
     },
     join: {
       titleStrong: "Rejoindre l'équipe,",
-      titleLight: 'sur le terrain ou à distance.',
+      titleLight: 'sur le terrain ou à distance',
       text: 'Missions de service civique, stages, mécénat de compétences.',
       missions: 'Voir les missions',
       contact: 'Nous contacter',
@@ -955,8 +1047,8 @@ const fr = {
       "Depuis {founded}, L'Homme & l'Environnement associe les communautés locales et les entreprises à la préservation de la biodiversité, à Madagascar et au-delà : notre approche, nos sites et notre histoire.",
     hero: {
       titleStrong: 'Protéger la nature',
-      titleLight: 'avec ceux qui en vivent.',
-      lead: "Depuis {founded}, L'Homme & l'Environnement imagine des programmes qui associent les communautés locales et les entreprises à la préservation de la biodiversité, à Madagascar et au-delà.",
+      titleLight: 'avec ceux qui en vivent',
+      lead: "Depuis {founded}, L'Homme & l'Environnement imagine des programmes qui associent les communautés locales et le développement économique à la préservation de la biodiversité, en Afrique et au-delà.",
       imageAlt: "Des femmes avec leurs paniers de fleurs d'ylang-ylang dans les plantations du Mont-Passot",
       history: 'Notre histoire',
       team: 'Notre équipe',
@@ -965,15 +1057,15 @@ const fr = {
     /** Dans l'ordre de la maquette : espèces, paysans, arbres, sites, Man & Nature, Vohimana. */
     stats: [
       'espèces menacées protégées dans nos sanctuaires, dont {critical} en danger critique.',
-      'paysans soutenus, en majorité des femmes, dans des filières fondées sur la nature.',
+      'paysans soutenus (en majorité des femmes), avec des filières basées sur la nature.',
       'arbres plantés à Vohimana pour restaurer les zones dégradées.',
-      'sites gérés à Madagascar, chacun avec sa filière de valorisation.',
+      'sites gérés en Afrique, chacun avec sa filière de valorisation.',
       'projets accompagnés dans {countries} pays tropicaux avec le programme Man & Nature.',
       'Vohimana entre dans la liste officielle des nouvelles aires protégées.',
     ],
     approach: {
       titleStrong: 'Notre approche,',
-      titleLight: 'trois leviers.',
+      titleLight: 'trois leviers',
       lead: "Préserver la biodiversité ne marche durablement que si elle fait vivre ceux qui l'entourent.",
       cards: [
         {
@@ -982,7 +1074,7 @@ const fr = {
         },
         {
           title: 'Des solutions fondées sur la nature',
-          text: 'Nous impliquons des entreprises de la cosmétique, de la parfumerie, de la mode et du soin pour que la forêt debout fasse vivre les paysans qui la protègent.',
+          text: 'Nous impliquons des entreprises de diverses industries (cosmétique, parfumerie, mode, soin…) pour que la forêt debout continue à faire vivre une économie durable pour les paysans qui la protègent.',
         },
         {
           title: 'Une recherche appliquée',
@@ -990,21 +1082,30 @@ const fr = {
         },
       ],
     },
+    /** Notre méthode (proposition de l'ONG, décembre 2026), sous les trois leviers de « Notre approche ». */
+    method: {
+      title: 'Notre méthode',
+      text: "Rien ne se fait sans l'accord des communautés. Nous les aidons à protéger, restaurer et créer des revenus durables grâce aux solutions fondées sur la nature. Ensuite, nous mesurons l'impact : nous suivons les surfaces, les espèces et le développement des activités.",
+    },
+    /** Tableau des filières et des sites où elles sont menées (document de l'ONG, décembre 2026). */
     sectors: {
-      titleStrong: 'Une filière',
-      titleLight: 'par site',
-      lead: "Nos {count} sites à Madagascar s'appuient chacun sur une ressource naturelle valorisée avec les habitants.",
-      /** Filière de chaque site (clé = nom du fichier dans src/content/sites). */
-      filieres: {
-        vohimana: 'Plantes aromatiques et médicinales',
-        'mont-passot': 'Ylang-ylang et fruitiers',
-        ambohidravy: 'Vanille sauvage',
-        ambalakalanoro: 'Saro et raphia',
-        fohisokina: 'Pisciculture',
-      } as Record<string, string>,
-      siteLink: 'Voir la fiche du site',
-      /** Noms affichés sur les cartes quand ils diffèrent du nom du site. */
-      names: { 'mont-passot': 'Mont-Passot, Nosy Be' } as Record<string, string>,
+      titleStrong: 'Des solutions',
+      titleLight: 'fondées sur la nature',
+      lead: "Sur chacun de nos sites, la préservation durable et la restauration de la biodiversité s'appuient sur des ressources naturelles valorisées par les habitants.",
+      caption: 'Nos filières et les sites où elles sont menées',
+      sectorHeader: 'Filière',
+      placesHeader: 'Où',
+      rows: [
+        {
+          sector: 'Huiles essentielles et plantes médicinales',
+          places: 'Vohimana, Ambalakalanoro (saro), Mont-Passot (ylang-ylang)',
+        },
+        { sector: 'Artisanat et raphia', places: 'Vohimana, Ambalakalanoro' },
+        { sector: 'Petit élevage et apiculture', places: 'Kollo, Torem, Fohisokina (pisciculture)' },
+        { sector: 'Karité, balanites, savon, soumbala', places: 'Kollo, Koro, Torem' },
+        { sector: 'Vanille sous couvert forestier', places: 'Ambohidravy' },
+        { sector: 'Écotourisme', places: 'Vohimana, Mont-Passot' },
+      ],
       map: {
         title: 'Tous nos sites sur la carte',
         text: 'Surfaces, espèces et projets de chaque site, à Madagascar et au Burkina Faso.',
@@ -1013,28 +1114,34 @@ const fr = {
     },
     history: {
       titleStrong: 'Notre histoire,',
-      titleLight: 'sur le terrain depuis 1993.',
-      /** Dans l'ordre de la frise ; les dates sont dans src/data/chiffres.ts (ONG.dates). */
+      titleLight: 'sur le terrain depuis 1993',
+      /** Fin d'une période encore en cours (« 2017 – aujourd'hui »). */
+      now: "aujourd'hui",
+      /** Dans l'ordre de la frise ; les dates sont dans src/data/chiffres.ts (ONG.founded, puis ONG.dates). */
       events: [
         {
-          title: 'Un premier combat',
-          text: 'Olivier Behra, biologiste, alerte les autorités malgaches et la communauté internationale pour faire interdire le commerce de la grenouille arlequin.',
+          title: "Naissance de l'ONG",
+          text: "Après avoir dirigé pour les Nations unies le premier projet associant communautés locales et opérateurs privés autour d'une ressource sauvage, Olivier Behra fonde L'Homme & l'Environnement.",
         },
         {
-          title: "Naissance de l'ONG",
-          text: "Après avoir dirigé pour les Nations unies le premier projet associant communautés locales et opérateurs privés autour d'une ressource sauvage, il fonde L'Homme & l'Environnement.",
+          title: 'Les premières zones de conservation communautaires',
+          text: "L'ONG lance des programmes de conservation et de valorisation des ressources naturelles avec les communautés locales pour les incroyables forêts de Vohimana et de Vohibola, qui sont hors du système des aires protégées.",
+        },
+        {
+          title: 'Aroma Forest',
+          text: 'Création de la première entreprise sociale et solidaire fondée sur la nature pour exporter les productions communautaires (actuellement une cinquantaine de salariés et des revenus pour plus de {farmers} paysans).',
+        },
+        {
+          title: '3 autres sites',
+          text: "L'ONG lance des actions pour l'implication des communautés locales dans la conservation de la biodiversité des sites d'Ambalakalanoro, d'Ambohidravy et du Mont-Passot à Nosy Be.",
         },
         {
           title: 'Man & Nature',
           text: "Le programme aide d'autres ONG locales à gérer des filières : plus de {projects} projets voient le jour dans {countries} pays tropicaux.",
         },
         {
-          title: 'Aroma Forest',
-          text: 'Première entreprise sociale et solidaire fondée sur la nature : une cinquantaine de salariés et des revenus pour plus de {farmers} paysans.',
-        },
-        {
-          title: 'ONG à Madagascar',
-          text: "L'association, créée en 1993, est enregistrée comme ONG à Madagascar.",
+          title: 'Modèles de gestion pour la résilience',
+          text: "Lancement d'un travail de fond pour une gestion locale des ressources naturelles qui servent une amélioration des conditions de vie des populations locales résilientes et motivantes pour la préservation de la biodiversité.",
         },
         {
           title: 'Vohimana protégée',
@@ -1058,7 +1165,7 @@ const fr = {
     },
     cta: {
       titleStrong: 'Les solutions',
-      titleLight: 'se trouvent au sein du vivant.',
+      titleLight: 'se trouvent au sein du vivant',
       text: 'Soutenez nos programmes par un don, ou venez les découvrir sur le terrain avec nos équipes.',
       field: 'Venir sur le terrain',
     },
@@ -1069,7 +1176,7 @@ const fr = {
       "Bailleurs, chercheurs, entreprises et associations : les partenaires qui font avancer les programmes de L'Homme & l'Environnement à Madagascar et au Burkina Faso.",
     hero: {
       titleStrong: 'Ils agissent',
-      titleLight: 'à nos côtés.',
+      titleLight: 'à nos côtés',
       lead: 'Bailleurs, chercheurs, entreprises et associations : nos programmes avancent grâce à des partenaires qui partagent une même conviction, protéger la nature avec ceux qui en vivent.',
       become: 'Devenir partenaire',
       list: 'Voir nos partenaires',
@@ -1080,16 +1187,16 @@ const fr = {
       titleLight: 'de travailler ensemble',
       cards: [
         {
-          title: 'Financer un site',
-          text: "Les bailleurs et fondations financent la protection d'une forêt, le reboisement ou l'équipement des patrouilleurs, sur plusieurs années.",
+          title: 'Financer un projet',
+          text: "Les bailleurs et fondations participent au financement d'un projet sur plusieurs années : protéger une forêt, reboiser, équiper des patrouilleurs. Nous partageons notre expertise et construisons une relation dans la durée.",
         },
         {
           title: 'Mener la recherche',
-          text: "Universités et instituts inventorient les espèces, étudient les plantes et mesurent l'effet de nos actions sur le terrain.",
+          text: "Ensemble, nous inventorions les espèces, étudions les plantes et mesurons l'effet de nos actions sur le terrain.",
         },
         {
-          title: 'Développer une filière',
-          text: 'Les entreprises achètent et valorisent les productions locales, comme les huiles essentielles, qui font vivre les villages sans entamer la forêt.',
+          title: 'Développer les filières',
+          text: 'Nos partenaires valorisent et soutiennent directement les productions locales, comme les huiles essentielles, qui font vivre les villages sans empiéter sur les écosystèmes.',
         },
       ],
     },
@@ -1102,24 +1209,25 @@ const fr = {
       /** {count} : nombre de partenaires affichés. */
       countOne: '{count} partenaire',
       countMany: '{count} partenaires',
-      sitesLabel: 'Site concerné',
+      sitesLabel: 'Site concerné :',
       website: 'Site web',
       /** Lu par les lecteurs d'écran après « Site web ». */
       newTab: '(nouvel onglet)',
       /** {name} : nom du partenaire, lu par les lecteurs d'écran. */
       websiteOf: 'de {name}',
       join: {
-        title: 'Votre organisation ici ?',
+        title: 'Et vous ?',
         text: "Fondation, entreprise ou laboratoire : construisons un partenariat autour d'un site ou d'un projet.",
         link: 'Devenir partenaire',
       },
     },
-    /** Libellés des types de partenaires (src/data/partenaires.ts). */
+    /** Libellés des types de partenaires (src/content/partenaires.json). */
     types: {
       bailleurs: 'Bailleurs et fondations',
+      entreprises: 'Entreprises',
       recherche: 'Recherche',
-      entreprises: 'Entreprises et filières',
-      associations: 'Associations',
+      institutions: 'Institutions',
+      associations: 'Associations et partenaires locaux',
     },
     featured: {
       eyebrow: 'Partenariat à la une',
@@ -1131,8 +1239,8 @@ const fr = {
     },
     cta: {
       titleStrong: 'Devenir partenaire,',
-      titleLight: 'parlons-en.',
-      text: 'Mécénat financier ou de compétences, programme Net Positive Impact, partenariat de recherche : nous construisons chaque partenariat avec vous.',
+      titleLight: 'parlons-en',
+      text: 'Mécénat financier, de compétences, programme Net Positive Impact, partenariat de recherche : nous construisons chaque collaboration avec vous.',
       write: 'Nous écrire',
     },
   },
@@ -1143,12 +1251,14 @@ const fr = {
     hero: {
       eyebrow: 'Faire un don',
       titleStrong: 'Votre don',
-      titleLight: 'agit directement sur le terrain.',
+      titleLight: 'agit directement sur le terrain',
       lead: "Il finance la protection des forêts de Madagascar et du Burkina Faso, et les activités qui permettent aux communautés locales d'en vivre.",
       imageAlt: "Forêts et mangroves d'Ambohidravy, vues du ciel",
     },
     recent: {
       label: 'Derniers dons',
+      /** Bandeau sans dons à afficher : chiffres clés de l'accueil (src/content/chiffres-accueil.json). */
+      factsLabel: "L'Homme & l'Environnement en chiffres",
       /** {amount} : montant, {name} : prénom, {city} : ville. */
       text: 'Un don de {amount} de la part de {name}, de {city}. Merci !',
     },
@@ -1167,9 +1277,9 @@ const fr = {
       customLabel: 'Montant libre en euros',
       customPlaceholder: 'Montant libre',
       customError: 'Saisissez un montant en euros, {min} minimum (par exemple 25 ou 12,50).',
-      /** {net} : coût réel après réduction d'impôt, {rate} : taux. TODO ONG : éligibilité aux reçus fiscaux. */
+      /** {net} : coût réel après réduction d'impôt, {rate} : taux (src/data/don.ts). */
       taxTitle: "Soit {net} après réduction d'impôt de {rate}.",
-      taxText: '[À confirmer : éligibilité aux reçus fiscaux]',
+      taxText: 'Dans la limite de 20 % de votre revenu imposable. Votre reçu fiscal vous est envoyé par email.',
       /** {amount} : montant, suivi de « par mois » le cas échéant. */
       submit: 'Donner {amount}',
       footnote: 'Paiement par HelloAsso. Reçu envoyé par email.',
@@ -1276,8 +1386,9 @@ const fr = {
         },
         {
           question: 'Vais-je recevoir un reçu fiscal ?',
-          // TODO ONG : délivrance et délai d'envoi des reçus fiscaux.
-          answer: "[À confirmer avec l'ONG : délivrance et délai d'envoi des reçus fiscaux.]",
+          // TODO ONG : délai d'envoi des reçus fiscaux, si on veut l'annoncer.
+          answer:
+            "Oui, L'Homme & l'Environnement délivre des reçus fiscaux : le vôtre vous est envoyé par email. En tant que particulier, vous déduisez 66 % du montant de votre don de votre impôt sur le revenu, dans la limite de 20 % de votre revenu imposable. En tant qu'entreprise, vous déduisez 60 % du montant de votre don de votre impôt sur les sociétés, dans la limite de 20 000 € ou de 5 ‰ de votre chiffre d'affaires hors taxes ; l'excédent est reportable sur les cinq exercices suivants.",
         },
         {
           question: 'Comment arrêter un soutien mensuel ?',
@@ -1301,9 +1412,8 @@ const fr = {
       lead: "Qui édite ce site, qui l'héberge, et à qui appartiennent ses contenus.",
       updated: 'Mise à jour : {date}',
     },
-    /** Valeur pas encore fournie par l'ONG, et valeur à faire confirmer. */
+    /** Valeur pas encore fournie par l'ONG. */
     missing: '[à fournir]',
-    toConfirm: '[à confirmer]',
     toc: 'Sommaire',
     publisher: {
       title: 'Éditeur du site',
@@ -1320,7 +1430,7 @@ const fr = {
     hosting: {
       title: 'Hébergement',
       intro: 'Le site est hébergé par :',
-      country: 'États-Unis',
+      country: 'France',
     },
     design: {
       title: 'Conception',
@@ -1356,10 +1466,10 @@ const fr = {
   confidentialite: {
     title: 'Confidentialité',
     description:
-      "Politique de confidentialité de L'Homme & l'Environnement : données collectées, mesure d'audience sans cookies, durées de conservation et vos droits.",
+      "Politique de confidentialité de L'Homme & l'Environnement : données collectées, mesure d'audience, durées de conservation et vos droits.",
     hero: {
       titleStrong: 'Vos données,',
-      titleLight: 'en toute transparence.',
+      titleLight: 'en toute transparence',
       lead: 'Ce que nous collectons, pourquoi, combien de temps, et comment exercer vos droits. Nous collectons le moins de données possible.',
       updated: 'Mise à jour : {date}',
     },
@@ -1394,12 +1504,19 @@ const fr = {
       },
     },
     audience: {
-      title: "Mesure d'audience sans cookies",
-      text: "Pour savoir quelles pages sont utiles, nous mesurons la fréquentation du site avec un outil qui ne dépose aucun cookie et ne vous suit pas d'un site à l'autre. Nous ne consultons que des statistiques globales : pages vues, sites de provenance, type d'appareil. Outil retenu : ",
+      title: "Mesure d'audience",
+      // Phrase coupée autour du nom de l'outil (ANALYTICS_TOOL).
+      text: 'Pour savoir quelles pages sont utiles, nous mesurons la fréquentation du site avec ',
+      textAfter:
+        ", uniquement si vous l'acceptez dans le bandeau cookies. Nous ne consultons que des statistiques globales : pages vues, sites de provenance, type d'appareil. Les signaux Google et la personnalisation publicitaire sont désactivés : ces données ne servent pas à la publicité.",
+      cookies:
+        "Après votre accord, deux cookies sont déposés : _ga, qui distingue les visiteurs par un identifiant aléatoire, et _ga_<identifiant>, qui garde l'état de la visite. Ils expirent au bout de 13 mois.",
+      transfer:
+        "Google peut traiter ces données aux États-Unis. Ce transfert est encadré par le Data Privacy Framework, le cadre de protection des données entre l'Union européenne et les États-Unis, auquel Google adhère.",
       note: {
-        title: 'Pas de bandeau cookies sur ce site',
-        text: "Comme aucun cookie de mesure ou de publicité n'est déposé, aucun consentement n'est nécessaire. ",
-        toConfirm: "[à confirmer selon l'outil retenu]",
+        title: "Vous pouvez changer d'avis",
+        text: "Sans votre accord, Google Analytics n'est pas chargé et aucun cookie de mesure n'est déposé. Pour donner ou retirer votre accord, utilisez «\u00a0Gérer les cookies\u00a0» en bas de chaque page : en cas de retrait, les cookies _ga sont effacés.",
+        manage: 'Gérer les cookies',
       },
     },
     retention: {
@@ -1412,7 +1529,7 @@ const fr = {
       newsletterValue: "Jusqu'à votre désinscription",
       donations: 'Informations liées aux dons',
       audience: "Statistiques d'audience",
-      audienceValue: 'Globales et anonymes',
+      audienceValue: '13 mois pour les cookies, 14 mois pour les statistiques dans Google Analytics',
     },
     rights: {
       title: 'Vos droits',
@@ -1444,7 +1561,7 @@ const fr = {
       "Forêts, lacs de cratère, filières et villages : les sites de L'Homme & l'Environnement à Madagascar et au Burkina Faso, en photos.",
     hero: {
       titleStrong: 'Le terrain,',
-      titleLight: 'en images.',
+      titleLight: 'en images',
       // TODO ONG : liste des photographes à fournir.
       lead: "Forêts, lacs de cratère, filières et villages : nos sites à Madagascar et au Burkina Faso, vus par ceux qui les arpentent. La plupart de ces photos sont signées Olivier Behra, fondateur de l'ONG ; merci aussi aux photographes qui nous confient leurs images. [Liste des photographes à fournir]",
     },
@@ -1485,7 +1602,7 @@ const fr = {
       "Rapports annuels, comptes, études scientifiques et présentations de sites de L'Homme & l'Environnement, à lire en ligne ou à télécharger en PDF.",
     hero: {
       titleStrong: 'Nos rapports,',
-      titleLight: 'en toute transparence.',
+      titleLight: 'en toute transparence',
       lead: "Rapports d'activité, comptes, études scientifiques et présentations de nos sites : les documents qui rendent compte de notre action à Madagascar et au Burkina Faso, en libre téléchargement.",
     },
     /** Libellés des types de document (src/data/rapports.ts) : pastille d'un document… */
@@ -1574,7 +1691,7 @@ const fr = {
     },
   },
   /**
-   * Page « Contact » (maquettes Contact / ContactMobile). Envoi du formulaire : api/contact.ts.
+   * Page « Contact » (maquettes Contact / ContactMobile). Envoi du formulaire : public/api/contact.php.
    * Sujets de la liste : clés de CONTACT_SUBJECTS (src/lib/contact.ts).
    */
   contact: {
@@ -1583,7 +1700,7 @@ const fr = {
       "Une question sur nos programmes, un don, un stage ou un partenariat ? Écrivez à L'Homme & l'Environnement : nous orienterons votre message vers la bonne personne de l'équipe.",
     hero: {
       titleStrong: 'Écrivez-nous,',
-      titleLight: 'on vous répond.',
+      titleLight: 'on vous répond',
       lead: "Une question sur nos programmes, un don, un stage ou un partenariat ? Laissez-nous un message, nous l'orienterons vers la bonne personne de l'équipe.",
     },
     sectionLabel: 'Formulaire et coordonnées',
@@ -1643,10 +1760,8 @@ const fr = {
       socialText: 'Suivez la vie de nos sites, au fil des saisons.',
     },
     todo: {
-      toConfirm: '[à confirmer]',
       address: '[adresse à fournir]',
       missing: '[à fournir]',
-      accounts: '[comptes à confirmer]',
     },
     faqNote: {
       title: "Pour un stage ou un don, consultez d'abord nos questions fréquentes",
@@ -1683,20 +1798,20 @@ const fr = {
       "Don, adhésion, stage, séjour à Vohimana, achat solidaire ou simple partage : toutes les façons d'agir avec L'Homme & l'Environnement à Madagascar et au Burkina Faso.",
     hero: {
       titleStrong: 'Chacun peut agir,',
-      titleLight: 'à sa mesure.',
+      titleLight: 'à sa mesure',
       lead: 'Un don, une adhésion, quelques semaines sur le terrain ou un simple partage : chaque geste aide les communautés de Madagascar et du Burkina Faso à protéger la forêt dont elles vivent.',
       allWays: "Voir toutes les façons d'agir",
       imageAlt: 'Un guide présente la forêt à un groupe de visiteurs',
     },
     ways: {
       titleStrong: 'Six façons',
-      titleLight: "d'agir.",
+      titleLight: "d'agir",
       lead: "Choisissez l'engagement qui vous ressemble, et combinez-les si vous le souhaitez.",
       /** Dans l'ordre de la maquette ; destinations dans ParticuliersPage. */
       cards: [
         {
           title: 'Faire un don',
-          text: "Ponctuel ou mensuel, votre don finance directement nos programmes de terrain. Il ouvre droit à une réduction d'impôt de 66 % de son montant [à confirmer].",
+          text: "Ponctuel ou mensuel, votre don finance directement nos programmes de terrain. Il ouvre droit à une réduction d'impôt de 66 % de son montant.",
           link: 'Faire un don',
         },
         {
@@ -1728,7 +1843,7 @@ const fr = {
     },
     impact: {
       titleStrong: 'Ce que votre engagement',
-      titleLight: 'change.',
+      titleLight: 'change',
       items: [
         {
           title: 'Des forêts qui repoussent',
@@ -1756,7 +1871,7 @@ const fr = {
         {
           question: 'Mon don est-il déductible des impôts ?',
           answer:
-            'Oui : en tant que particulier imposable en France, vous pouvez déduire 66 % du montant de votre don de votre impôt sur le revenu, dans la limite prévue par la loi [à confirmer]. Un reçu fiscal vous est envoyé pour chaque don.',
+            'Oui : en tant que particulier imposable en France, vous pouvez déduire 66 % du montant de votre don de votre impôt sur le revenu, dans la limite de 20 % de votre revenu imposable. Un reçu fiscal vous est envoyé pour chaque don.',
         },
         {
           question: 'Quelle différence entre un don et une adhésion ?',
@@ -1782,18 +1897,31 @@ const fr = {
     },
     cta: {
       titleStrong: 'Chaque geste',
-      titleLight: 'compte pour le vivant.',
+      titleLight: 'compte pour le vivant',
       text: 'Soutenez nos programmes par un don, ou venez les découvrir sur le terrain avec nos équipes.',
       field: 'Venir sur le terrain',
     },
   },
   /** Page 404 (src/pages/404.astro et en/404.astro). */
+  /** Bandeau cookies de la mesure d'audience (CookieConsent). */
+  consent: {
+    title: "Mesure d'audience",
+    // Espaces insécables dans les guillemets : « Gérer les cookies » ne se coupe pas.
+    text: "Avec votre accord, nous utilisons Google Analytics pour mesurer la fréquentation du site, sans cookie publicitaire. Vous pouvez changer d'avis à tout moment avec «\u00a0Gérer les cookies\u00a0», en bas de page. ",
+    privacyLink: 'Politique de confidentialité',
+    refuse: 'Refuser',
+    accept: 'Accepter',
+    close: 'Fermer et refuser',
+    currentGranted: 'Votre choix actuel : accepté.',
+    currentDenied: 'Votre choix actuel : refusé.',
+  },
+
   notFound: {
     title: 'Page introuvable',
     description: "Cette page n'existe pas ou a changé d'adresse.",
     eyebrow: 'Erreur 404',
     titleStrong: 'Cette page',
-    titleLight: 'est introuvable.',
+    titleLight: 'est introuvable',
     text: "Le lien est peut-être ancien, ou l'adresse contient une faute de frappe. Repartez de l'accueil ou de l'une des pages ci-dessous.",
     home: "Retour à l'accueil",
     linksTitle: 'Pages utiles',
@@ -1810,7 +1938,7 @@ const fr = {
     description: 'Le site rencontre un problème temporaire.',
     eyebrow: 'Erreur serveur',
     titleStrong: 'Le site rencontre',
-    titleLight: 'un problème.',
+    titleLight: 'un problème',
     text: "Ce n'est pas de votre fait : notre serveur ne répond pas correctement pour le moment. Réessayez dans quelques minutes.",
     retry: 'Réessayer',
     home: "Retour à l'accueil",
