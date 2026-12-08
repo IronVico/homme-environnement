@@ -1257,6 +1257,8 @@ const fr = {
     },
     recent: {
       label: 'Derniers dons',
+      /** Bandeau sans dons à afficher : chiffres clés de l'accueil (src/content/chiffres-accueil.json). */
+      factsLabel: "L'Homme & l'Environnement en chiffres",
       /** {amount} : montant, {name} : prénom, {city} : ville. */
       text: 'Un don de {amount} de la part de {name}, de {city}. Merci !',
     },
