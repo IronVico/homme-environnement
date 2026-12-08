@@ -4,10 +4,14 @@ Le backoffice permet de modifier les **fiches des sites** et les **projets** du 
 
 ## 1. Se connecter
 
-1. Ouvrez l'adresse du backoffice : **https://homme-environnement.vercel.app/admin/** (elle changera quand le site passera chez OVH ; vous serez prévenus).
+1. Ouvrez l'adresse du backoffice : **https://www.homme-environnement.org/admin/** (gardez-la dans vos favoris : aucun lien du site n'y mène).
 2. Cliquez sur **Se connecter avec GitHub**.
 3. Une petite fenêtre s'ouvre : connectez-vous avec le **compte GitHub de l'ONG** (identifiant et mot de passe remis par Victor, avec la double authentification). La première fois, GitHub demande d'autoriser l'application : cliquez sur **Authorize**.
 4. La fenêtre se ferme et la liste des contenus s'affiche.
+
+Avant la toute première connexion, ce compte doit avoir **accepté l'invitation** au dépôt du site : GitHub l'envoie par e-mail (« invited you to collaborate on IronVico/homme-environnement »), ou elle s'accepte sur https://github.com/IronVico/homme-environnement/invitations. Sans elle, vous pouvez lire les contenus mais l'enregistrement échoue.
+
+Si la fenêtre affiche « La connexion a échoué », fermez-la et réessayez. Si le message rouge « L'identifiant client ou le secret de l'application OAuth n'est pas configuré » apparaît sous le bouton, la connexion n'est pas réglée côté serveur : prévenez Victor.
 
 Le backoffice ne doit pas être partagé : une seule personne s'y connecte, avec ce compte. Gardez le mot de passe et les codes de secours en lieu sûr.
 
@@ -41,7 +45,7 @@ Quelques règles pour que le site reste lisible et accessible :
 
 ## 5. Délai de mise en ligne
 
-- La modification est en ligne **2 à 5 minutes** après l'enregistrement, le temps que le site soit reconstruit.
+- La modification est en ligne **5 à 10 minutes** après l'enregistrement, le temps que le site soit reconstruit et envoyé chez l'hébergeur.
 - Si elle n'apparaît pas, rechargez la page (sur ordinateur, Ctrl + Maj + R ; sur Mac, Cmd + Maj + R).
 - Toujours rien après 15 minutes : une donnée bloque sans doute la construction du site (champ obligatoire vide, adresse web mal écrite). Le site en ligne reste celui d'avant, rien n'est cassé. Prévenez Victor en indiquant la fiche modifiée.
 
