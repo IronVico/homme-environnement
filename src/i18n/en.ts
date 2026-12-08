@@ -858,8 +858,12 @@ const en: Dictionary = {
     },
   },
 
-  // TODO traduction : page « Faire un don » encore en français (copie de fr.ts).
-  don: structuredClone(fr.don),
+  // TODO traduction : page « Faire un don » encore en français (copie de fr.ts), sauf le bandeau
+  // des chiffres au-dessus du formulaire, dont les textes viennent de chiffres-accueil.json.
+  don: {
+    ...structuredClone(fr.don),
+    recent: { ...fr.don.recent, factsLabel: "L'Homme & l'Environnement in figures" },
+  },
 
   // TODO traduction : page « Mentions légales » encore en français (copie de fr.ts).
   mentionsLegales: structuredClone(fr.mentionsLegales),
