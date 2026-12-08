@@ -1,8 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "SITE_ENV=preview npm run build",
   "git": {
     "deploymentEnabled": {
-      "claude/**": false
+      "main": false
     }
   }
 }

@@ -30,11 +30,8 @@ const alternates = (Object.keys(languages) as Lang[]).map((code) => ({
   href: new URL(localeUrl(code, path), Astro.site),
 }));
 // Image de partage générée au build pour chaque page (src/lib/og.ts), celle de l'accueil en repli.
-// Fichiers de partage servis par le site réellement en ligne : sur Vercel, son domaine de production
-// (le domaine final sert encore l'ancien site, ses URL y répondraient 404) ; ailleurs, dont le build
-// de l'Action OVH, `site` (le domaine final, servi par OVH après la bascule).
-const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
-const mediaOrigin = vercelHost ? `https://${vercelHost}` : Astro.site;
+// Fichiers de partage servis depuis `site`, le domaine final.
+const mediaOrigin = Astro.site;
 const og = await ogImageFor(lang, Astro.url.pathname);
 const ogUrl = new URL(og.src, mediaOrigin);
 // Accueil : vidéo de partage (courbes de niveau animées, 8 s en boucle), lue par Discord, Telegram,

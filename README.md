@@ -51,11 +51,13 @@ Upload order: new `_astro/` files first, then pages and other files (deleting ob
 
 From your own machine (with lftp installed): `npm run build`, then `OVH_FTP_HOST=… OVH_FTP_USER=… OVH_FTP_PASSWORD=… OVH_FTP_DIR=… ovh/deploy.sh`.
 
-PHP: the contact script runs on PHP 7.4 (the hosting's current version, for the WordPress) to 8.x. Move the hosting to PHP 8.x (`.ovhconfig` file) once the WordPress is removed.
+PHP: the site runs on PHP 8.3, set by [`public/.ovhconfig`](public/.ovhconfig), uploaded to the root of the site's folder (`site-astro/`). OVH reads this file for each multisite folder, so the former WordPress in `www/` keeps its own version until it is removed.
 
 ## Build environment
 
-`SITE_ENV` at build time: `production` (set by the deployment Action) leaves out the `/lab/` showcase and the fake donations; `preview` (`SITE_ENV=preview npm run build`) builds a staging site with the fake latest donations, like `npm run dev`. While the site is still on Vercel, `VERCEL_ENV=production` also leaves out the lab.
+`SITE_ENV` at build time: `production` (set by the deployment Action) leaves out the `/lab/` showcase and the fake donations; `preview` (`SITE_ENV=preview npm run build`) builds a staging site with the fake latest donations and the lab, like `npm run dev`, and without Google Analytics.
+
+**Staging on Vercel:** every branch except `main` gets a Vercel preview, built with `SITE_ENV=preview` ([`vercel.json`](vercel.json)); `main` is not built there, production is OVH. Previews do not run PHP (contact form, back-office sign-in) and ignore `.htaccess` (redirects): test those on the live site after merging. Preview links require a Vercel login; to show one to the NGO, create a share link from the deployment in Vercel.
 
 ## Audience measurement
 

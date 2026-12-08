@@ -8,5 +8,9 @@
  */
 export const GA_MEASUREMENT_ID: string = 'G-HJWCDLGMMB';
 
-/** Identifiant valide, ou `null` : rien n'est affiché ni chargé. */
-export const GA_ID: string | null = /^G-[A-Z0-9]+$/.test(GA_MEASUREMENT_ID) ? GA_MEASUREMENT_ID : null;
+/** Build de recette (préprod Vercel, `SITE_ENV=preview`) : pas de mesure, pour ne pas fausser les chiffres. */
+const SITE_ENV = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env?.SITE_ENV;
+
+/** Identifiant valide hors recette, ou `null` : rien n'est affiché ni chargé. */
+export const GA_ID: string | null =
+  SITE_ENV !== 'preview' && /^G-[A-Z0-9]+$/.test(GA_MEASUREMENT_ID) ? GA_MEASUREMENT_ID : null;

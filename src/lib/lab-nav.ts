@@ -2,10 +2,9 @@
  * Pages du lab (/lab/…), dans l'ordre de la navigation de gauche. Chaque page a son contenu
  * dans src/components/lab/ (voir src/pages/lab/[page].astro).
  */
-// Lab absent du build de production : celui de l'Action OVH (SITE_ENV=production) et, tant que le
-// site est encore sur Vercel, son déploiement de production. Local et recette seulement.
+// Lab absent du build de production, celui de l'Action OVH (SITE_ENV=production). Local et recette seulement.
 const env = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env ?? {};
-export const LAB_ENABLED = env.SITE_ENV !== 'production' && env.VERCEL_ENV !== 'production';
+export const LAB_ENABLED = env.SITE_ENV !== 'production';
 
 export interface LabPage {
   slug: string;

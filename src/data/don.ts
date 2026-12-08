@@ -114,7 +114,7 @@ const DEMO_DONATIONS: RecentDonation[] = [
 
 /**
  * Build de recette : variable d'environnement SITE_ENV=preview au moment du build
- * (`SITE_ENV=preview npm run build`). Remplace VERCEL_ENV depuis le passage chez OVH.
+ * (`SITE_ENV=preview npm run build`).
  */
 const SITE_ENV = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env?.SITE_ENV;
 

@@ -32,7 +32,7 @@ function collectNoindex() {
 
 /**
  * Backoffice (public/admin/index.html) : le serveur de dev ne sert pas l'index d'un dossier de
- * public/, /admin/ y répondrait 404. En build, Vercel et Apache le servent d'eux-mêmes.
+ * public/, /admin/ y répondrait 404. En build, Apache le sert de lui-même.
  * @returns {import('astro').AstroIntegration}
  */
 function adminIndexInDev() {
