@@ -24,6 +24,6 @@ const story = projects.find((project) => project.data.story?.note)?.data.story?.
 
 <LabExample id="lab-note-slot" title="Contenu en slot" text="Texte avec pastille ou lien passé en slot. Page Confidentialité.">
   <InfoNote icon={ShieldCheck} title={note.title}>
-    {note.text}<TodoPill>{note.toConfirm}</TodoPill>
+    {note.text} <TodoPill>{dict.confidentialite.toConfirm}</TodoPill>
   </InfoNote>
 </LabExample>

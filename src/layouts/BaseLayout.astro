@@ -2,6 +2,8 @@
 import Intro from '../components/Intro.astro';
 import { getLang, languages, localeUrl, pathWithoutLocale, t, type Lang } from '../i18n';
 import { ogImageFor } from '../lib/og';
+import CookieConsent from '../components/CookieConsent.astro';
+import { GA_ID } from '../data/mesure-audience';
 import { homeStructuredData } from '../lib/structured-data';
 import '../styles/global.css';
 
@@ -117,6 +119,8 @@ const structuredData =
   <body>
     <Intro />
     <a class="skip-link" href="#contenu">{dict.meta.skipLink}</a>
+    {/* Bandeau cookies de Google Analytics 4 : ni bandeau ni script tant que l'identifiant est vide. */}
+    {GA_ID && <CookieConsent />}
     <div class="site">
       <slot />
     </div>
@@ -130,13 +134,5 @@ const structuredData =
       initReveal();
       initTooltips();
     </script>
-    {
-      /*
-        Mesure d'audience : emplacement réservé, aucun outil chargé pour l'instant (Vercel Web
-        Analytics ne fonctionne que sur Vercel). Solution sans cookies à choisir avec Victor et l'ONG,
-        par exemple Umami ou GoatCounter : ajouter ici leur balise <script> (attribut `defer`), puis
-        renseigner ANALYTICS_TOOL dans src/data/confidentialite.ts (page Confidentialité). Voir README.
-      */
-    }
   </body>
 </html>

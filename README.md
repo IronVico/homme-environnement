@@ -59,7 +59,7 @@ PHP: the contact script runs on PHP 7.4 (the hosting's current version, for the 
 
 ## Audience measurement
 
-No tool connected for now (Vercel Web Analytics only works on Vercel). Reserved slot at the end of `<body>` in [`BaseLayout.astro`](src/layouts/BaseLayout.astro). A **cookie-free** tool is to be chosen (Umami or GoatCounter, for instance): add its `<script defer>` tag there and fill in `ANALYTICS_TOOL` in [`src/data/confidentialite.ts`](src/data/confidentialite.ts) (shown on the Privacy page).
+**Google Analytics 4**, loaded only after the visitor accepts it in the cookie banner ([`CookieConsent.astro`](src/components/CookieConsent.astro), logic in [`src/scripts/consent.ts`](src/scripts/consent.ts)). The measurement ID lives in [`src/data/mesure-audience.ts`](src/data/mesure-audience.ts); empty, neither the banner nor any Google script is rendered. Consent Mode v2 with only `analytics_storage` granted, Google signals and ad personalisation off, cookies limited to 13 months. Choice kept in `localStorage` (13 months if accepted, 6 if refused); "Manage cookies" in the footer reopens the banner. The Privacy page text is in `src/i18n` (`confidentialite.audience`).
 
 ## Project structure
 
