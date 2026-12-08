@@ -26,6 +26,8 @@ const VISUELS = [
   { id: 'banniere-basalte', width: 1128, height: 191 },
   { id: 'banniere-mosaique', width: 1128, height: 191 },
   { id: 'banniere-1993', width: 1128, height: 191 },
+  { id: 'banniere-30ans', width: 1128, height: 191 },
+  { id: 'banniere-ensemble', width: 1128, height: 191 },
   { id: 'logo-blanc', width: 400, height: 400 },
   { id: 'logo-basalte', width: 400, height: 400 },
   { id: 'logo-sauge', width: 400, height: 400 },

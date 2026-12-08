@@ -72,14 +72,19 @@
   #banniere-mosaique .titre { font-size: 32px; }
   #banniere-mosaique .sur-titre { font-size: 16px; }
 
-  /* --- D. Typographique « depuis 1993 » --------------------------------------------------------- */
-  #banniere-1993 { background: var(--vert-clair); }
-  #banniere-1993 .topo { position: absolute; right: -250px; top: -230px; width: 760px; -webkit-mask-image: linear-gradient(to right, transparent 25%, #000 60%); mask-image: linear-gradient(to right, transparent 25%, #000 60%); }
-  #banniere-1993 .texte { position: absolute; left: 340px; right: 200px; top: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
-  #banniere-1993 .annee { display: flex; align-items: baseline; gap: 14px; line-height: 1; letter-spacing: var(--ls-stat); }
-  #banniere-1993 .annee span { font-size: 46px; font-weight: 300; }
-  #banniere-1993 .annee b { font-size: 96px; font-weight: 800; }
-  #banniere-1993 .filet { width: 72px; height: 6px; border-radius: 3px; background: var(--sauge); margin-top: 6px; }
+  /* --- D. Typographique, sur vert clair (basalte 7,3:1), trois textes ---------------------------- */
+  .typo { background: var(--vert-clair); }
+  .typo .topo { position: absolute; right: -250px; top: -230px; width: 760px; -webkit-mask-image: linear-gradient(to right, transparent 25%, #000 60%); mask-image: linear-gradient(to right, transparent 25%, #000 60%); }
+  .typo .texte { position: absolute; left: 340px; right: 200px; top: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; }
+  .typo .annee { display: flex; align-items: baseline; gap: 14px; line-height: 1; letter-spacing: var(--ls-stat); }
+  .typo .annee span { font-size: 46px; font-weight: 300; }
+  .typo .annee b { font-size: 96px; font-weight: 800; }
+  .typo .filet { width: 72px; height: 6px; border-radius: 3px; background: var(--sauge); margin-top: 6px; }
+  .typo .ligne { font-size: 22px; font-weight: 400; margin-top: 2px; }
+  #banniere-30ans .annee b { font-size: 92px; }
+  #banniere-ensemble .texte { gap: 12px; }
+  #banniere-ensemble .titre { font-size: 38px; }
+  #banniere-ensemble .titre b { font-weight: 800; }
 
   /* --- Logos ------------------------------------------------------------------------------------ */
   /* L'astérisque tient dans le cercle inscrit (LinkedIn arrondit parfois le logo) : 52 % de la hauteur. */
@@ -147,11 +152,29 @@
   <figure><img class="photo" src="../../../src/assets/photos/pays-burkina-elephants.jpg" alt="" style="object-position: 75% 50%"></figure>
 </div>
 
-<div class="visuel banniere" id="banniere-1993">
+<div class="visuel banniere typo" id="banniere-1993">
   <img class="topo" src="topo.svg" alt="">
   <div class="texte">
     <p class="sur-titre">Madagascar · Burkina Faso</p>
     <p class="annee"><span>depuis</span><b>1993</b></p>
+    <div class="filet"></div>
+  </div>
+</div>
+
+<div class="visuel banniere typo" id="banniere-30ans">
+  <img class="topo" src="topo.svg" alt="">
+  <div class="texte">
+    <p class="sur-titre">Madagascar · Burkina Faso</p>
+    <p class="annee"><span>+ de</span><b>30</b><span>ans</span></p>
+    <p class="ligne">sur le terrain, avec les communautés</p>
+  </div>
+</div>
+
+<div class="visuel banniere typo" id="banniere-ensemble">
+  <img class="topo" src="topo.svg" alt="">
+  <div class="texte">
+    <p class="sur-titre">Depuis 1993</p>
+    <p class="titre"><b>La nature et l'humain,</b><span>ensemble</span></p>
     <div class="filet"></div>
   </div>
 </div>
