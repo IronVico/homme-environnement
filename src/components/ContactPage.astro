@@ -16,7 +16,7 @@ import MapPin from '@lucide/astro/icons/map-pin';
 import Share2 from '@lucide/astro/icons/share-2';
 import { CONTACT_SOCIALS, MADAGASCAR_OFFICE } from '../data/contact';
 import { PUBLISHER } from '../data/mentions-legales';
-import { CONTACT_EMAIL, donatePath, pagePath, SOCIAL_URLS } from '../data/navigation';
+import { CONTACT_EMAIL, donatePath, pagePath } from '../data/navigation';
 import { getLang, localeUrl, t } from '../i18n';
 import { CONTACT_FORM_ANCHOR } from '../lib/contact';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -128,11 +128,12 @@ const moreCards = [
               <p class="way__text way__text--sm">
                 {page.ways.socialText}
               </p>
+              {CONTACT_SOCIALS.length > 0 && (
               <ul class="socials" role="list">
                 {
                   CONTACT_SOCIALS.map((social) => (
                     <li>
-                      <a class="socials__pill" href={SOCIAL_URLS[social.id]} rel="noopener">
+                      <a class="socials__pill" href={social.url} rel="noopener">
                         {/* Tracés des anciennes icônes Lucide de marque (ISC), comme dans le footer. */}
                         {social.id === 'facebook' && (
                           <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
@@ -159,6 +160,7 @@ const moreCards = [
                   ))
                 }
               </ul>
+              )}
             </div>
           </div>
 
