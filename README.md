@@ -212,6 +212,10 @@ Settings:
 | `CMS_ALLOWED_ORIGINS`      | Optional: other origins allowed to receive the token, comma-separated |
 
 - The Perso plan has no environment variables: copy [`ovh/cms-auth-config.example.php`](ovh/cms-auth-config.example.php) as `cms-auth-config.php` at the **root of the FTP space**, outside the published folder (ignored by Git). An environment variable, if any, takes precedence.
+  The script looks two levels above itself: with the site in `site-astro/`, that is `site-astro/api/cms-auth.php` → the FTP root, next to `site-astro/` (and to `contact-config.php`). Upload it by hand, e.g. `sftp <login>@ftp.clusterXXX.hosting.ovh.net`, then `put cms-auth-config.php` in the root folder; delete your local copy afterwards. The deployment never touches it.
+- Until the file is there, `/admin` shows "the OAuth client ID or secret is not configured" (`MISCONFIGURED_CLIENT`). Check: `curl -sI 'https://www.homme-environnement.org/api/cms-auth.php?provider=github'` must answer `302` to `github.com/login/oauth/authorize` with the right `client_id`, `redirect_uri=https://www.homme-environnement.org/api/cms-auth.php` and `scope=public_repo`.
+- **Rotating the secret**: GitHub → Settings → Developer settings → OAuth Apps → the back office app → *Generate a new client secret*, update `cms-auth-config.php` on the server, then delete the old secret in GitHub.
+- **Who can publish**: the NGO's GitHub account must be a collaborator of the repository with **Write** access (Settings → Collaborators), invitation accepted. Signing in works without it, publishing does not.
 
 Local check: `npm run dev`, then `http://localhost:4321/admin/` loads the CMS and its collections; signing in needs the deployed script. Sveltia's "Work with Local Repository" (Chrome/Edge) edits a local clone without signing in.
 
