@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visuels LinkedIn — comparaison des propositions</title>
+<!--
+  Page de comparaison : chaque bannière dans une maquette de page entreprise LinkedIn (desktop
+  et mobile), avec le logo choisi par-dessus. Les maquettes reprennent les proportions de LinkedIn
+  (décembre 2026) sans en copier l'interface : bandeau de 804 px sur desktop, logo de 128 px qui
+  chevauche le bas à gauche ; sur mobile, bandeau recadré sur les côtés (hauteur 110 px pour 375 px).
+  Les PNG sont dans png/, régénérés par render.mjs.
+-->
+<style>
+  @font-face {
+    font-family: 'Rubik';
+    src: url('../../../public/fonts/Rubik-VariableFont_wght.woff2') format('woff2');
+    font-weight: 300 900;
+  }
+  :root {
+    --basalte: #434840; --sauge: #97a785; --ardoise: #697581; --vert-clair: #e0e5da; --bordure: #d9ded3;
+    /* Gris neutres des maquettes (interface type réseau social), hors charte : ils ne sont que le décor. */
+    --gris-fond: #f3f2ef; --gris-texte: #5e5e5e;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Rubik', system-ui, sans-serif; color: var(--basalte); background: var(--gris-fond); line-height: 1.5; }
+  main { max-width: 1280px; margin: 0 auto; padding: 40px 24px 80px; }
+  h1 { font-size: 40px; line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 12px; overflow-wrap: anywhere; }
+  h2 { font-size: 28px; margin: 56px 0 8px; letter-spacing: -0.01em; }
+  h3 { font-size: 21px; margin: 0 0 4px; }
+  p { margin: 0 0 12px; max-width: 72ch; }
+  a { color: var(--basalte); }
+  :focus-visible { outline: 3px solid var(--basalte); outline-offset: 2px; }
+  .chapo { font-size: 19px; }
+
+  /* Choix du logo posé sur les maquettes */
+  .choix { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 24px 0 8px; position: sticky; top: 0; z-index: 5; background: var(--gris-fond); padding: 12px 0; }
+  .choix span { font-weight: 500; margin-right: 4px; }
+  .choix button { font: inherit; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 14px 6px 6px; border-radius: 999px; border: 1px solid var(--basalte); background: #fff; color: var(--basalte); cursor: pointer; }
+  .choix button img { width: 32px; height: 32px; border-radius: 50%; }
+  .choix button[aria-pressed='true'] { background: var(--basalte); color: #fff; }
+  .choix button:hover { border-width: 2px; padding: 5px 13px 5px 5px; }
+
+  /* Une proposition : desktop + mobile côte à côte, mobile dessous sous 1240 px */
+  .proposition { background: #fff; border: 1px solid var(--bordure); border-radius: 20px; padding: 24px; margin-top: 24px; }
+  .proposition .entete { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; align-items: baseline; margin-bottom: 16px; }
+  .proposition .entete p { margin: 0; }
+  .liens { font-size: 15px; display: flex; flex-wrap: wrap; gap: 4px 16px; }
+  .maquettes { display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; }
+  .legende { font-size: 13px; color: var(--ardoise); margin: 8px 0 0; letter-spacing: 0.04em; text-transform: uppercase; font-weight: 500; }
+
+  /* Maquette desktop */
+  .desktop { width: 804px; max-width: 100%; }
+  .page { background: #fff; border-radius: 10px; box-shadow: 0 0 0 1px rgba(0,0,0,.08), 0 2px 6px rgba(0,0,0,.06); overflow: hidden; font-family: system-ui, -apple-system, sans-serif; }
+  .page .bandeau { position: relative; aspect-ratio: 1128 / 191; }
+  .page .bandeau img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  /* 128 px pour un bandeau de 804 px, à l'échelle quand la maquette rétrécit. */
+  .page .logo-page { position: absolute; left: 3%; top: 100%; transform: translateY(-50%); width: 15.92%; aspect-ratio: 1; border: 4px solid #fff; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.06); }
+  .page .logo-page img { width: 100%; height: 100%; display: block; }
+  .page .infos { padding: calc(min(64px, 8vw) + 12px) 24px 20px; }
+  .page .nom { font-size: 24px; font-weight: 600; color: #191919; margin: 0; }
+  .page .accroche { font-size: 15px; color: #191919; margin: 2px 0 4px; }
+  .page .meta { font-size: 14px; color: var(--gris-texte); margin: 0 0 12px; }
+  .page .actions { display: flex; gap: 8px; }
+  .page .actions i { font-style: normal; font-size: 15px; font-weight: 600; border-radius: 999px; padding: 6px 16px; border: 1px solid #0a66c2; color: #0a66c2; }
+  .page .actions i:first-child { background: #0a66c2; color: #fff; }
+
+  /* Maquette mobile */
+  .mobile { width: 375px; max-width: 100%; }
+  .telephone { width: 375px; max-width: 100%; border-radius: 32px; border: 10px solid #1d1d1d; background: #fff; overflow: hidden; font-family: system-ui, -apple-system, sans-serif; }
+  .telephone .barre { height: 44px; background: #fff; border-bottom: 1px solid #eee; }
+  .telephone .bandeau { position: relative; height: 110px; }
+  .telephone .bandeau img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; display: block; }
+  .telephone .logo-page { position: absolute; left: 16px; top: 100%; transform: translateY(-50%); width: 76px; height: 76px; border: 3px solid #fff; background: #fff; }
+  .telephone .logo-page img { width: 100%; height: 100%; display: block; }
+  .telephone .infos { padding: 48px 16px 20px; }
+  .telephone .nom { font-size: 20px; font-weight: 600; color: #191919; margin: 0; }
+  .telephone .accroche { font-size: 14px; color: #191919; margin: 2px 0 4px; }
+  .telephone .meta { font-size: 13px; color: var(--gris-texte); margin: 0; }
+
+  /* Logos */
+  .logos { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px; margin-top: 24px; }
+  .logo-carte { background: #fff; border: 1px solid var(--bordure); border-radius: 20px; padding: 20px; }
+  .logo-carte > img { width: 100%; height: auto; display: block; border: 1px solid var(--bordure); }
+  .petits { display: flex; align-items: center; gap: 16px; margin: 16px 0 12px; }
+  .petits img { border-radius: 50%; border: 1px solid var(--bordure); }
+  .petits .carre { border-radius: 4px; }
+  .post { display: flex; gap: 8px; align-items: center; font-family: system-ui, -apple-system, sans-serif; font-size: 14px; background: var(--gris-fond); border-radius: 8px; padding: 8px; }
+  .post img { width: 48px; height: 48px; border-radius: 50%; flex: none; }
+  .post b { display: block; color: #191919; }
+  .post small { color: var(--gris-texte); }
+
+  /* Partage */
+  .partages { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 24px; }
+  .publication { width: 552px; max-width: 100%; background: #fff; border-radius: 10px; box-shadow: 0 0 0 1px rgba(0,0,0,.08); font-family: system-ui, -apple-system, sans-serif; overflow: hidden; }
+  .publication .tete { padding: 12px 16px 0; }
+  .publication .texte-post { padding: 8px 16px 12px; font-size: 14px; color: #191919; margin: 0; }
+  .publication > img { width: 100%; display: block; }
+  .publication .lien { padding: 8px 16px 12px; background: #eef3f8; font-size: 14px; color: #191919; }
+  .publication .lien small { display: block; color: var(--gris-texte); }
+
+  .zones { width: 100%; max-width: 1128px; height: auto; display: block; margin-top: 8px; }
+  .reco { background: var(--basalte); color: #fff; border-radius: 20px; padding: 24px 28px; margin-top: 56px; }
+  .reco h2 { margin-top: 0; }
+  .reco a { color: #fff; }
+  ul { padding-left: 20px; max-width: 80ch; }
+  @media (max-width: 400px) { h1 { font-size: 32px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Visuels LinkedIn : propositions</h1>
+  <p class="chapo">Quatre bannières, trois logos et deux images de partage pour la page LinkedIn de L'Homme &amp; l'Environnement, dans la charte du nouveau site : Rubik seule, basalte, sauge, vert clair, photos de terrain du dépôt.</p>
+  <p>Chaque bannière est montrée dans une maquette de page entreprise, sur desktop et sur mobile, avec le logo choisi ci-dessous par-dessus. Les maquettes imitent les proportions de LinkedIn, pas son interface exacte.</p>
+
+  <div class="choix" role="group" aria-label="Logo posé sur les maquettes">
+    <span aria-hidden="true">Logo :</span>
+    <button type="button" data-logo="logo-blanc" aria-pressed="false"><img src="png/logo-blanc.png" alt="">Sauge sur blanc</button>
+    <button type="button" data-logo="logo-basalte" aria-pressed="true"><img src="png/logo-basalte.png" alt="">Sauge sur basalte</button>
+    <button type="button" data-logo="logo-sauge" aria-pressed="false"><img src="png/logo-sauge.png" alt="">Blanc sur sauge</button>
+  </div>
+
+  <section aria-labelledby="titre-bannieres">
+    <h2 id="titre-bannieres">Bannières (1128 × 191)</h2>
+    <p>Rien d'important sous le logo : le coin bas-gauche (300 × 120 px) sur desktop, et sur mobile, où la bannière est recadrée sur les côtés, la bande x 239 → 420 sous y = 110. Le message tient donc entre x 420 et 889. Le lien « Repères » montre ces zones sur chaque bannière (rouge : logo desktop, orange : logo mobile, pointillés : partie gardée sur mobile).</p>
+
+    <template id="modele">
+      <article class="proposition">
+        <div class="entete">
+          <div><h3></h3><p class="description"></p></div>
+          <p class="liens"><a class="png1">PNG 1128 × 191</a><a class="png2">PNG ×2 (2256 × 382)</a><a class="zones-lien">Repères</a></p>
+        </div>
+        <div class="maquettes">
+          <figure class="desktop" style="margin:0">
+            <div class="page">
+              <div class="bandeau"><img class="bandeau-img" alt=""><div class="logo-page"><img class="logo-img" alt=""></div></div>
+              <div class="infos">
+                <p class="nom">L'Homme &amp; l'Environnement</p>
+                <p class="accroche">Préserver la biodiversité en soutenant le développement des populations locales, depuis 1993.</p>
+                <p class="meta">Organisation à but non lucratif · Madagascar et Burkina Faso</p>
+                <div class="actions" aria-hidden="true"><i>Suivre</i><i>Voir le site web</i></div>
+              </div>
+            </div>
+            <figcaption class="legende">Desktop</figcaption>
+          </figure>
+          <figure class="mobile" style="margin:0">
+            <div class="telephone">
+              <div class="barre"></div>
+              <div class="bandeau"><img class="bandeau-img" alt=""><div class="logo-page"><img class="logo-img" alt=""></div></div>
+              <div class="infos">
+                <p class="nom">L'Homme &amp; l'Environnement</p>
+                <p class="accroche">Préserver la biodiversité en soutenant le développement des populations locales, depuis 1993.</p>
+                <p class="meta">Organisation à but non lucratif</p>
+              </div>
+            </div>
+            <figcaption class="legende">Mobile (recadré sur les côtés)</figcaption>
+          </figure>
+        </div>
+      </article>
+    </template>
+    <div id="bannieres"></div>
+  </section>
+
+  <section aria-labelledby="titre-logos">
+    <h2 id="titre-logos">Logos (400 × 400)</h2>
+    <p>L'astérisque seul : le nom, illisible sous 100 px, est déjà écrit à côté du logo partout sur LinkedIn. Il tient dans le cercle inscrit, pour les endroits où LinkedIn arrondit le logo. Aperçus à 96, 48 et 32 px.</p>
+    <div class="logos" id="logos"></div>
+  </section>
+
+  <section aria-labelledby="titre-partage">
+    <h2 id="titre-partage">Images de partage (1200 × 627, facultatif)</h2>
+    <p>Sur le modèle des images Open Graph du site : logo, titre en deux temps, courbes de niveau. La variante photo garde le dégradé du site, à 85 % sous tout le texte.</p>
+    <div class="partages">
+      <figure class="publication" style="margin:0">
+        <div class="tete"><div class="post" style="background:none;padding:0"><img src="png/logo-basalte.png" alt=""><div><b>L'Homme &amp; l'Environnement</b><small>2 340 abonnés · 1 j</small></div></div></div>
+        <p class="texte-post">Notre nouveau site est en ligne : projets, sites, chiffres et façons d'agir, à Madagascar et au Burkina Faso.</p>
+        <img src="png/partage-topo.png" alt="Logo de L'Homme & l'Environnement et titre « Les solutions se trouvent au sein du vivant », courbes de niveau sauge à droite.">
+        <div class="lien">Les solutions se trouvent au sein du vivant<small>homme-environnement.org</small></div>
+        <figcaption class="legende" style="padding:0 16px 12px">A. Courbes de niveau · <a href="png/partage-topo.png">PNG</a> · <a href="png/partage-topo@2x.png">×2</a></figcaption>
+      </figure>
+      <figure class="publication" style="margin:0">
+        <div class="tete"><div class="post" style="background:none;padding:0"><img src="png/logo-basalte.png" alt=""><div><b>L'Homme &amp; l'Environnement</b><small>2 340 abonnés · 1 j</small></div></div></div>
+        <p class="texte-post">Notre nouveau site est en ligne : projets, sites, chiffres et façons d'agir, à Madagascar et au Burkina Faso.</p>
+        <img src="png/partage-photo.png" alt="Vue aérienne d'une forêt de Madagascar sous un voile sombre, astérisque et nom de l'ONG, titre « Les solutions se trouvent au sein du vivant ».">
+        <div class="lien">Les solutions se trouvent au sein du vivant<small>homme-environnement.org</small></div>
+        <figcaption class="legende" style="padding:0 16px 12px">B. Photo et voile · <a href="png/partage-photo.png">PNG</a> · <a href="png/partage-photo@2x.png">×2</a></figcaption>
+      </figure>
+    </div>
+    <p style="margin-top:12px; font-size:15px">Le nombre d'abonnés et le texte de la publication sont fictifs, pour la maquette.</p>
+  </section>
+
+  <section class="reco" aria-labelledby="titre-reco">
+    <h2 id="titre-reco">Recommandation</h2>
+    <p>Bannière C « Mosaïque » avec le logo sauge sur basalte : elle montre d'un coup les deux pays, les gens et les espèces, son message reste lisible au centre sur mobile, et le logo sombre se détache sur la photo qu'il recouvre.</p>
+  </section>
+</main>
+
+<script>
+  const BANNIERES = [
+    { id: 'banniere-voile', titre: 'A. Photo plein cadre et voile', description: "Les falaises d'Ambalakalanoro sous le voile du site (62 %) ; accroche du hero de l'accueil. Texte blanc ≥ 4,6:1 même sur un blanc pur.", alt: "Falaises d'Ambalakalanoro sous un voile sombre. Madagascar · Burkina Faso. Les solutions se trouvent au sein du vivant." },
+    { id: 'banniere-basalte', titre: 'B. Aplat basalte et photo en arche', description: "Fond basalte, propithèque de Coquerel dans l'arche du site, astérisque en filigrane sous le logo. Blanc sur basalte 9,4:1, sur-titre vert clair 7,3:1.", alt: "Aplat basalte. ONG depuis 1993. Préserver la biodiversité avec les communautés locales. Propithèque dans un arbre, à droite." },
+    { id: 'banniere-mosaique', titre: 'C. Mosaïque de terrain', description: "Artisane de Vohimana, grenouille arlequin de Fohisokina, éléphants du Burkina Faso ; message sur un panneau vert clair (basalte 7,3:1). Les deux pays, les gens et les espèces.", alt: "Trois photos de terrain autour d'un panneau vert clair : Madagascar · Burkina Faso. Les solutions se trouvent au sein du vivant." },
+    { id: 'banniere-1993', titre: 'D. Typographique « depuis 1993 »', description: "Vert clair, chiffre clé en très grand, courbes de niveau des images de partage. Aucune photo : la plus sobre, lisible même toute petite.", alt: "Fond vert clair et courbes de niveau. Madagascar · Burkina Faso. Depuis 1993." },
+  ];
+  const LOGOS = [
+    { id: 'logo-blanc', titre: 'Sauge sur blanc', texte: "Le plus proche de l'ancien logo et de l'en-tête du site. Sauge sur blanc : 2,6:1, discret en petit." },
+    { id: 'logo-basalte', titre: 'Sauge sur basalte', texte: 'Le plus lisible en petit (3,6:1) ; se détache des bannières claires comme des photos.' },
+    { id: 'logo-sauge', titre: 'Blanc sur sauge', texte: "Le plus « marque » ; blanc sur sauge 2,6:1, l'astérisque reste net mais le rond se fond dans les fonds verts." },
+    { id: 'logo-complet', titre: 'Pour comparer : logo complet', texte: "Astérisque et nom : le nom devient illisible à 48 px. Déconseillé." },
+  ];
+
+  const modele = document.getElementById('modele');
+  const conteneur = document.getElementById('bannieres');
+  for (const b of BANNIERES) {
+    const n = modele.content.cloneNode(true);
+    n.querySelector('h3').textContent = b.titre;
+    n.querySelector('.description').textContent = b.description;
+    n.querySelector('.png1').href = `png/${b.id}.png`;
+    n.querySelector('.png2').href = `png/${b.id}@2x.png`;
+    n.querySelector('.zones-lien').href = `png/${b.id}-zones.png`;
+    n.querySelectorAll('.bandeau-img').forEach((img, i) => { img.src = `png/${b.id}@2x.png`; img.alt = i === 0 ? b.alt : ''; });
+    conteneur.append(n);
+  }
+
+  const logos = document.getElementById('logos');
+  for (const l of LOGOS) {
+    const carte = document.createElement('article');
+    carte.className = 'logo-carte';
+    carte.innerHTML = `<h3></h3><img src="png/${l.id}@2x.png" width="400" height="400" alt="">
+      <div class="petits"><img src="png/${l.id}@2x.png" width="96" height="96" alt=""><img src="png/${l.id}@2x.png" width="48" height="48" alt=""><img src="png/${l.id}@2x.png" width="32" height="32" alt=""><img class="carre" src="png/${l.id}@2x.png" width="48" height="48" alt=""></div>
+      <div class="post"><img src="png/${l.id}@2x.png" alt=""><div><b>L'Homme &amp; l'Environnement</b><small>Publication · 48 px</small></div></div>
+      <p style="margin-top:12px"></p><p class="liens"><a href="png/${l.id}.png">PNG 400 × 400</a><a href="png/${l.id}@2x.png">×2 (800 × 800)</a></p>`;
+    carte.querySelector('h3').textContent = l.titre;
+    carte.querySelector('p').textContent = l.texte;
+    logos.append(carte);
+  }
+
+  const boutons = document.querySelectorAll('.choix button');
+  function choisir(id) {
+    boutons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.logo === id)));
+    document.querySelectorAll('.logo-img').forEach((img) => { img.src = `png/${id}@2x.png`; });
+  }
+  boutons.forEach((b) => b.addEventListener('click', () => choisir(b.dataset.logo)));
+  choisir('logo-basalte');
+</script>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Visuels LinkedIn — sources</title>
+<!--
+  Source des visuels LinkedIn de L'Homme & l'Environnement.
+  Une composition par identifiant : visuels.html?v=banniere-voile, ?v=logo-basalte…
+  Sans paramètre, la page les montre toutes. ?zones ajoute les repères de LinkedIn sur les bannières
+  (logo en bas à gauche, recadrage mobile). Rendu en PNG : node docs/visuels/linkedin/render.mjs.
+
+  Ces images ne changent pas avec le thème : les couleurs de la charte sont donc posées en direct
+  (variables de tokens.css), sur des fonds fixes.
+-->
+<link rel="stylesheet" href="../../../src/styles/tokens.css">
+<style>
+  /* tokens.css charge Rubik depuis /fonts/ (racine du site) : ici, chemin relatif vers public/. */
+  @font-face {
+    font-family: 'Rubik';
+    src: url('../../../public/fonts/Rubik-VariableFont_wght.woff2') format('woff2');
+    font-weight: 300 900;
+    font-style: normal;
+  }
+
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: var(--font-sans); color: var(--basalte); background: #e9ebe6; padding: 24px; display: grid; gap: 24px; justify-items: start; }
+  body.solo { padding: 0; background: none; }
+  body.solo .visuel:not(.actif) { display: none !important; } /* passe devant les display des #id */
+  .visuel { position: relative; overflow: hidden; background: var(--blanc); }
+  .photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .iso { display: block; }
+
+  /* Formats LinkedIn */
+  .banniere { width: 1128px; height: 191px; }
+  .logo { width: 400px; height: 400px; display: grid; place-items: center; }
+  .partage { width: 1200px; height: 627px; }
+
+  /* Repères ?zones, en px de la bannière : logo sur desktop (300 × 120 en bas à gauche), logo sur
+     mobile (x 239 → 420, sous y = 110) et partie gardée sur mobile (x 239 → 889, pointillés). */
+  .zones .banniere::before { content: ''; position: absolute; inset: 0; z-index: 10;
+    background: linear-gradient(rgba(255, 0, 80, 0.35), rgba(255, 0, 80, 0.35)) 0 100% / 300px 120px no-repeat,
+      linear-gradient(rgba(255, 140, 0, 0.4), rgba(255, 140, 0, 0.4)) 239px 100% / 181px 81px no-repeat; }
+  .zones .banniere::after { content: ''; position: absolute; top: 0; bottom: 0; left: 239px; width: 650px; outline: 2px dashed #ff0050; z-index: 10; }
+
+  /* Sur-titre et titre en deux temps, comme le hero du site (gras puis léger). */
+  .sur-titre { font-size: 17px; font-weight: 500; letter-spacing: var(--ls-eyebrow); text-transform: uppercase; }
+  .titre { letter-spacing: var(--ls-h2); line-height: 1.05; }
+  .titre b { font-weight: 700; display: block; }
+  .titre span { font-weight: 300; display: block; text-wrap: balance; }
+
+  /* --- A. Photo plein cadre + voile ------------------------------------------------------------ */
+  /* Voile du site (62 %) sur toute la bannière : texte blanc ≥ 4,5:1 même sur un blanc pur. */
+  #banniere-voile .voile { position: absolute; inset: 0; background: var(--voile); }
+  #banniere-voile .photo { object-position: 50% 62%; }
+  #banniere-voile .texte { position: absolute; left: 420px; right: 258px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 12px; color: var(--blanc); }
+  #banniere-voile .titre { font-size: 36px; }
+
+  /* --- B. Aplat basalte + photo en arche -------------------------------------------------------- */
+  /* Fond basalte fixe : texte blanc (9,4:1). */
+  #banniere-basalte { background: var(--basalte); color: var(--blanc); }
+  #banniere-basalte .arche { position: absolute; right: 0; top: 0; bottom: 0; width: 280px; border-top-left-radius: var(--radius-arch); overflow: hidden; }
+  #banniere-basalte .arche img { object-position: 50% 30%; }
+  #banniere-basalte .filigrane { position: absolute; left: -28px; top: -42px; width: 190px; fill: var(--sauge); opacity: 0.22; }
+  #banniere-basalte .texte { position: absolute; left: 420px; width: 410px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+  #banniere-basalte .sur-titre { color: var(--vert-clair); } /* vert clair sur basalte : 7,3:1 (la sauge, 3,6:1, ne suffit pas à 17px) */
+  #banniere-basalte .titre { font-size: 30px; }
+
+  /* --- C. Mosaïque de terrain ------------------------------------------------------------------- */
+  #banniere-mosaique { display: grid; grid-template-columns: 190px 190px 1fr 240px; gap: 6px; background: var(--blanc); }
+  #banniere-mosaique figure { position: relative; overflow: hidden; margin: 0; }
+  #banniere-mosaique .panneau { background: var(--vert-clair); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 12px; padding: 0 24px; }
+  #banniere-mosaique .titre { font-size: 32px; }
+  #banniere-mosaique .sur-titre { font-size: 16px; }
+
+  /* --- D. Typographique « depuis 1993 » --------------------------------------------------------- */
+  #banniere-1993 { background: var(--vert-clair); }
+  #banniere-1993 .topo { position: absolute; right: -250px; top: -230px; width: 760px; -webkit-mask-image: linear-gradient(to right, transparent 25%, #000 60%); mask-image: linear-gradient(to right, transparent 25%, #000 60%); }
+  #banniere-1993 .texte { position: absolute; left: 340px; right: 200px; top: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+  #banniere-1993 .annee { display: flex; align-items: baseline; gap: 14px; line-height: 1; letter-spacing: var(--ls-stat); }
+  #banniere-1993 .annee span { font-size: 46px; font-weight: 300; }
+  #banniere-1993 .annee b { font-size: 96px; font-weight: 800; }
+  #banniere-1993 .filet { width: 72px; height: 6px; border-radius: 3px; background: var(--sauge); margin-top: 6px; }
+
+  /* --- Logos ------------------------------------------------------------------------------------ */
+  /* L'astérisque tient dans le cercle inscrit (LinkedIn arrondit parfois le logo) : 52 % de la hauteur. */
+  .logo .iso { height: 52%; }
+  #logo-blanc { background: var(--blanc); fill: var(--sauge); }
+  #logo-basalte { background: var(--basalte); fill: var(--sauge); }
+  #logo-sauge { background: var(--sauge); fill: var(--blanc); }
+  /* Logo complet (astérisque + nom) : pour comparer, illisible en petit. */
+  #logo-complet { background: var(--blanc); }
+  #logo-complet img { width: 340px; }
+
+  /* --- Images de partage ------------------------------------------------------------------------ */
+  #partage-topo .topo { position: absolute; left: 500px; top: -30px; width: 1000px; -webkit-mask-image: linear-gradient(to right, transparent 24%, #000 40%); mask-image: linear-gradient(to right, transparent 24%, #000 40%); }
+  #partage-topo .texte { position: absolute; left: 72px; top: 0; bottom: 0; width: 640px; display: flex; flex-direction: column; justify-content: center; gap: 40px; }
+  #partage-topo .marque { width: 286px; }
+  #partage-topo .titre { font-size: 64px; line-height: 1.02; letter-spacing: var(--ls-display); }
+  #partage-topo .titre b { font-weight: 800; }
+  #partage-topo .pied { display: flex; flex-direction: column; gap: 28px; }
+  #partage-topo .filet { width: 72px; height: 6px; border-radius: 3px; background: var(--sauge); }
+  #partage-topo .url { font-size: 22px; font-weight: 500; }
+
+  #partage-photo .photo { object-position: 50% 40%; }
+  /* Dégradé du site, poussé à 85 % sous tout le bloc de texte (gauche), puis estompé à droite. */
+  #partage-photo .voile { position: absolute; inset: 0; background: linear-gradient(to right, rgba(35, 31, 32, 0.85) 0%, rgba(35, 31, 32, 0.85) 58%, rgba(35, 31, 32, 0.2) 100%); }
+  #partage-photo .texte { position: absolute; left: 72px; top: 0; bottom: 0; width: 620px; display: flex; flex-direction: column; justify-content: center; gap: 36px; color: var(--blanc); }
+  #partage-photo .marque { display: flex; align-items: center; gap: 16px; font-size: 22px; font-weight: 500; }
+  #partage-photo .marque .iso { height: 56px; fill: var(--sauge); }
+  #partage-photo .titre { font-size: 64px; line-height: 1.02; letter-spacing: var(--ls-display); }
+  #partage-photo .titre b { font-weight: 800; }
+  #partage-photo .url { font-size: 22px; font-weight: 500; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <!-- Isotype de src/assets/logos/isotype-sauge.svg ; couleur donnée par fill. -->
+  <defs><path id="iso" d="M75.76,80.91c2.78,4.16-3.13,7.34-8.87,12.96-14.37,14.08-26.6,36.68-14.11,42.15,10.73,4.7,16.83-4.62,20.66-11.41,6.38-11.3,8.03-28.93,12.58-29.07,4.55-.14,4.61,14.81,10.29,26.42,4.63,9.46,12.05,16.15,19.14,10.71,7.09-5.45,5.89-13.11,2.22-20.09-6.15-11.68-23.04-20.87-22.78-30.37.27-9.5,18.17-12.88,24.05-18.05,5.88-5.17,5.99-9.53,4.39-12.88s-5.39-6.84-14.54-.78c-4.18,2.77-14,14.67-18.41,12.44-4.41-2.24.86-10.68-.21-18.22-1.07-7.54-6.69-9.5-10.83-8.52-4.15.98-10.03,5.31-7.62,12.15s8.43,13.63,5.22,16.62c-4.85,4.53-10.15-5.73-24.23-6.24-10.04-.36-14.61,14.58,3.24,18.68,13.59,3.12,17.31-.26,19.83,3.52Z"/></defs>
+</svg>
+
+<!-- Bannières 1128 × 191 -->
+<div class="visuel banniere" id="banniere-voile">
+  <img class="photo" src="../../../src/assets/photos/hero-falaises-ambalakalanoro.jpg" alt="">
+  <div class="voile"></div>
+  <div class="texte">
+    <p class="sur-titre">Madagascar · Burkina Faso</p>
+    <p class="titre"><b>Les solutions</b><span>se trouvent au sein du vivant</span></p>
+  </div>
+</div>
+
+<div class="visuel banniere" id="banniere-basalte">
+  <svg class="iso filigrane" viewBox="34 20 98 126"><use href="#iso"/></svg>
+  <div class="texte">
+    <p class="sur-titre">ONG depuis 1993</p>
+    <p class="titre"><b>Préserver la biodiversité</b><span>avec les communautés locales</span></p>
+  </div>
+  <div class="arche"><img class="photo" src="../../../src/assets/photos/site-ambalakalanoro.jpg" alt=""></div>
+</div>
+
+<div class="visuel banniere" id="banniere-mosaique">
+  <figure><img class="photo" src="../../../src/assets/photos/hero-artisane-vohimana.jpg" alt="" style="object-position: 40% 50%"></figure>
+  <figure><img class="photo" src="../../../src/assets/photos/site-fohisokina.jpg" alt="" style="object-position: 52% 50%"></figure>
+  <div class="panneau">
+    <p class="sur-titre">Madagascar · Burkina Faso</p>
+    <p class="titre"><b>Les solutions</b><span>se trouvent au sein du vivant</span></p>
+  </div>
+  <figure><img class="photo" src="../../../src/assets/photos/pays-burkina-elephants.jpg" alt="" style="object-position: 75% 50%"></figure>
+</div>
+
+<div class="visuel banniere" id="banniere-1993">
+  <img class="topo" src="topo.svg" alt="">
+  <div class="texte">
+    <p class="sur-titre">Madagascar · Burkina Faso</p>
+    <p class="annee"><span>depuis</span><b>1993</b></p>
+    <div class="filet"></div>
+  </div>
+</div>
+
+<!-- Logos 400 × 400 -->
+<div class="visuel logo" id="logo-blanc"><svg class="iso" viewBox="34 20 98 126"><use href="#iso"/></svg></div>
+<div class="visuel logo" id="logo-basalte"><svg class="iso" viewBox="34 20 98 126"><use href="#iso"/></svg></div>
+<div class="visuel logo" id="logo-sauge"><svg class="iso" viewBox="34 20 98 126"><use href="#iso"/></svg></div>
+<div class="visuel logo" id="logo-complet"><img src="../../../src/assets/logos/logo-couleur.svg" alt=""></div>
+
+<!-- Images de partage 1200 × 627 -->
+<div class="visuel partage" id="partage-topo">
+  <img class="topo" src="topo.svg" alt="">
+  <div class="texte">
+    <img class="marque" src="../../../src/assets/logos/logo-couleur.svg" alt="" style="margin-left: -32px; width: 320px; margin-block: -20px;">
+    <p class="titre"><b>Les solutions</b><span>se trouvent au sein du vivant</span></p>
+    <div class="pied"><div class="filet"></div><p class="url">homme-environnement.org</p></div>
+  </div>
+</div>
+
+<div class="visuel partage" id="partage-photo">
+  <img class="photo" src="../../../src/assets/photos/pays-madagascar.jpg" alt="">
+  <div class="voile"></div>
+  <div class="texte">
+    <p class="marque"><svg class="iso" viewBox="34 20 98 126"><use href="#iso"/></svg>L'Homme &amp; l'Environnement</p>
+    <p class="titre"><b>Les solutions</b><span>se trouvent au sein du vivant</span></p>
+    <p class="url">homme-environnement.org</p>
+  </div>
+</div>
+
+<script>
+  const params = new URLSearchParams(location.search);
+  const v = params.get('v');
+  if (v) {
+    document.body.classList.add('solo');
+    document.getElementById(v)?.classList.add('actif');
+  }
+  if (params.has('zones')) document.body.classList.add('zones');
+</script>
+</body>
+</html>
