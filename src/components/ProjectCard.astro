@@ -8,29 +8,39 @@
  * ni flèche ni survol.
  */
 import ArrowRight from '@lucide/astro/icons/arrow-right';
-import Droplet from '@lucide/astro/icons/droplet';
+import Binoculars from '@lucide/astro/icons/binoculars';
 import Droplets from '@lucide/astro/icons/droplets';
 import FlaskConical from '@lucide/astro/icons/flask-conical';
 import Flower from '@lucide/astro/icons/flower';
 import GraduationCap from '@lucide/astro/icons/graduation-cap';
+import Hexagon from '@lucide/astro/icons/hexagon';
 import MapPin from '@lucide/astro/icons/map-pin';
+import Nut from '@lucide/astro/icons/nut';
+import Scissors from '@lucide/astro/icons/scissors';
 import Shield from '@lucide/astro/icons/shield';
 import Sprout from '@lucide/astro/icons/sprout';
 import Tent from '@lucide/astro/icons/tent';
 import Trees from '@lucide/astro/icons/trees';
+import Users from '@lucide/astro/icons/users';
+import Waypoints from '@lucide/astro/icons/waypoints';
 import type { PROJECT_ICONS } from '../data/projets';
 import { getLang } from '../i18n';
 
 const ICONS = {
   shield: Shield,
-  flask: FlaskConical,
-  tent: Tent,
+  users: Users,
+  binoculars: Binoculars,
   sprout: Sprout,
-  trees: Trees,
-  'graduation-cap': GraduationCap,
-  flower: Flower,
+  waypoints: Waypoints,
   droplets: Droplets,
-  droplet: Droplet,
+  flower: Flower,
+  nut: Nut,
+  hexagon: Hexagon,
+  trees: Trees,
+  scissors: Scissors,
+  tent: Tent,
+  flask: FlaskConical,
+  'graduation-cap': GraduationCap,
 } satisfies Record<(typeof PROJECT_ICONS)[number], unknown>;
 
 interface Props {

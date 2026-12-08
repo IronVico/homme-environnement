@@ -1,16 +1,17 @@
 ---
 /**
- * Page pays (Madagascar, Burkina Faso), commune aux deux langues (/sites/<pays> et
- * /en/sites/<pays>) : hero, bande de chiffres, carte des sites, projets du pays et
- * bandeau de don. Textes dans src/i18n (clé du pays), sites et projets dans les
+ * Page pays de Madagascar, commune aux deux langues (/sites/madagascar et
+ * /en/sites/madagascar) : hero, bande de chiffres, carte des sites, projets du pays et
+ * bandeau de don. Textes dans src/i18n (clé `madagascar`), sites et projets dans les
  * collections (src/content), chiffres dans src/data/chiffres.ts.
+ * La page Burkina Faso a son propre gabarit (BurkinaPage).
  */
-import { getCollection } from 'astro:content';
-import { BURKINA, MADAGASCAR } from '../data/chiffres';
-import { donatePath, fieldPath, pagePath, projectPath } from '../data/navigation';
+import { MADAGASCAR } from '../data/chiffres';
+import { donatePath, fieldPath, projectPath } from '../data/navigation';
 import type { COUNTRIES } from '../data/projets';
 import { getLang, localeUrl, t } from '../i18n';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { getProjects, getSites, projectPlaces } from '../lib/content';
 import { getExplorerSites } from '../lib/explorer-sites';
 import Breadcrumb from './Breadcrumb.astro';
 import Button from './Button.astro';
@@ -24,50 +25,38 @@ import SectionHeading from './SectionHeading.astro';
 import SitesExplorer from './SitesExplorer.astro';
 import StatsBand from './StatsBand.astro';
 
-import heroBurkina from '../assets/photos/pays-burkina-elephants.jpg';
 import heroMadagascar from '../assets/photos/pays-madagascar.jpg';
-import ctaKollo from '../assets/photos/engager-donner.jpg';
 import ctaSouimanga from '../assets/photos/pilier-biodiversite-souimanga.jpg';
 
 interface Props {
-  country: (typeof COUNTRIES)[number];
+  country: Extract<(typeof COUNTRIES)[number], 'madagascar'>;
 }
 
 const { country } = Astro.props;
 const lang = getLang(Astro.currentLocale);
 const dict = t(lang);
-const page = country === 'madagascar' ? dict.madagascar : dict.burkina;
+const page = dict.madagascar;
 
 const withCount = (text: string, count: number) => text.replace('{count}', String(count));
 
 const sites = await getExplorerSites(lang, [], country);
 
 // Projets menés dans le pays ; leurs cartes citent tous leurs sites, de tous les pays.
-const allSites = await getCollection('sites');
+const allSites = await getSites(lang);
 const siteNames = new Map(allSites.map((site) => [site.id, site.data.name]));
-const projects = (await getCollection('projets', ({ data }) => data.countries.includes(country))).sort(
-  (a, b) => a.data.order - b.data.order,
-);
+const projects = await getProjects(lang, ({ data }) => data.countries.includes(country));
 
-// Chiffres de la bande sauge (src/data/chiffres.ts) ; une valeur absente s'affiche « [à fournir] ».
-const missing = dict.site.missing;
-const statValues =
-  country === 'madagascar'
-    ? ([
-        { value: MADAGASCAR.hectares, prefix: '≈', illustration: 'sites' },
-        {
-          value: MADAGASCAR.beneficiaries,
-          prefix: '≈',
-          illustration: 'share',
-          ratio: MADAGASCAR.beneficiaries / MADAGASCAR.inhabitants,
-        },
-        { value: MADAGASCAR.threatenedSpecies, illustration: 'families' },
-      ] as const)
-    : ([
-        { value: BURKINA.hectares ?? missing, illustration: 'sites' },
-        { value: BURKINA.families ?? missing, illustration: 'water' },
-        { value: BURKINA.pupils ?? missing, illustration: 'families' },
-      ] as const);
+// Chiffres de la bande sauge (src/data/chiffres.ts).
+const statValues = [
+  { value: MADAGASCAR.hectares, prefix: '≈', illustration: 'sites' },
+  {
+    value: MADAGASCAR.beneficiaries,
+    prefix: '≈',
+    illustration: 'share',
+    ratio: MADAGASCAR.beneficiaries / MADAGASCAR.inhabitants,
+  },
+  { value: MADAGASCAR.threatenedSpecies, illustration: 'families' },
+] as const;
 
 const stats = statValues.map((stat, i) => {
   const text = page.stats[i]!;
@@ -76,17 +65,8 @@ const stats = statValues.map((stat, i) => {
   return { ...stat, unit, text: text.text, illustrationLabel: text.illustrationLabel };
 });
 
-const heroText = 'text' in page.hero ? page.hero.text : undefined;
-const secondary =
-  'field' in page.cta
-    ? { label: page.cta.field, href: fieldPath(lang) }
-    : { label: page.cta.projects, href: pagePath(lang, 'projets') };
-
-const PHOTOS = {
-  madagascar: { hero: heroMadagascar, heroPosition: '50% 55%', cta: ctaSouimanga },
-  'burkina-faso': { hero: heroBurkina, heroPosition: '50% 60%', cta: ctaKollo },
-};
-const photos = PHOTOS[country];
+const secondary = { label: page.cta.field, href: fieldPath(lang) };
+const photos = { hero: heroMadagascar, heroPosition: '50% 55%', cta: ctaSouimanga };
 
 const breadcrumb = [
   { label: dict.ui.breadcrumbHome, href: localeUrl(lang) },
@@ -98,13 +78,11 @@ const breadcrumb = [
   <Header current="sites" />
   <Breadcrumb items={breadcrumb} current={page.title} />
 
-  {/* TODO traduction : sur /en/, le contenu de la page est encore en français. */}
-  <main id="contenu" lang={lang === 'en' ? 'fr' : undefined}>
+  <main id="contenu">
     <PageHero
       titleStrong={page.hero.titleStrong}
       titleLight={page.hero.titleLight}
       lead={page.hero.lead}
-      text={heroText}
       image={photos.hero}
       imageAlt={page.hero.imageAlt}
       imagePosition={photos.heroPosition}
@@ -135,14 +113,14 @@ const breadcrumb = [
         />
         <ProjectGrid>
           {
-            projects.map(({ id, data }) => (
+            projects.map((project) => (
               <ProjectCard
-                icon={data.icon}
-                title={data.title}
-                text={data.summary}
-                sites={[...data.sites.map((ref) => siteNames.get(ref.id) ?? ref.id), ...data.otherSites]}
+                icon={project.data.icon}
+                title={project.data.title}
+                text={project.data.summary}
+                sites={projectPlaces(project, siteNames)}
                 sitesLabel={dict.projectCard.sitesLabel}
-                href={projectPath(lang, id)}
+                href={projectPath(lang, project.id)}
                 linkLabel={dict.projectCard.link}
               />
             ))
@@ -161,7 +139,7 @@ const breadcrumb = [
       spaced
     >
       <div class="cta__buttons">
-        <Button href={donatePath(lang)} variant="don"><span lang={lang === 'en' ? 'en' : undefined}>{dict.ui.donate}</span></Button>
+        <Button href={donatePath(lang)} variant="don">{dict.ui.donate}</Button>
         <Button href={secondary.href} variant="on-dark">{secondary.label}</Button>
       </div>
     </PhotoBanner>

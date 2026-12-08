@@ -4,7 +4,7 @@
  * Textes dans src/i18n (clé `equipe`), membres dans src/data/equipe.ts.
  * Portraits : avatars aux initiales tant que l'ONG n'a pas fourni les vraies photos.
  */
-import { EXPERTS, FOUNDER, TEAM } from '../data/equipe';
+import { EXPERTS, FOUNDER, TEAM_FRANCE, TEAM_MADAGASCAR } from '../data/equipe';
 import { pagePath } from '../data/navigation';
 import { getLang, localeUrl, t } from '../i18n';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -39,6 +39,11 @@ const gallery = [
   { image: galleryFete },
 ].map((photo, i) => ({ ...photo, alt: page.gallery.photos[i]! }));
 
+const teams = [
+  { id: 'equipe-france-titre', heading: page.teamFrance, members: TEAM_FRANCE },
+  { id: 'equipe-madagascar-titre', heading: page.teamMadagascar, members: TEAM_MADAGASCAR },
+];
+
 const breadcrumb = [
   { label: dict.ui.breadcrumbHome, href: localeUrl(lang) },
   { label: dict.nav.main[0]!, href: pagePath(lang, 'ong') },
@@ -56,36 +61,38 @@ const breadcrumb = [
       lead={page.hero.lead}
       image={FOUNDER.photo}
       imagePosition={FOUNDER.photoPosition ?? '50% 20%'}
-      portrait={{ name: FOUNDER.name, role: FOUNDER.role, quote: FOUNDER.quote }}
+      portrait={{ name: FOUNDER.name, role: FOUNDER.role[lang], quote: FOUNDER.quote[lang] }}
     />
 
-    <section class="team-section" aria-labelledby="equipe-titre">
-      <div class="container stack">
-        <SectionHeading id="equipe-titre" strong={page.team.titleStrong} light={page.team.titleLight} lead={page.team.lead} />
-        <ul class="team">
-          {
-            TEAM.map((member) => (
-              <li class="card member" data-reveal>
-                <div class="member__photo-frame">
-                  <Portrait
-                    class="member__photo"
-                    name={member.name}
-                    photo={member.photo}
-                    position={member.photoPosition}
-                    widths={[240, 360, 480, 720]}
-                    sizes="(max-width: 800px) 50vw, (max-width: 1200px) 33vw, 250px"
-                  />
-                </div>
-                <div class="member__body">
-                  <h3 class="member__name">{member.name}</h3>
-                  <p class="member__role">{member.role}</p>
-                </div>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-    </section>
+    {
+      teams.map(({ id, heading, members }, i) => (
+        <section class:list={['team-section', { 'team-section--first': i === 0 }]} aria-labelledby={id}>
+          <div class="container stack">
+            <SectionHeading id={id} strong={heading.titleStrong} light={heading.titleLight} />
+            <ul class="team">
+              {members.map((member) => (
+                <li class="card member" data-reveal>
+                  <div class="member__photo-frame">
+                    <Portrait
+                      class="member__photo"
+                      name={member.name}
+                      photo={member.photo}
+                      position={member.photoPosition}
+                      widths={[240, 360, 480, 720]}
+                      sizes="(max-width: 800px) 50vw, (max-width: 1200px) 33vw, 250px"
+                    />
+                  </div>
+                  <div class="member__body">
+                    <h3 class="member__name">{member.name}</h3>
+                    <p class="member__role">{member.role[lang]}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ))
+    }
 
     <PhotoMarquee label={page.gallery.label} photos={gallery} />
 
@@ -111,9 +118,9 @@ const breadcrumb = [
                 />
                 <div class="expert__head">
                   <h3 class="expert__name">{expert.name}</h3>
-                  <span class="expert__domain">{expert.domain}</span>
+                  {expert.domain && <span class="expert__domain">{expert.domain[lang]}</span>}
                 </div>
-                <p class="expert__text">{expert.description}</p>
+                {expert.description && <p class="expert__text">{expert.description[lang]}</p>}
               </li>
             ))
           }
@@ -163,9 +170,13 @@ const breadcrumb = [
     box-shadow: var(--shadow-card);
   }
 
-  /* Le bureau et l'équipe : la galerie suit directement, sans espacement de section entre les deux. */
+  /* Les deux équipes, l'une sous l'autre ; la galerie suit directement, sans espacement de section. */
   .team-section {
-    padding-block: clamp(40px, 5vw, 64px) 40px;
+    padding-block: 24px 40px;
+  }
+
+  .team-section--first {
+    padding-top: clamp(40px, 5vw, 64px);
   }
 
   .team,

@@ -2,7 +2,8 @@
 /**
  * Fiche d'un site, commune aux deux langues, aux deux pays et à tous les sites
  * (/sites/<pays>/<site> et /en/sites/<pays>/<site>). Contenu du site dans
- * son fichier src/content/sites/<site>.md, chiffres dans src/data/chiffres.ts,
+ * son fichier src/content/sites/<site>.md (traduction anglaise dans src/content/sites-en),
+ * chiffres dans src/data/chiffres.ts,
  * textes du gabarit dans src/i18n (clé `site`, et `site.burkina` pour le Burkina Faso).
  * Le pays choisit la carte de localisation, le fil d'Ariane et la navigation entre sites.
  * Un champ absent du site s'affiche « [à fournir] » et la page n'est pas indexée.
@@ -29,11 +30,12 @@ import MapPin from '@lucide/astro/icons/map-pin';
 import PawPrint from '@lucide/astro/icons/paw-print';
 import Trees from '@lucide/astro/icons/trees';
 import Users from '@lucide/astro/icons/users';
-import { getCollection, type CollectionEntry } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
 import { SITE_FIGURES, type SiteFigures } from '../data/chiffres';
 import { donatePath, fieldPath, pagePath, projectPath, sitePath } from '../data/navigation';
 import { getLang, localeUrl, t } from '../i18n';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { getProjects, getSites, projectPlaces } from '../lib/content';
 import Breadcrumb from './Breadcrumb.astro';
 import BurkinaMap from './BurkinaMap.astro';
 import Button from './Button.astro';
@@ -54,9 +56,11 @@ interface Props {
   site: CollectionEntry<'sites'>;
 }
 
-const { site } = Astro.props;
-const { data } = site;
 const lang = getLang(Astro.currentLocale);
+// Sites dans la langue de la page (traduction anglaise fusionnée, voir src/lib/content.ts).
+const allSites = await getSites(lang);
+const site = allSites.find((entry) => entry.id === Astro.props.site.id)!;
+const { data } = site;
 const dict = t(lang);
 // Burkina Faso : ses textes propres remplacent ceux des fiches de Madagascar.
 const burkina = data.country === 'burkina-faso';
@@ -73,33 +77,38 @@ const fill = (text: string, values: Record<string, string>) =>
   text.replace(/\{(\w+)\}/g, (match, key: string) => values[key] ?? match);
 const withName = (text: string) => fill(text, { name: data.name, region: data.region });
 
-// Autres sites du pays : repères de la carte de localisation et lien « Site suivant ».
-const sites = (await getCollection('sites', ({ data: other }) => other.country === data.country)).sort(
-  (a, b) => a.data.order - b.data.order,
-);
+// Autres sites du pays qui ont une fiche : repères de la carte de localisation et lien « Site suivant ».
+const sites = allSites
+  .filter((other) => other.data.country === data.country && other.data.fiche)
+  .sort((a, b) => a.data.order - b.data.order);
 const index = sites.findIndex((other) => other.id === site.id);
 const otherSites = sites.filter((other) => other.id !== site.id);
 
-// Actions du site : une action reliée à un projet en prend l'icône, le titre et les sites ;
-// la phrase reste celle du site. Sans projet, l'action garde ses propres contenus.
-const siteNames = new Map((await getCollection('sites')).map((other) => [other.id, other.data.name]));
-const projects = new Map((await getCollection('projets')).map((project) => [project.id, project.data]));
+// Actions du site : une action reliée à un projet en prend l'icône, le titre et les lieux ;
+// la phrase reste celle du site (ce que le projet fait ici). Sans projet, l'action garde ses propres contenus.
+const siteNames = new Map(allSites.map((other) => [other.id, other.data.name]));
+const projects = new Map((await getProjects(lang)).map((project) => [project.id, project]));
 const actionCards = (data.actions ?? []).map((action) => {
   const project = action.project && projects.get(action.project.id);
+  if (action.project && !project) throw new Error(`Site ${site.id} : projet « ${action.project.id} » introuvable.`);
+  const icon = project?.data.icon ?? action.icon;
+  const title = project?.data.title ?? action.title;
+  if (!icon || !title) throw new Error(`Site ${site.id} : action sans projet, icône et titre obligatoires.`);
   return {
-    icon: project?.icon ?? action.icon,
-    title: project?.title ?? action.title,
+    icon,
+    title,
     text: action.text,
-    sites: project ? project.sites.map((ref) => siteNames.get(ref.id) ?? ref.id) : [data.name],
+    sites: project ? projectPlaces(project, siteNames) : [data.name],
     href: action.project && projectPath(lang, action.project.id),
   };
 });
-const next = sites[(index + 1) % sites.length]!;
-// Pays d'un seul site (Burkina Faso) : le lien suivant mène à l'autre pays.
-const nextLink =
-  next.id !== site.id
-    ? { label: fill(page.nav.next, { name: next.data.name }), href: sitePath(lang, next.id, data.country) }
-    : page.nav.other && { label: page.nav.other, href: pagePath(lang, 'madagascar') };
+// Site suivant : le suivant du pays ; après le dernier site de Madagascar, la page Burkina Faso.
+const next = sites[index + 1];
+const nextLink = next
+  ? { label: fill(page.nav.next, { name: next.data.name }), href: sitePath(lang, next.id, data.country) }
+  : burkina
+    ? page.nav.other && { label: page.nav.other, href: pagePath(lang, 'madagascar') }
+    : { label: fill(page.nav.next, { name: dict.burkina.title }), href: pagePath(lang, 'burkina') };
 
 // Fiche complète : tous les contenus propres au site sont fournis.
 const complete = Boolean(
@@ -112,7 +121,7 @@ const complete = Boolean(
     data.speciesLead &&
     data.actions?.length &&
     data.groups &&
-    data.partners?.length &&
+    data.partners !== undefined &&
     data.species.every((species) => species.status && species.text && species.photo && species.credit),
 );
 
@@ -135,6 +144,7 @@ const FIGURE_ICONS = {
   medicinalPlants: Leaf,
   lakes: Droplet,
   families: Droplet,
+  associations: UsersRound,
   pupils: GraduationCap,
 };
 type FigureKey = keyof typeof FIGURE_ICONS & keyof SiteFigures;
@@ -174,6 +184,22 @@ const speciesStatus = (status: (typeof data.species)[number]['status']) =>
   status && { label: page.species.status[status], threatened: ['CR', 'EN', 'VU'].includes(status) };
 
 const story = data.story ?? { ...page.storyMissing, paragraphs: [page.missing] };
+const speciesTitle = data.speciesTitle ?? { strong: page.species.titleStrong, light: page.species.titleLight };
+const actionsTitle = data.actionsTitle ?? { strong: page.actions.titleStrong, light: withName(page.actions.titleLight) };
+const peopleTitle = data.groups?.title ?? { strong: page.people.titleStrong, light: withName(page.people.titleLight) };
+// Fonds des sections : blanc et vert clair en alternance, selon les sections présentes.
+const sectionOrder = [
+  'story',
+  data.challenge && 'challenge',
+  'species',
+  'actions',
+  data.feature && 'feature',
+  'people',
+  data.parcel && 'parcel',
+].filter(Boolean);
+const tinted = (name: string) => sectionOrder.indexOf(name) % 2 === 1;
+// Pas de bloc partenaires quand l'ONG n'en a pas à annoncer (`partners: []`).
+const showPartners = data.partners === undefined || data.partners.length > 0;
 const cta = data.cta ?? { ...page.cta, titleStrong: withName(page.cta.titleStrong) };
 const madagascarMap = dict.madagascar.sites.map;
 const burkinaMap = dict.burkina.sites.map;
@@ -321,17 +347,40 @@ const breadcrumb = [
               <dt><span class="locator__fact-icon"><Trees size={20} /></span>{page.habitat}</dt>
               <dd>{data.habitat ?? page.missing}</dd>
             </div>
+            {
+              data.status && (
+                <div class="locator__fact">
+                  <dt><span class="locator__fact-icon"><ShieldCheck size={20} /></span>{page.status}</dt>
+                  <dd>{data.status}</dd>
+                </div>
+              )
+            }
           </dl>
         </div>
       </div>
     </section>
 
-    <section class="section section--tinted" aria-labelledby="especes-titre">
+    {
+      data.challenge && (
+        <section class:list={['section', { 'section--tinted': tinted('challenge') }]} aria-labelledby="enjeu-titre">
+          <div class="container text-section" data-reveal>
+            <p class="eyebrow">{data.challenge.eyebrow}</p>
+            <h2 id="enjeu-titre" class="title-h2">
+              <span class="title-h2__strong">{data.challenge.titleStrong}</span>{' '}
+              <span class="title-h2__light">{data.challenge.titleLight}</span>
+            </h2>
+            {data.challenge.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+          </div>
+        </section>
+      )
+    }
+
+    <section class:list={['section', { 'section--tinted': tinted('species') }]} aria-labelledby="especes-titre">
       <div class="container stack">
         <SectionHeading
           id="especes-titre"
-          strong={page.species.titleStrong}
-          light={page.species.titleLight}
+          strong={speciesTitle.strong}
+          light={speciesTitle.light}
           lead={data.speciesLead ?? page.missing}
         />
         <ul class="cards-grid">
@@ -339,6 +388,7 @@ const breadcrumb = [
             data.species.map((species) => (
               <SpeciesCard
                 name={species.name}
+                commonName={species.commonName}
                 status={speciesStatus(species.status)}
                 text={species.text ?? page.missing}
                 photo={species.photo}
@@ -352,12 +402,12 @@ const breadcrumb = [
       </div>
     </section>
 
-    <section id="actions" class="section" aria-labelledby="actions-titre">
+    <section id="actions" class:list={['section', { 'section--tinted': tinted('actions') }]} aria-labelledby="actions-titre">
       <div class="container stack">
         <SectionHeading
           id="actions-titre"
-          strong={page.actions.titleStrong}
-          light={page.actions.titleLight}
+          strong={actionsTitle.strong}
+          light={actionsTitle.light}
           lead={data.actionsLead ?? page.missing}
         />
         {
@@ -374,12 +424,30 @@ const breadcrumb = [
       </div>
     </section>
 
-    <section class="section section--tinted" aria-labelledby="acteurs-titre">
-      <div class="container two-cols two-cols--top">
+    {
+      data.feature && (
+        <section class:list={['section', { 'section--tinted': tinted('feature') }]} aria-labelledby="focus-titre">
+          <div class="container text-section" data-reveal>
+            <p class="eyebrow">{data.feature.eyebrow}</p>
+            <h2 id="focus-titre" class="title-h2">
+              <span class="title-h2__strong">{data.feature.titleStrong}</span>{' '}
+              <span class="title-h2__light">{data.feature.titleLight}</span>
+            </h2>
+            {data.feature.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+          </div>
+        </section>
+      )
+    }
+
+    <section
+      class:list={['section', { 'section--tinted': tinted('people') }]}
+      aria-labelledby="acteurs-titre"
+    >
+      <div class:list={['container', showPartners ? 'two-cols two-cols--top' : 'one-col']}>
         <div class="people" data-reveal>
           <h2 id="acteurs-titre" class="title-h2">
-            <span class="title-h2__strong">{page.people.titleStrong}</span>{' '}
-            <span class="title-h2__light">{withName(page.people.titleLight)}</span>
+            <span class="title-h2__strong">{peopleTitle.strong}</span>{' '}
+            <span class="title-h2__light">{peopleTitle.light}</span>
           </h2>
           <p>{data.groups?.lead ?? page.missing}</p>
           {
@@ -395,7 +463,7 @@ const breadcrumb = [
                         </span>
                         <span class="group__text">
                           <span class="group__name">{group.name}</span>
-                          <span class="group__role">{group.role}</span>
+                          {group.role && <span class="group__role">{group.role}</span>}
                         </span>
                       </div>
                     </li>
@@ -405,6 +473,7 @@ const breadcrumb = [
             )
           }
         </div>
+        {showPartners && (
         <div class="partners" data-reveal>
           <h3 class="partners__title">{page.people.partners}</h3>
           {
@@ -429,8 +498,35 @@ const breadcrumb = [
             )
           }
         </div>
+        )}
       </div>
     </section>
+
+    {
+      data.parcel && (
+        <section class:list={['section', { 'section--tinted': tinted('parcel') }]} aria-labelledby="parcelle-titre">
+          <div class="container">
+            <div class="parcel" data-reveal>
+              <span class="parcel__icon">
+                <MapPin size={28} />
+              </span>
+              <div class="parcel__body">
+                <h2 id="parcelle-titre" class="title-h2">
+                  <span class="title-h2__strong">{data.parcel.titleStrong}</span>{' '}
+                  <span class="title-h2__light">{data.parcel.titleLight}</span>
+                </h2>
+                <p>{data.parcel.text}</p>
+                <div>
+                  <Button href={data.parcel.button.url} variant="primary" hreflang="fr">
+                    {data.parcel.button.label}
+                  </Button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      )
+    }
 
     <PhotoBanner
       id="soutenir-titre"
@@ -474,6 +570,66 @@ const breadcrumb = [
 <style>
   .section--tinted {
     background: var(--section);
+  }
+
+  /* --texte-doux n'est lisible que sur --fond et --surface : sur fond vert clair, texte courant. */
+  .section--tinted .eyebrow {
+    color: var(--texte);
+  }
+
+  .one-col {
+    max-width: 820px;
+  }
+
+  /* Sections de texte (enjeu, conservatoire) : sur-titre, titre, paragraphes. */
+  .text-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    max-width: 820px;
+    font-size: var(--fs-body);
+    line-height: 1.6;
+  }
+
+  .text-section .eyebrow {
+    margin-bottom: calc(var(--space-2) * -1);
+  }
+
+  /* Encart « Protégez votre parcelle » : carte blanche, icône dans un disque menthe. */
+  .parcel {
+    display: flex;
+    gap: var(--space-6);
+    padding: clamp(24px, 4vw, 48px);
+    border: 1px solid var(--bordure-carte);
+    border-radius: var(--radius-card);
+    background: var(--surface);
+    box-shadow: var(--shadow-card);
+  }
+
+  .parcel__icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    border-radius: var(--radius-pill);
+    background: var(--disque);
+  }
+
+  .parcel__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    max-width: 760px;
+    font-size: var(--fs-body);
+    line-height: 1.6;
+  }
+
+  @media (max-width: 600px) {
+    .parcel {
+      flex-direction: column;
+    }
   }
 
   .stack {

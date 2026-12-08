@@ -7,9 +7,11 @@
 /** Adresse du bureau à Madagascar, une ligne par élément. TODO ONG : à fournir. */
 export const MADAGASCAR_OFFICE: string[] | null = null;
 
-/** Réseaux affichés en pastilles, dans l'ordre de la maquette. TODO ONG : comptes à confirmer. */
-export const CONTACT_SOCIALS = [
+/**
+ * Réseaux affichés en pastilles, dans l'ordre de la maquette (comptes confirmés par l'ONG,
+ * recette de décembre 2026). Instagram retiré tant que l'ONG n'a pas donné de compte.
+ */
+export const CONTACT_SOCIALS: { id: 'facebook' | 'instagram' | 'linkedin'; label: string }[] = [
   { id: 'facebook', label: 'Facebook' },
-  { id: 'instagram', label: 'Instagram' },
   { id: 'linkedin', label: 'LinkedIn' },
-] as const;
+];

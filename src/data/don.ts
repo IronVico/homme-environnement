@@ -4,7 +4,6 @@
  * Les textes (libellés, équivalences rédigées) sont dans src/i18n (clé `don`).
  *
  * Points à confirmer par l'ONG (TODO) :
- * - éligibilité aux reçus fiscaux (réduction d'impôt de 66 %) ;
  * - équivalences « ce que permet votre don » (textes dans src/i18n) ;
  * - objectif et montant collecté de la campagne Ambalakalanoro ;
  * - répartition des dépenses (dernier rapport financier).
@@ -31,8 +30,9 @@ export const DEFAULT_AMOUNT_INDEX = 1;
 export const MIN_AMOUNT = 1;
 
 /**
- * Réduction d'impôt sur le revenu des particuliers (dons aux organismes d'intérêt général).
- * TODO ONG : confirmer que l'association peut délivrer des reçus fiscaux.
+ * Réduction d'impôt sur le revenu des particuliers (dons aux organismes d'intérêt général),
+ * dans la limite de 20 % du revenu imposable. L'association délivre des reçus fiscaux
+ * (confirmé par l'ONG, recette de décembre 2026).
  */
 export const TAX_REDUCTION_RATE = 0.66;
 
@@ -103,8 +103,8 @@ export interface RecentDonation {
 }
 
 /**
- * Dons FICTIFS de la maquette, pour juger le bandeau en développement et sur les
- * previews Vercel. Jamais affichés sur le site de production (voir RECENT_DONATIONS).
+ * Dons FICTIFS de la maquette, pour juger le bandeau en développement (`npm run dev`) ou
+ * sur un build de recette. Jamais affichés sur le site de production (voir RECENT_DONATIONS).
  */
 const DEMO_DONATIONS: RecentDonation[] = [
   { firstName: 'Claire', city: 'Lyon', amount: 50 },
@@ -112,13 +112,17 @@ const DEMO_DONATIONS: RecentDonation[] = [
   { firstName: 'Fanja', city: 'Antananarivo', amount: 100 },
 ];
 
-/** Environnement Vercel du build (« production », « preview ») ; absent en local. */
-const VERCEL_ENV = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env?.VERCEL_ENV;
+/**
+ * Build de recette : variable d'environnement SITE_ENV=preview au moment du build
+ * (`SITE_ENV=preview npm run build`). Remplace VERCEL_ENV depuis le passage chez OVH.
+ */
+const SITE_ENV = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env?.SITE_ENV;
 
 /**
  * Derniers dons affichés au-dessus du formulaire. Vide : le bandeau n'apparaît pas.
- * En production, liste vide tant que les vrais dons HelloAsso ne sont pas branchés
- * (prénom et ville seulement, avec l'accord du donateur), voir la PR de la page.
- * Ailleurs (local, previews) : dons fictifs de la maquette.
+ * En production (tout build, sauf recette), liste vide tant que les vrais dons HelloAsso ne
+ * sont pas branchés (prénom et ville seulement, avec l'accord du donateur), voir la PR de la page.
+ * En développement et en recette : dons fictifs de la maquette.
  */
-export const RECENT_DONATIONS: RecentDonation[] = VERCEL_ENV === 'production' ? [] : DEMO_DONATIONS;
+export const RECENT_DONATIONS: RecentDonation[] =
+  import.meta.env.DEV || SITE_ENV === 'preview' ? DEMO_DONATIONS : [];
