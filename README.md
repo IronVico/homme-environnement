@@ -186,6 +186,7 @@ Sending settings: a `contact-config.php` file, **never in the repository**, uplo
 | `host` | `ssl0.ovh.net` (OVH email SMTP server) |
 | `port` / `encryption` | `465` / `ssl` (default) or `587` / `starttls` |
 | `user` / `pass` | Full address and password of the sending mailbox |
+| `transport` | Optional: `smtp` (default; falls back to PHP `mail()`, relayed by the hosting, if the SMTP connection fails) or `mail` (`mail()` only: no mailbox password stored) |
 
 While it is missing (and with `npm run dev`, which does not run PHP), sending fails gracefully: the page offers to send the message from the visitor's own email app (prefilled `mailto` link). Failures are written to the hosting's PHP error log (without the message content).
 

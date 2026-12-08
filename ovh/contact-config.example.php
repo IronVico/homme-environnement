@@ -21,6 +21,9 @@ return [
     // 465 avec 'ssl' (par défaut) ou 587 avec 'starttls'.
     'port' => 465,
     'encryption' => 'ssl',
+    // Facultatif : 'smtp' (par défaut, repli sur mail() si la connexion échoue) ou 'mail' (mail() de
+    // PHP seulement, relayé par l'hébergement : host, port, user et pass inutiles).
+    'transport' => 'smtp',
     // Adresse complète de la boîte qui envoie, et son mot de passe.
     'user' => 'site@homme-environnement.org',
     'pass' => '',

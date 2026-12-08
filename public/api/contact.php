@@ -8,7 +8,10 @@
  * Champs, sujets, longueurs et libellés : contact-fields.json, à côté de ce fichier, généré au
  * build depuis src/lib/contact.ts et src/i18n/fr.ts (src/pages/api/contact-fields.json.ts).
  *
- * Envoi en SMTP par une boîte e-mail OVH de l'ONG (aucun service tiers, aucun cookie).
+ * Envoi en SMTP par une boîte e-mail OVH de l'ONG (aucun service tiers, aucun cookie). Si la
+ * connexion SMTP échoue (l'hébergement mutualisé peut bloquer les connexions sortantes), repli sur
+ * mail() de PHP, relayé par l'hébergement (« Script emails » dans l'espace client OVH). Avec
+ * 'transport' => 'mail' dans contact-config.php, mail() seulement (pas de mot de passe à stocker).
  * Paramètres dans contact-config.php, HORS du dossier publié et hors du dépôt (modèle :
  * ovh/contact-config.example.php, voir README, section « Formulaire de contact »).
  * Sans configuration, le script répond 503 et la page propose d'envoyer le message depuis la
@@ -73,11 +76,19 @@ function read_config(): ?array
     $host = (string) ($config['host'] ?? '');
     $user = (string) ($config['user'] ?? '');
     $pass = (string) ($config['pass'] ?? '');
+    $transport = (string) ($config['transport'] ?? 'smtp');
+    if (!in_array($transport, ['smtp', 'mail'], true)) return null;
+    if ($transport === 'mail') {
+        $from = (string) ($config['from'] ?? '') ?: $user;
+        if (!$to || !filter_var($from, FILTER_VALIDATE_EMAIL)) return null;
+        return ['to' => $to, 'from' => $from, 'transport' => 'mail'];
+    }
     if (!$to || $host === '' || $user === '' || $pass === '') return null;
     $port = (int) ($config['port'] ?? 0) ?: 465;
     $encryption = (string) ($config['encryption'] ?? ($port === 465 ? 'ssl' : 'starttls'));
     if (!in_array($encryption, ['ssl', 'starttls', 'none'], true)) return null;
     return [
+        'transport' => 'smtp',
         'to' => $to,
         'from' => (string) ($config['from'] ?? '') ?: $user,
         'host' => $host,
@@ -206,6 +217,19 @@ function smtp_send(array $config, array $recipients, string $message): void
     }
 }
 
+/**
+ * Envoi par mail() de PHP, relayé par l'hébergement. Les en-têtes To et Subject passent en
+ * paramètres (mail() les ajoute lui-même) ; -f fixe l'expéditeur de l'enveloppe (retours d'erreur).
+ */
+function php_mail_send(array $config, array $headers, string $subject, string $body): void
+{
+    $others = array_values(array_filter($headers, function (string $header): bool {
+        return stripos($header, 'To:') !== 0 && stripos($header, 'Subject:') !== 0;
+    }));
+    $ok = mail(implode(', ', $config['to']), $subject, $body, implode("\r\n", $others), '-f' . $config['from']);
+    if ($ok !== true) throw new RuntimeException('mail() : envoi refusé par l\'hébergement.');
+}
+
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     header('Allow: POST');
     $wantsJson = true;
@@ -271,7 +295,7 @@ $headers = [
     'Date: ' . date(DATE_RFC2822),
     'From: ' . address($fields['siteName'], $config['from']),
     'To: ' . implode(', ', array_map(function (string $to): string { return "<{$to}>"; }, $config['to'])),
-    'Subject: ' . encode_header(one_line("[Site] {$subject} : {$name}")),
+    'Subject: ' . ($subjectHeader = encode_header(one_line("[Site] {$subject} : {$name}"))),
     'Message-ID: <' . bin2hex(random_bytes(16)) . "@{$domain}>",
     'MIME-Version: 1.0',
     'Content-Type: text/plain; charset=UTF-8',
@@ -279,12 +303,22 @@ $headers = [
 ];
 // Réponse au visiteur : seulement une adresse sûre pour un en-tête (sinon elle reste dans le message).
 if (filter_var($email, FILTER_VALIDATE_EMAIL)) $headers[] = 'Reply-To: ' . address($name, $email);
-$message = implode("\r\n", $headers) . "\r\n\r\n" . rtrim(chunk_split(base64_encode($body), 76, "\r\n"));
+$encodedBody = rtrim(chunk_split(base64_encode($body), 76, "\r\n"));
+$message = implode("\r\n", $headers) . "\r\n\r\n" . $encodedBody;
 
 try {
-    smtp_send($config, $config['to'], $message);
+    if ($config['transport'] === 'mail') {
+        php_mail_send($config, $headers, $subjectHeader, $encodedBody);
+    } else {
+        try {
+            smtp_send($config, $config['to'], $message);
+        } catch (Throwable $smtpError) {
+            error_log("Formulaire de contact : échec SMTP, repli sur mail(). " . $smtpError->getMessage());
+            php_mail_send($config, $headers, $subjectHeader, $encodedBody);
+        }
+    }
 } catch (Throwable $error) {
-    error_log("Formulaire de contact : échec de l'envoi SMTP. " . $error->getMessage());
+    error_log("Formulaire de contact : échec de l'envoi. " . $error->getMessage());
     respond(502, ['ok' => false, 'reason' => 'send-failed']);
 }
 
