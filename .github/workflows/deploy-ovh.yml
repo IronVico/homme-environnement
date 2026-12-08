@@ -1,20 +1,12 @@
-# Construit le site et le dépose sur l'hébergement OVH de l'ONG (FTPS ou SFTP, script
-# ovh/deploy.sh). Identifiants dans les secrets du dépôt, voir README, « Back office ».
-#
-# DÉSACTIVÉ tant que la bascule OVH (PR #37) n'est pas faite : lancement à la main seulement
-# (onglet Actions → « Déploiement OVH » → Run workflow), et ovh/deploy.sh refuse un build sans
-# .htaccess ni api/contact.php, qui arrivent avec la PR #37.
-# Pour l'activer à la bascule : ajouter sous `on:` le déclencheur
-#     push:
-#       branches: [main]
-# (chaque publication du backoffice, un commit sur main, part alors chez OVH en 2 à 4 minutes),
-# puis passer la variable de dépôt OVH_DEPLOY à « on ». La PR #37 contient la même Action avec ce
-# déclencheur : en cas de conflit sur ce fichier, garder sa version.
+# Construit le site à chaque modification de main et le dépose sur l'hébergement OVH de l'ONG
+# (FTPS, script ovh/deploy.sh). Identifiants dans les secrets du dépôt, voir README, « Déploiement ».
 # Interrupteur : la variable de dépôt OVH_DEPLOY doit valoir « on » ; sinon le site est construit
 # et vérifié, mais rien n'est déposé.
 name: Déploiement OVH
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 # Un seul déploiement à la fois, dans l'ordre des modifications.

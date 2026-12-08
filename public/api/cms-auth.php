@@ -1,8 +1,7 @@
 <?php
 /**
- * Connexion GitHub du backoffice (/admin, Sveltia CMS) sur l'hébergement OVH, après la bascule
- * (PR #37) : GET /api/cms-auth.php. Même échange que la fonction Vercel api/cms-auth.ts, qui sert
- * tant que le site est sur Vercel. Le reste du site est statique.
+ * Connexion GitHub du backoffice (/admin, Sveltia CMS) sur l'hébergement OVH :
+ * GET /api/cms-auth.php. Le reste du site est statique.
  *
  * Déroulé (protocole OAuth des CMS Git, commun à Decap et Sveltia) :
  *   1. le CMS ouvre une fenêtre sur /api/cms-auth.php?provider=github ;

@@ -19,10 +19,10 @@ backend:
   name: github
   repo: IronVico/homme-environnement
   branch: main
-  # Étape OAuth : fonction Vercel api/cms-auth.ts. À la bascule OVH (PR #37), remplacer par
-  # l'adresse du site et `api/cms-auth.php` (voir README, « Back office »).
-  base_url: https://homme-environnement.vercel.app
-  auth_endpoint: api/cms-auth
+  # Étape OAuth : script PHP du site (public/api/cms-auth.php). Sur un sous-domaine de test, la
+  # connexion passe par www : elle ne marche qu'après la bascule (voir README, « Back office »).
+  base_url: https://www.homme-environnement.org
+  auth_endpoint: api/cms-auth.php
   auth_methods: [oauth]
   commit_messages:
     create: "Backoffice : ajout de {{collection}} « {{slug}} »"
