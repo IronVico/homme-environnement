@@ -30,6 +30,10 @@ ErrorDocument 504 /500.html
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
+  # Domaine .fr (avec ou sans www) : tout renvoie vers l'adresse canonique en .org.
+  RewriteCond %{HTTP_HOST} ^(www\.)?homme-environnement\.fr$ [NC]
+  RewriteRule ^ https://www.homme-environnement.org%{REQUEST_URI} [R=301,L]
+
   # Domaine sans www : adresse canonique en www (site d'astro.config.mjs), directement en HTTPS.
   # Les autres noms (sous-domaine de test, adresse OVH du cluster) ne sont pas redirigés.
   RewriteCond %{HTTP_HOST} ^homme-environnement\.org$ [NC]
