@@ -39,16 +39,21 @@ ErrorDocument 504 /500.html
   RewriteCond %{SERVER_PORT} ^80$
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
 
+  # Dossier sans barre oblique finale : redirection absolue ici, sinon Apache (DirectorySlash)
+  # ajoute « :443 » à l'adresse derrière les répartiteurs d'OVH.
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^(.*[^/])$ https://%{HTTP_HOST}/$1/ [R=301,L]
+
   # Anciennes URL (301), vers l'adresse finale avec la barre oblique (pas de seconde redirection).
   # À compléter avec les URL de l'ancien site WordPress à mesure que les pages cibles existent.
-  RewriteRule ^(en/)?actions/madagascar/?$ /$1sites/madagascar/ [R=301,L]
-  RewriteRule ^madagascar/?$ /sites/madagascar/ [R=301,L]
+  RewriteRule ^(en/)?actions/madagascar/?$ https://%{HTTP_HOST}/$1sites/madagascar/ [R=301,L]
+  RewriteRule ^madagascar/?$ https://%{HTTP_HOST}/sites/madagascar/ [R=301,L]
   # Pages renommées ou fusionnées (corrections de l'ONG, décembre 2026).
-  RewriteRule ^(en/)?projets/lacs-sacres/?$ /$1projets/lacs-zones-humides/ [R=301,L]
-  RewriteRule ^(en/)?projets/ylang-ylang/?$ /$1projets/huiles-essentielles/ [R=301,L]
-  RewriteRule ^(en/)?projets/(chaines-de-valeur|eau-potable-solaire)/?$ /$1projets/ [R=301,L]
-  RewriteRule ^(en/)?sites/madagascar/angodroabe/?$ /$1sites/madagascar/ambalakalanoro/ [R=301,L]
-  RewriteRule ^(en/)?sites/burkina-faso/kollo-guiaro/?$ /$1sites/burkina-faso/ [R=301,L]
+  RewriteRule ^(en/)?projets/lacs-sacres/?$ https://%{HTTP_HOST}/$1projets/lacs-zones-humides/ [R=301,L]
+  RewriteRule ^(en/)?projets/ylang-ylang/?$ https://%{HTTP_HOST}/$1projets/huiles-essentielles/ [R=301,L]
+  RewriteRule ^(en/)?projets/(chaines-de-valeur|eau-potable-solaire)/?$ https://%{HTTP_HOST}/$1projets/ [R=301,L]
+  RewriteRule ^(en/)?sites/madagascar/angodroabe/?$ https://%{HTTP_HOST}/$1sites/madagascar/ambalakalanoro/ [R=301,L]
+  RewriteRule ^(en/)?sites/burkina-faso/kollo-guiaro/?$ https://%{HTTP_HOST}/$1sites/burkina-faso/ [R=301,L]
 </IfModule>
 
 <IfModule mod_mime.c>
