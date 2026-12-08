@@ -55,7 +55,9 @@ PHP: the site runs on PHP 8.3, set by [`public/.ovhconfig`](public/.ovhconfig), 
 
 ## Build environment
 
-`SITE_ENV` at build time: `production` (set by the deployment Action) leaves out the `/lab/` showcase and the fake donations; `preview` (`SITE_ENV=preview npm run build`) builds a staging site with the fake latest donations, like `npm run dev`.
+`SITE_ENV` at build time: `production` (set by the deployment Action) leaves out the `/lab/` showcase and the fake donations; `preview` (`SITE_ENV=preview npm run build`) builds a staging site with the fake latest donations and the lab, like `npm run dev`, and without Google Analytics.
+
+**Staging on Vercel:** every branch except `main` gets a Vercel preview, built with `SITE_ENV=preview` ([`vercel.json`](vercel.json)); `main` is not built there, production is OVH. Previews do not run PHP (contact form, back-office sign-in) and ignore `.htaccess` (redirects): test those on the live site after merging. Preview links require a Vercel login; to show one to the NGO, create a share link from the deployment in Vercel.
 
 ## Audience measurement
 
