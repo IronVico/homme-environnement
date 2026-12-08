@@ -6,10 +6,13 @@
  *   node docs/visuels/linkedin/render.mjs logo-sauge un seul
  *   node docs/visuels/linkedin/render.mjs --zones    bannières avec les repères LinkedIn (contrôle)
  *
+ * Après un rendu complet, écrit aussi comparaison-autonome.html : la page de comparaison avec ses
+ * images et la police intégrées, à envoyer ou ouvrir seule (index.html a besoin du dossier png/).
+ *
  * Chrome : celui de /Applications, ou le chemin donné dans la variable CHROME.
  */
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -65,4 +68,26 @@ try {
   }
 } finally {
   rmSync(profil, { recursive: true, force: true });
+}
+
+if (!zones && !ids.length) await autonome();
+
+/** comparaison-autonome.html : index.html avec les images (photos en JPEG, plus légères) et Rubik en data URI. */
+async function autonome() {
+  const images = {};
+  for (const fichier of readdirSync(join(DIR, 'png')).filter((f) => f.endsWith('.png'))) {
+    const nom = fichier.replace(/\.png$/, '');
+    const chemin = join(DIR, 'png', fichier);
+    const photo = /voile|mosaique|basalte|partage-photo/.test(nom) && !nom.startsWith('logo');
+    const donnees = photo ? await sharp(chemin).jpeg({ quality: 85, mozjpeg: true }).toBuffer() : readFileSync(chemin);
+    images[nom] = `data:image/${photo ? 'jpeg' : 'png'};base64,${donnees.toString('base64')}`;
+  }
+  const police = readFileSync(join(DIR, '../../../public/fonts/Rubik-VariableFont_wght.woff2')).toString('base64');
+  let html = readFileSync(join(DIR, 'index.html'), 'utf8')
+    .replace("url('../../../public/fonts/Rubik-VariableFont_wght.woff2')", `url(data:font/woff2;base64,${police})`)
+    .replace(/"png\/([\w@-]+)\.png"/g, (tout, nom) => (images[nom] ? `"${images[nom]}"` : tout))
+    .replace('<script>', `<script>\n  window.IMAGES = ${JSON.stringify(images)};\n</script>\n<script>`)
+    .replace('<main>', '<main>\n  <p style="font-size:15px">Version autonome : images et police intégrées, photos en JPEG. Les PNG d\'origine sont dans le dépôt, docs/visuels/linkedin/png/.</p>');
+  writeFileSync(join(DIR, 'comparaison-autonome.html'), html);
+  console.log(`comparaison-autonome.html  ${(Buffer.byteLength(html) / 1e6).toFixed(1)} Mo`);
 }

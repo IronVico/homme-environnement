@@ -196,6 +196,9 @@
 </main>
 
 <script>
+  // Chemin d'une image de png/ ; la version autonome (comparaison-autonome.html) les fournit intégrées.
+  const src = (nom) => window.IMAGES?.[nom] ?? `png/${nom}.png`;
+
   const BANNIERES = [
     { id: 'banniere-voile', titre: 'A. Photo plein cadre et voile', description: "Les falaises d'Ambalakalanoro sous le voile du site (62 %) ; accroche du hero de l'accueil. Texte blanc ≥ 4,6:1 même sur un blanc pur.", alt: "Falaises d'Ambalakalanoro sous un voile sombre. Madagascar · Burkina Faso. Les solutions se trouvent au sein du vivant." },
     { id: 'banniere-basalte', titre: 'B. Aplat basalte et photo en arche', description: "Fond basalte, propithèque de Coquerel dans l'arche du site, astérisque en filigrane sous le logo. Blanc sur basalte 9,4:1, sur-titre vert clair 7,3:1.", alt: "Aplat basalte. ONG depuis 1993. Préserver la biodiversité avec les communautés locales. Propithèque dans un arbre, à droite." },
@@ -215,10 +218,10 @@
     const n = modele.content.cloneNode(true);
     n.querySelector('h3').textContent = b.titre;
     n.querySelector('.description').textContent = b.description;
-    n.querySelector('.png1').href = `png/${b.id}.png`;
-    n.querySelector('.png2').href = `png/${b.id}@2x.png`;
-    n.querySelector('.zones-lien').href = `png/${b.id}-zones.png`;
-    n.querySelectorAll('.bandeau-img').forEach((img, i) => { img.src = `png/${b.id}@2x.png`; img.alt = i === 0 ? b.alt : ''; });
+    n.querySelector('.png1').href = src(`${b.id}`);
+    n.querySelector('.png2').href = src(`${b.id}@2x`);
+    n.querySelector('.zones-lien').href = src(`${b.id}-zones`);
+    n.querySelectorAll('.bandeau-img').forEach((img, i) => { img.src = src(`${b.id}@2x`); img.alt = i === 0 ? b.alt : ''; });
     conteneur.append(n);
   }
 
@@ -226,10 +229,10 @@
   for (const l of LOGOS) {
     const carte = document.createElement('article');
     carte.className = 'logo-carte';
-    carte.innerHTML = `<h3></h3><img src="png/${l.id}@2x.png" width="400" height="400" alt="">
-      <div class="petits"><img src="png/${l.id}@2x.png" width="96" height="96" alt=""><img src="png/${l.id}@2x.png" width="48" height="48" alt=""><img src="png/${l.id}@2x.png" width="32" height="32" alt=""><img class="carre" src="png/${l.id}@2x.png" width="48" height="48" alt=""></div>
-      <div class="post"><img src="png/${l.id}@2x.png" alt=""><div><b>L'Homme &amp; l'Environnement</b><small>Publication · 48 px</small></div></div>
-      <p style="margin-top:12px"></p><p class="liens"><a href="png/${l.id}.png">PNG 400 × 400</a><a href="png/${l.id}@2x.png">×2 (800 × 800)</a></p>`;
+    carte.innerHTML = `<h3></h3><img src="${src(`${l.id}@2x`)}" width="400" height="400" alt="">
+      <div class="petits"><img src="${src(`${l.id}@2x`)}" width="96" height="96" alt=""><img src="${src(`${l.id}@2x`)}" width="48" height="48" alt=""><img src="${src(`${l.id}@2x`)}" width="32" height="32" alt=""><img class="carre" src="${src(`${l.id}@2x`)}" width="48" height="48" alt=""></div>
+      <div class="post"><img src="${src(`${l.id}@2x`)}" alt=""><div><b>L'Homme &amp; l'Environnement</b><small>Publication · 48 px</small></div></div>
+      <p style="margin-top:12px"></p><p class="liens"><a href="${src(`${l.id}`)}">PNG 400 × 400</a><a href="${src(`${l.id}@2x`)}">×2 (800 × 800)</a></p>`;
     carte.querySelector('h3').textContent = l.titre;
     carte.querySelector('p').textContent = l.texte;
     logos.append(carte);
@@ -238,7 +241,7 @@
   const boutons = document.querySelectorAll('.choix button');
   function choisir(id) {
     boutons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.logo === id)));
-    document.querySelectorAll('.logo-img').forEach((img) => { img.src = `png/${id}@2x.png`; });
+    document.querySelectorAll('.logo-img').forEach((img) => { img.src = src(`${id}@2x`); });
   }
   boutons.forEach((b) => b.addEventListener('click', () => choisir(b.dataset.logo)));
   choisir('logo-basalte');

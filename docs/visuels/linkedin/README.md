@@ -6,6 +6,8 @@ photos de `src/assets/photos/`.
 
 - **`index.html`** : page de comparaison. Chaque bannière est dans une maquette de page entreprise
   (desktop et mobile), avec un logo au choix par-dessus. À ouvrir dans le navigateur, depuis le dépôt.
+- **`comparaison-autonome.html`** : la même page avec images et police intégrées (3 Mo), à
+  envoyer ou ouvrir seule. Régénérée par `render.mjs`.
 - **`visuels.html`** : la source de tous les visuels, en HTML/CSS. `?v=banniere-voile` n'en montre
   qu'un ; `?zones` ajoute les repères LinkedIn sur les bannières.
 - **`render.mjs`** : rend les PNG dans `png/` avec Chrome sans interface, sans rien à installer.
