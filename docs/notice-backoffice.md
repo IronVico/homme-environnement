@@ -1,6 +1,6 @@
 # Modifier le site : notice du backoffice
 
-Le backoffice permet de modifier les **fiches des sites** et les **projets** du site de L'Homme & l'Environnement, sans toucher au code. Les autres textes (accueil, page L'ONG, équipe, partenaires, chiffres) seront ajoutés plus tard : en attendant, envoyez vos modifications à Victor.
+Le backoffice permet de modifier, sans toucher au code, les **fiches des sites**, les **projets**, l'**équipe**, les **partenaires** et les **chiffres clés de l'accueil** du site de L'Homme & l'Environnement. Les autres textes (accueil, page L'ONG) et les chiffres des sites seront ajoutés plus tard : en attendant, envoyez vos modifications à Victor.
 
 ## 1. Se connecter
 
@@ -21,6 +21,12 @@ Le backoffice ne doit pas être partagé : une seule personne s'y connecte, avec
 2. Modifiez les champs. Les champs marqués d'un astérisque (\*) sont obligatoires ; sous certains champs, une phrase grise explique à quoi ils servent.
 3. Les blocs repliés (« Histoire du site », « Espèces emblématiques »…) s'ouvrent d'un clic sur leur titre. Dans une liste, **Ajouter** crée un élément ; les trois points à droite d'un élément permettent de le déplacer ou de le supprimer.
 4. L'œil en haut à gauche affiche ou masque l'aperçu.
+
+**Équipe, Partenaires, Chiffres de l'accueil** : chaque rubrique est un seul formulaire, avec le français et l'anglais côte à côte (« En français », « En anglais » : remplissez les deux).
+
+- **Équipe** : le fondateur (portrait en haut de page), l'équipe en France, l'équipe à Madagascar et le comité stratégique. L'ordre de la liste est celui de la page : faites glisser un membre, ou utilisez les flèches, pour le déplacer. Sans portrait, la page affiche ses initiales.
+- **Partenaires** : un partenaire par élément, dans l'ordre de la page. À l'ajout d'un partenaire, choisissez un **identifiant** court (« rainforest-trust ») et ne le changez plus. Avant de supprimer un partenaire, demandez à Victor : il peut être cité par un projet ou une autre page.
+- **Chiffres de l'accueil** : les cinq cartes de la bande verte. Chaque carte garde son dessin ; changez le chiffre (sans espace : 400000) et ses textes.
 
 Quelques règles pour que le site reste lisible et accessible :
 

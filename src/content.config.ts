@@ -304,7 +304,7 @@ const projets = defineCollection({
       /** Projets liés, en bas de fiche (sinon, les trois suivants dans l'ordre de la page). */
       related: z.array(reference('projets')).optional(),
       /**
-       * Partenaires du projet : identifiant d'un partenaire de src/data/partenaires.ts (nom et
+       * Partenaires du projet : identifiant d'un partenaire de src/content/partenaires.json (nom et
        * lien en viennent), ou partenaire absent de cette liste ({ name, url }).
        * Absent : « [à fournir] » ; liste vide (`[]`) : pas de bloc partenaires.
        */

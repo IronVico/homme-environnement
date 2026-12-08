@@ -175,11 +175,11 @@ const figures = data.figures ?? [
   { icon: 'calendar' as const, value: missing, text: page.defaultFigures.start },
 ];
 
-// Partenaires : un identifiant de src/data/partenaires.ts, ou un nom (et un lien) propre au projet.
+// Partenaires : un identifiant de src/content/partenaires.json, ou un nom (et un lien) propre au projet.
 const partners = (data.partners ?? []).map((partner) => {
   if (typeof partner !== 'string') return partner;
   const known = PARTNERS.find((candidate) => candidate.id === partner);
-  if (!known) throw new Error(`Projet ${project.id} : partenaire « ${partner} » absent de src/data/partenaires.ts`);
+  if (!known) throw new Error(`Projet ${project.id} : partenaire « ${partner} » absent de src/content/partenaires.json (rubrique « Partenaires » du backoffice)`);
   return { name: known.name, url: known.url };
 });
 

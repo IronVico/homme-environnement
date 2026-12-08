@@ -11,9 +11,10 @@
 # fichier français (src/lib/content.ts) : objets champ par champ, listes élément par élément,
 # dans le même ordre. D'où deux collections « en anglais », aux champs tous facultatifs.
 #
-# Ce qui est encore en TypeScript (src/data/*.ts, src/i18n/*.ts : partenaires, équipe, chiffres,
-# textes de l'accueil et de l'ONG) n'est pas éditable ici : voir le plan de conversion dans la
-# PR du backoffice (issue #60).
+# Équipe, partenaires et chiffres de l'accueil : fichiers JSON de src/content, en fin de fichier.
+# Ce qui est encore en TypeScript (src/data/*.ts, src/i18n/*.ts : chiffres des sites, textes de
+# l'accueil et de l'ONG) n'est pas éditable ici : voir le plan de conversion dans la PR du
+# backoffice (issue #60).
 
 backend:
   name: github
@@ -751,7 +752,7 @@ collections:
         widget: list
         required: false
         collapsed: true
-        hint: "Seulement les partenaires écrits en toutes lettres dans le projet français ; laisser vide la place d'un partenaire de la liste générale (son nom vient de src/data/partenaires.ts)."
+        hint: "Seulement les partenaires écrits en toutes lettres dans le projet français ; laisser vide la place d'un partenaire de la liste générale (son nom vient de la rubrique « Partenaires »)."
         summary: "{{name}}"
         fields:
           - { name: name, label: Nom, widget: string, required: false }
@@ -765,3 +766,214 @@ collections:
           - { name: titleLight, label: Titre (suite), widget: string, required: false }
           - { name: text, label: Texte, widget: text, required: false }
       - { name: body, label: Texte du projet, widget: markdown, required: false, buttons: [bold, italic, link, bulleted-list, numbered-list], editor_components: [] }
+
+  # =============================================================================================
+  # Équipe, partenaires et chiffres de l'accueil (issue #80). Un fichier JSON chacun dans
+  # src/content, lu et vérifié au build par src/data/equipe.ts, partenaires.ts et chiffres.ts
+  # (schémas Zod) : un champ ajouté ici doit l'être aussi dans le schéma. Français et anglais côte
+  # à côte dans le même fichier, pour garder un seul ordre dans les deux langues.
+  # Les chemins d'images sont écrits depuis la racine du dépôt (« /src/assets/photos/equipe/x.webp »).
+  # =============================================================================================
+  - name: equipe
+    label: Équipe
+    description: >-
+      Page « Équipe » (/ong/equipe) : le fondateur en haut de page, l'équipe en France, l'équipe à
+      Madagascar et le comité stratégique, en français et en anglais. Les titres et textes de la
+      page ne se changent pas ici.
+    format: json
+    media_folder: /src/assets/photos/equipe
+    public_folder: /src/assets/photos/equipe
+    files:
+      - name: equipe
+        label: Équipe et comité stratégique
+        file: src/content/equipe.json
+        fields:
+          - name: founder
+            label: Fondateur (portrait en haut de page)
+            widget: object
+            collapsed: true
+            fields:
+              - { name: name, label: Nom, widget: string }
+              - name: role
+                label: Titre (sous la citation)
+                widget: object
+                fields:
+                  - { name: fr, label: En français, widget: string }
+                  - { name: en, label: En anglais, widget: string }
+              - name: quote
+                label: Citation
+                widget: object
+                fields:
+                  - { name: fr, label: En français, widget: text }
+                  - { name: en, label: En anglais, widget: text }
+              - &portrait { name: photo, label: Portrait, widget: image, required: false, hint: "Photo de la personne, cadrée sur le visage. Sans photo : ses initiales sur fond vert." }
+              - &portraitPosition { name: photoPosition, label: Cadrage du portrait, widget: string, required: false, hint: "Point de la photo gardé visible : horizontal puis vertical, en % (« 50% 25% » par défaut)." }
+          - name: france
+            label: Équipe en France
+            label_singular: Membre
+            widget: list
+            collapsed: true
+            summary: "{{name}}"
+            hint: &order "Dans l'ordre d'affichage : faites glisser un membre pour le déplacer."
+            fields: &member
+              - { name: name, label: Nom, widget: string, hint: "Prénom puis nom." }
+              - name: role
+                label: Rôle
+                widget: object
+                fields:
+                  - { name: fr, label: En français, widget: string }
+                  - { name: en, label: En anglais, widget: string }
+              - *portrait
+              - *portraitPosition
+          - name: madagascar
+            label: Équipe à Madagascar
+            label_singular: Membre
+            widget: list
+            collapsed: true
+            summary: "{{name}}"
+            hint: *order
+            fields: *member
+          - name: experts
+            label: Comité stratégique
+            label_singular: Membre du comité
+            widget: list
+            collapsed: true
+            summary: "{{name}}"
+            hint: *order
+            fields:
+              - { name: name, label: Nom, widget: string, hint: "Prénom puis nom." }
+              - name: domain
+                label: Domaine d'expertise (facultatif)
+                widget: object
+                required: false
+                hint: "Affiché en étiquette sous le nom : « Architecture durable »."
+                fields:
+                  - { name: fr, label: En français, widget: string }
+                  - { name: en, label: En anglais, widget: string }
+              - name: description
+                label: Présentation (facultatif)
+                widget: object
+                required: false
+                hint: "Une phrase : « Expert construction bioclimatique, enseignant à Sciences Po Paris »."
+                fields:
+                  - { name: fr, label: En français, widget: text }
+                  - { name: en, label: En anglais, widget: text }
+              - *portrait
+              - *portraitPosition
+
+  # ---------------------------------------------------------------------------------------------
+  - name: partenaires
+    label: Partenaires
+    description: >-
+      Partenaires et bailleurs de la page « Partenaires » (/ong/partenaires), en français et en
+      anglais. Les partenaires mis en avant sur l'accueil, la page L'ONG et la page Entreprises
+      sont choisis par l'équipe technique, parmi cette liste.
+    format: json
+    media_folder: /src/assets/logos/partenaires
+    public_folder: /src/assets/logos/partenaires
+    files:
+      - name: partenaires
+        label: Partenaires et bailleurs
+        file: src/content/partenaires.json
+        fields:
+          - name: partners
+            label: Partenaires
+            label_singular: Partenaire
+            widget: list
+            collapsed: true
+            summary: "{{name}}"
+            hint: "Dans l'ordre d'affichage de la page (le filtre par type garde cet ordre) : faites glisser un partenaire pour le déplacer."
+            fields:
+              - { name: name, label: Nom, widget: string }
+              - name: id
+                label: Identifiant
+                widget: string
+                pattern: ["^[a-z0-9]+(-[a-z0-9]+)*$", "En minuscules, chiffres et tirets, sans accents ni espaces : « rainforest-trust »."]
+                hint: "Nom court et unique, qui sert aux liens des autres pages : à choisir à l'ajout d'un partenaire, puis ne plus le changer. Avant de supprimer un partenaire, demandez à Victor s'il est cité ailleurs (projets, page L'ONG)."
+              - name: type
+                label: Type
+                widget: select
+                options:
+                  - { label: Bailleurs et fondations, value: bailleurs }
+                  - { label: Entreprises, value: entreprises }
+                  - { label: Recherche, value: recherche }
+                  - { label: Institutions, value: institutions }
+                  - { label: Associations et partenaires locaux, value: associations }
+              - name: role
+                label: Description (facultatif)
+                widget: object
+                required: false
+                hint: "Une ou deux phrases sur l'organisation."
+                fields:
+                  - { name: fr, label: En français, widget: text }
+                  - { name: en, label: En anglais, widget: text }
+              - name: sites
+                label: Sites concernés (facultatif)
+                widget: relation
+                collection: sites
+                value_field: "{{slug}}"
+                search_fields: [name]
+                display_fields: [name]
+                multiple: true
+                required: false
+              - name: countries
+                label: Pays concernés (facultatif)
+                widget: select
+                multiple: true
+                required: false
+                hint: "Seulement si le partenaire agit dans un pays sans site précis (Burkina Faso)."
+                options:
+                  - { label: Madagascar, value: madagascar }
+                  - { label: Burkina Faso, value: burkina-faso }
+              - { name: url, label: Site web (facultatif), widget: string, required: false, pattern: ["^https?://", "Une adresse qui commence par https://"] }
+              - { name: logo, label: Logo (facultatif), widget: image, required: false, hint: "PNG à fond transparent de préférence, ou JPEG. Sans logo : les initiales de l'organisation. En mode sombre, un nouveau logo garde ses couleurs." }
+              - { name: monogram, label: Initiales sans logo (facultatif), widget: string, required: false, hint: "Seulement si les initiales calculées ne conviennent pas : « RW » pour Re:wild." }
+
+  # ---------------------------------------------------------------------------------------------
+  - name: chiffres-accueil
+    label: Chiffres de l'accueil
+    description: >-
+      Les cinq chiffres clés de la page d'accueil (bande verte sous l'en-tête), en français et en
+      anglais. Chaque carte garde son dessin : seuls le chiffre et ses textes changent.
+    format: json
+    files:
+      - name: chiffres-accueil
+        label: Chiffres clés de l'accueil
+        file: src/content/chiffres-accueil.json
+        fields:
+          - name: years
+            label: "1re carte : années de présence (dessin : 30 traits)"
+            widget: object
+            collapsed: true
+            fields: &stat
+              - { name: value, label: Chiffre, widget: number, value_type: int, min: 0, hint: "Sans espace ni signe : 400000. Le site l'écrit « 400 000 » en français et « 400,000 » en anglais." }
+              - name: fr
+                label: En français
+                widget: object
+                fields: &statText
+                  - { name: prefix, label: "Avant le chiffre (« + de », « ≈ »)", widget: string, required: false }
+                  - { name: suffix, label: "Collé après le chiffre (« + »)", widget: string, required: false }
+                  - { name: unit, label: "Unité (« ans », « ha »)", widget: string, required: false }
+                  - { name: text, label: Texte sous le chiffre, widget: string }
+              - { name: en, label: En anglais, widget: object, fields: *statText }
+          - name: madagascarSites
+            label: "2e carte : sites à Madagascar (dessin : 5 pastilles)"
+            widget: object
+            collapsed: true
+            hint: "Le chiffre est repris dans « Où nous agissons » (« 5 sites protégés… »)."
+            fields: *stat
+          - name: hectares
+            label: "3e carte : hectares protégés (dessin : 5 pastilles)"
+            widget: object
+            collapsed: true
+            fields: *stat
+          - name: treesPlanted
+            label: "4e carte : arbres plantés (dessin : barres)"
+            widget: object
+            collapsed: true
+            fields: *stat
+          - name: peopleSupported
+            label: "5e carte : personnes soutenues (dessin : deux silhouettes)"
+            widget: object
+            collapsed: true
+            fields: *stat

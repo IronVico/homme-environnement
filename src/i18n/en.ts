@@ -78,32 +78,12 @@ const en: Dictionary = {
       titleLight: 'lie within the living world',
       lead: 'Since 1993, Man & the Environment has protected biodiversity where it is under threat, by supporting the communities around it.',
     },
-    stats: [
-      {
-        suffix: '+',
-        unit: 'years',
-        text: 'in the field, in Madagascar, Burkina Faso and elsewhere.',
-        illustrationLabel: '30 lines, one for each year in the field',
-      },
-      {
-        unit: 'sites',
-        text: 'protected in Madagascar, {villages} villages supported in Burkina Faso.',
-        illustrationLabel: '5 dots in a circle, one for each site',
-      },
-      {
-        unit: 'ha',
-        text: 'of forest protected with local communities.',
-        illustrationLabel: '5 dots, each representing 1,000 hectares',
-      },
-      {
-        text: 'trees planted.',
-        illustrationLabel: 'Growing bars for the number of trees planted',
-      },
-      {
-        prefix: '≈',
-        text: 'people directly supported.',
-        illustrationLabel: 'Two figures, for the people supported',
-      },
+    statIllustrations: [
+      '30 lines, one for each year in the field',
+      '5 dots in a circle, one for each site',
+      '5 dots, each representing 1,000 hectares',
+      'Growing bars for the number of trees planted',
+      'Two figures, for the people supported',
     ],
     approach: {
       ...fr.home.approach,
