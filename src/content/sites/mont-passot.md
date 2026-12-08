@@ -6,32 +6,38 @@ photo: ../../assets/photos/site-mont-passot.jpg
 photoAlt: "Un couple de lémurs macaco dans les arbres : le mâle noir et la femelle rousse aux favoris blancs"
 summary: "Les hauteurs sacrées de l'île aux parfums : des lacs de cratère qui alimentent Nosy Be en eau, sauvés grâce aux communautés et à la filière ylang-ylang."
 
-# ---- Fiche du site (source : présentation PDF de l'ONG, 2026) ----
-tagline: les lacs qui abreuvent Nosy Be.
-intro: "Sur les hauteurs de Nosy Be, des lacs de cratère sacrés entourés de forêt. Ils gardent l'eau douce de l'île et des espèces qui ne vivent nulle part ailleurs."
+# ---- Fiche du site (corrections de l'ONG, décembre 2026) ----
+tagline: les lacs sacrés de Nosy Be
+intro: "Au sommet de Nosy Be, huit lacs de cratère sacrés, entourés de forêt. Les habitants les ont sauvés de l'érosion. Aidez-nous à consolider ce succès."
 story:
   titleStrong: Des lacs menacés,
-  titleLight: un paysage restauré.
+  titleLight: un paysage restauré par ses habitants
   paragraphs:
-    - "Il y a quelques années, la déforestation des versants et les cultures sur les berges menaçaient les lacs. L'érosion dégradait la qualité de l'eau."
-    - "Depuis plus de quinze ans, nous accompagnons les communautés. Filière d'huile essentielle d'ylang-ylang, reboisement des versants, associations locales renforcées : la tendance s'est inversée."
-    - "Aujourd'hui, la baisse des prix sur les marchés internationaux fragilise les filières locales. Il faut consolider ce modèle pour qu'il dure."
+    - "Il y a quelques années, la déforestation des versants et les cultures sur les berges menaçaient les lacs du Mont-Passot. Sans arbres pour retenir les sols, l'érosion envasait les lacs et dégradait la qualité de l'eau."
+    - "Les habitants ont choisi d'agir. Ils ont reboisé les versants, éloigné leurs cultures des berges et développé une filière d'huile essentielle d'ylang-ylang compatible avec la forêt. Leurs associations se sont renforcées. Nous les avons accompagnés dans cette démarche. Aujourd'hui, le paysage se restaure."
+challenge:
+  eyebrow: L'enjeu aujourd'hui
+  titleStrong: Un succès menacé
+  titleLight: par la baisse des prix
+  paragraphs:
+    - "Sur Nosy Be, « l'île aux parfums », l'ylang-ylang fait vivre de nombreuses familles. C'est parce que cette fleur leur rapporte un revenu que les habitants ont intérêt à garder la forêt debout. Mais la baisse des prix sur les marchés internationaux fragilise ce modèle. Si l'ylang-ylang ne rapporte plus assez, la pression sur la forêt reviendra."
+    - "Les producteurs cherchent des débouchés plus justes et d'autres activités compatibles avec la protection des lacs. Nous les aidons à les trouver."
 location: "Hauteurs de l'île de Nosy Be (13°19′ S, 48°13′ E)"
 habitat: "Lacs de cratère sacrés entourés de forêts relictuelles"
 # Valeurs dans src/data/chiffres.ts (SITE_FIGURES['mont-passot']).
 figures:
-  - { key: hectares, text: protégés sur le site. }
+  - { key: lakes, text: "lacs de cratère sacrés." }
+  - { key: hectares, text: protégés. }
   - { key: naturalForest, text: "de forêt naturelle autour des lacs." }
-  - { key: lakes, text: "lacs de cratère, réserve d'eau douce de l'île." }
-  - { key: vertebrateSpecies, atLeast: true, text: "espèces de vertébrés recensées, dont 3 lémuriens." }
-  - { key: threatenedSpecies, text: "espèces au statut défavorable sur la liste rouge de l'UICN." }
-  - { key: years, atLeast: true, text: d'accompagnement des communautés. }
-speciesLead: "3 espèces de lémuriens, 5 poissons remarquables, 21 reptiles et amphibiens et 39 oiseaux vivent au Mont-Passot. Plusieurs n'existent qu'à Nosy Be."
+  - { key: reforested, text: "de versants reboisés." }
+  - { key: vertebrateSpecies, approx: true, text: "espèces de vertébrés, dont 14 menacées." }
+  - { key: years, atLeast: true, text: "aux côtés des communautés." }
+speciesLead: "3 espèces de lémuriens, 5 poissons remarquables, 21 reptiles et amphibiens et 39 oiseaux vivent au Mont-Passot. Plusieurs ne vivent qu'à Nosy Be."
 species:
   - name: Lepilemur tymerlachsoni
     type: animal
     status: CR
-    text: Un lémurien endémique de Nosy Be, qu'on ne trouve nulle part ailleurs.
+    text: Un petit lémurien nocturne qui ne vit qu'à Nosy Be.
     photo: ../../assets/photos/especes/lepilemur-tymerlachsoni.jpg
     photoAlt: Un lépilémur et son petit accrochés à un tronc
     photoPosition: 50% 35%
@@ -39,34 +45,34 @@ species:
   - name: Paretroplus kieneri
     type: poisson
     status: VU
-    text: Un poisson des lacs, strictement endémique de Nosy Be.
+    text: "Un poisson des lacs, qui dépend directement de la qualité de l'eau."
   - name: Rhombophryne testudo
     type: animal
     status: EN
-    text: Une grenouille strictement endémique de Nosy Be.
+    text: Une grenouille rare, menacée par la disparition de la forêt.
     photo: ../../assets/photos/especes/rhombophryne-testudo.jpg
     photoAlt: Une grenouille Rhombophryne testudo posée sur la terre
     photoPosition: 50% 50%
     credit: { author: Markus A. Roesch }
-actionsLead: "Préserver les lacs, les forêts et les communautés qui en vivent."
+actionsLead: "Ce que font les habitants, avec notre soutien."
+# Une carte par projet : titre, icône et lieux viennent du projet, le texte dit ce qu'il fait ici.
 actions:
-  - icon: trees
-    title: Protéger les bassins versants
-    text: "Restaurer les forêts qui entourent les lacs, lutter contre l'érosion et garder une eau de qualité."
-    project: lacs-sacres
-  - icon: sprout
-    title: Soutenir les filières durables
-    text: "Accompagner les associations locales et la filière d'huile essentielle d'ylang-ylang, compatible avec la forêt."
-    project: ylang-ylang
-  - icon: flask
-    title: Recherche et suivi écologique
-    text: "Mieux connaître les espèces endémiques des lacs et suivre l'évolution de leurs habitats."
-# groups: à fournir (la présentation parle d'associations locales sans les nommer).
-# partners: à fournir.
+  - { project: lacs-zones-humides, text: "Les habitants ont éloigné leurs cultures des berges pour limiter l'érosion. Nous les aidons à suivre la qualité de l'eau." }
+  - { project: reboisement, text: "Ils ont déjà reboisé 15 ha de versants autour des lacs." }
+  - { project: huiles-essentielles, text: "Les producteurs d'ylang-ylang distillent une huile de qualité sans défricher. Nous les accompagnons dans la recherche de débouchés." }
+  - { project: suivi-scientifique, text: "Nous apportons des moyens pour mieux connaître les espèces des lacs et suivre l'évolution de leurs habitats." }
+groups:
+  lead: "Ce sont les habitants des villages qui entourent les lacs qui protègent le site. Nous sommes à leurs côtés."
+  items:
+    - { name: VOI Avotra Bemapaza, icon: gestion }
+    - { name: VOI Maromaniry, icon: gestion }
+    - { name: Les producteurs d'ylang-ylang, icon: huiles }
+# Pas de partenaires à annoncer (ONG, décembre 2026) : bloc masqué.
+partners: []
 cta:
-  titleStrong: Soutenir le Mont-Passot,
-  titleLight: c'est protéger l'eau de toute une île.
-  text: "Votre don préserve un écosystème unique au monde et la ressource en eau dont dépendent les habitants de Nosy Be."
+  titleStrong: Soutenez les habitants
+  titleLight: du Mont-Passot
+  text: "Votre don soutient les familles qui reboisent les versants, protègent les lacs et vivent de l'ylang-ylang."
 
 # Position du repère sur la carte du pays, en % de sa largeur (x) et de sa hauteur (y).
 mapPosition: { x: 67.52, y: 12.03 }

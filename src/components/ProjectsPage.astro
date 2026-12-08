@@ -1,15 +1,20 @@
 ---
 /**
  * Page « Nos projets », commune aux deux langues (/projets et /en/projets).
- * Textes dans src/i18n (clé projets), projets dans src/content/projets.
+ * Textes dans src/i18n (clé projets), projets dans src/content/projets (traduction
+ * anglaise dans src/content/projets-en). Bloc « Un modèle, plusieurs sites » : chiffres
+ * calculés sur la collection. Cartes rangées par catégorie, dans l'ordre de PROJECT_THEMES.
  * Filtres par thème et par pays côté client ; sans JS, tous les projets
  * s'affichent et les filtres restent masqués.
  */
-import { getCollection } from 'astro:content';
+import Globe from '@lucide/astro/icons/globe';
+import Layers from '@lucide/astro/icons/layers';
+import MapPin from '@lucide/astro/icons/map-pin';
 import { COUNTRIES, PROJECT_THEMES } from '../data/projets';
 import { donatePath, fieldPath, pagePath, projectPath } from '../data/navigation';
 import { getLang, localeUrl, t } from '../i18n';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { getProjects, getSites, projectPlaces } from '../lib/content';
 import Breadcrumb from './Breadcrumb.astro';
 import Button from './Button.astro';
 import CountryFlag from './CountryFlag.astro';
@@ -19,6 +24,7 @@ import PageHero from './PageHero.astro';
 import PhotoBanner from './PhotoBanner.astro';
 import ProjectPhotoCard from './ProjectPhotoCard.astro';
 import SectionHeading from './SectionHeading.astro';
+import StatCard from './StatCard.astro';
 
 import heroKollo from '../assets/photos/engager-donner.jpg';
 import ctaVolontaires from '../assets/photos/engager-entreprises.jpg';
@@ -27,10 +33,21 @@ const lang = getLang(Astro.currentLocale);
 const dict = t(lang);
 const page = dict.projets;
 
-const sites = await getCollection('sites');
+const sites = await getSites(lang);
 const siteNames = new Map(sites.map((site) => [site.id, site.data.name]));
 
-const projects = (await getCollection('projets')).sort((a, b) => a.data.order - b.data.order);
+// Par catégorie (ordre de PROJECT_THEMES), puis dans l'ordre des projets.
+const projects = (await getProjects(lang)).sort(
+  (a, b) => PROJECT_THEMES.indexOf(a.data.theme) - PROJECT_THEMES.indexOf(b.data.theme) || a.data.order - b.data.order,
+);
+
+// « Un modèle, plusieurs sites » : projets, projets menés sur au moins deux sites (les villages du
+// Burkina Faso comptent pour un site), modèles partagés entre les deux pays.
+const modelStats = [
+  { Icon: Layers, value: projects.length, text: page.model.projects },
+  { Icon: MapPin, value: projects.filter(({ data }) => data.sites.length >= 2).length, text: page.model.multiSite },
+  { Icon: Globe, value: projects.filter(({ data }) => data.countries.length === COUNTRIES.length).length, text: page.model.shared },
+];
 
 const countLabel = (count: number) => (count > 1 ? page.list.countMany : page.list.countOne).replace('{count}', String(count));
 
@@ -68,6 +85,21 @@ const breadcrumb = [{ label: dict.ui.breadcrumbHome, href: localeUrl(lang) }];
       image={heroKollo}
       imageAlt={page.hero.imageAlt}
     />
+
+    <section class="section" aria-labelledby="modele-titre">
+      <div class="container model">
+        <SectionHeading id="modele-titre" strong={page.model.titleStrong} light={page.model.titleLight} lead={page.model.text} />
+        <div class="model__figures" aria-label={page.model.label} role="group">
+          {
+            modelStats.map(({ Icon, ...stat }) => (
+              <StatCard {...stat}>
+                <Icon slot="icon" size={28} />
+              </StatCard>
+            ))
+          }
+        </div>
+      </div>
+    </section>
 
     <section class="section section--tinted" aria-labelledby="liste-titre">
       <div
@@ -114,7 +146,7 @@ const breadcrumb = [{ label: dict.ui.breadcrumbHome, href: localeUrl(lang) }];
                   theme={data.theme}
                   themeLabel={page.themes[data.theme]}
                   countries={data.countries.map((country) => ({ id: country, label: page.countries[country] }))}
-                  sites={[...data.sites.map((ref) => siteNames.get(ref.id) ?? ref.id), ...data.otherSites]}
+                  sites={projectPlaces(project, siteNames)}
                   sitesLabel={page.list.sitesLabel}
                   image={data.photo}
                   imagePosition={data.photoPosition}
@@ -153,6 +185,9 @@ const breadcrumb = [{ label: dict.ui.breadcrumbHome, href: localeUrl(lang) }];
 </BaseLayout>
 
 <script>
+  import { initStats } from '../scripts/stats';
+  initStats();
+
   /*
    * Filtre des projets : un thème et un pays à la fois (« all » : pas de filtre).
    * Le filtre se lit et s'écrit dans l'URL (?theme=sante&pays=burkina-faso),
@@ -221,6 +256,18 @@ const breadcrumb = [{ label: dict.ui.breadcrumbHome, href: localeUrl(lang) }];
     display: flex;
     flex-direction: column;
     gap: var(--space-8);
+  }
+
+  .model {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+  }
+
+  .model__figures {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+    gap: var(--space-5);
   }
 
   .list-head {

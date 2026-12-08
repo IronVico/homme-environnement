@@ -4,7 +4,8 @@
  * la langue de Astro.currentLocale (/ = français, /en/ = anglais).
  */
 import { getCollection } from 'astro:content';
-import { donatePath, ongPath, pagePath } from '../data/navigation';
+import { HOME } from '../data/chiffres';
+import { contactPath, donatePath, pagePath } from '../data/navigation';
 import { getLang, t } from '../i18n';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CountryCard from './CountryCard.astro';
@@ -33,25 +34,28 @@ const lang = getLang(Astro.currentLocale);
 const dict = t(lang);
 const { home } = dict;
 
-// Chiffres (identiques dans toutes les langues). 400 000 arbres : À CONFIRMER avec l'ONG.
+// Chiffres clés (identiques dans toutes les langues, src/data/chiffres.ts), dans l'ordre de home.stats.
 const statValues = [
-  { value: 30, illustration: 'ring' },
-  { value: 400000, illustration: 'bars' },
-  { value: 5000, illustration: 'dots' },
+  { value: HOME.years, illustration: 'ring' },
+  { value: HOME.madagascarSites, illustration: 'sites' },
+  { value: HOME.hectares, illustration: 'dots' },
+  { value: HOME.treesPlanted, illustration: 'bars' },
+  { value: HOME.peopleSupported, illustration: 'families' },
 ] as const;
 
 const stats = statValues.map((stat, i) => {
-  const text = home.stats[i]!;
-  return { ...stat, unit: text.unit, text: text.text, illustrationLabel: text.illustrationLabel };
+  const { text, ...label } = home.stats[i]!;
+  return { ...stat, ...label, text: text.replace('{villages}', String(HOME.burkinaVillages)) };
 });
 
 const pillarImages = [pilierBiodiversite, pilierEconomie, pilierResponsabilisation];
 const pillars = home.approach.pillars.map((pillar, i) => ({ ...pillar, image: pillarImages[i]! }));
 
+// Dans l'ordre de home.engage.cards : particuliers (don), entreprises, terrain (« Contactez-nous »).
 const engageMedia = [
   { href: donatePath(lang), image: engagerDonner, imagePosition: '40% 60%' },
-  { href: pagePath(lang, 'stages'), image: engagerTerrain, imagePosition: '50% 30%' },
   { href: pagePath(lang, 'entreprises'), image: engagerEntreprises, imagePosition: '50% 40%' },
+  { href: contactPath(lang, 'stage'), image: engagerTerrain, imagePosition: '50% 30%' },
 ];
 const engagements = home.engage.cards.map((card, i) => ({ ...card, ...engageMedia[i]! }));
 
@@ -72,7 +76,7 @@ const madagascarSites = (await getCollection('sites', ({ data }) => data.country
       lead={home.hero.lead}
       image={heroArtisane}
       imageAlt={home.hero.imageAlt}
-      secondaryCta={{ label: home.hero.secondaryCta, href: '#' }}
+      secondaryCta={{ label: home.hero.secondaryCta, href: pagePath(lang, 'projets') }}
     />
 
     <StatsBand stats={stats} />
@@ -83,7 +87,7 @@ const madagascarSites = (await getCollection('sites', ({ data }) => data.country
           id="approche-titre"
           strong={home.approach.titleStrong}
           light={home.approach.titleLight}
-          link={{ label: home.approach.link, href: ongPath(lang, 'approach') }}
+          link={{ label: home.approach.link, href: pagePath(lang, 'ong') }}
         />
         <div class="grid grid--pillars">
           {pillars.map((pillar) => <PillarCard {...pillar} />)}
@@ -93,12 +97,13 @@ const madagascarSites = (await getCollection('sites', ({ data }) => data.country
 
     <section class="section section--tinted" aria-labelledby="actions-titre">
       <div class="container stack">
-        <SectionHeading id="actions-titre" strong={home.actions.title} link={{ label: home.actions.link, href: '#' }} /> {/* TODO page « Nos sites » */}
+        {/* Pas de lien « Tous nos sites » tant qu'il n'existe pas de page « Nos sites » : les trois cartes mènent déjà à chaque pays. */}
+        <SectionHeading id="actions-titre" strong={home.actions.title} />
         <div class="countries">
           <CountryCard
             class="countries__main"
             name={home.actions.madagascar.name}
-            description={home.actions.madagascar.description.replace('{count}', String(madagascarSites.length))}
+            description={home.actions.madagascar.description.replace('{count}', String(HOME.madagascarSites))}
             sites={madagascarSites}
             href={pagePath(lang, 'madagascar')}
             image={paysMadagascar}

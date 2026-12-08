@@ -24,9 +24,11 @@ interface Props {
   /** Texte lu par les lecteurs d'écran à la place de la flèche (« Voir la fiche »). */
   linkLabel: string;
   selected?: boolean;
+  /** Accroche affichée en entier (texte propre à un projet), sans coupure à 2 lignes. */
+  fullSummary?: boolean;
 }
 
-const { id, num, name, summary, image, imagePosition = '50% 40%', figure, figureMissing, href, linkLabel, selected = false } =
+const { id, num, name, summary, image, imagePosition = '50% 40%', figure, figureMissing, href, linkLabel, selected = false, fullSummary = false } =
   Astro.props;
 ---
 
@@ -46,7 +48,7 @@ const { id, num, name, summary, image, imagePosition = '50% 40%', figure, figure
         <span class="site-card__num" aria-hidden="true">{num}</span>
         <span class="site-card__name">{name}</span>
       </span>
-      <span class="site-card__summary">{summary}</span>
+      <span class:list={['site-card__summary', { 'site-card__summary--full': fullSummary }]}>{summary}</span>
       <span class="site-card__footer">
         <span class="site-card__figure">
           {figure && <MapIcon class="site-card__figure-icon" size={16} />}
@@ -149,6 +151,12 @@ const { id, num, name, summary, image, imagePosition = '50% 40%', figure, figure
     overflow: hidden;
     font-size: 14px;
     line-height: 1.5;
+  }
+
+  /* Texte propre à un projet (fiche projet, « Où ») : lu en entier. */
+  .site-card__summary--full {
+    display: block;
+    overflow: visible;
   }
 
   /* Surface protégée à gauche, flèche vers la fiche à droite, sous un filet. */

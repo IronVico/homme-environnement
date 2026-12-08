@@ -81,7 +81,6 @@ const moreCards = [
               <h3 class="way__title">{page.ways.write}</h3>
               <p class="way__text">
                 <a class="way__email" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
-                {' '}<TodoPill>{page.todo.toConfirm}</TodoPill>
               </p>
             </div>
           </div>
@@ -123,7 +122,7 @@ const moreCards = [
             <div class="way__body">
               <h3 class="way__title">{page.ways.social}</h3>
               <p class="way__text way__text--sm">
-                {page.ways.socialText} <TodoPill>{page.todo.accounts}</TodoPill>
+                {page.ways.socialText}
               </p>
               <ul class="socials" role="list">
                 {

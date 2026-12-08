@@ -49,7 +49,7 @@ export const STAGES_EMAIL = 'contact.vsc@homme-environnement.org';
 
 /**
  * Adresse générale de l'ONG, affichée sur la page Contact (et lien mailto de secours si le
- * formulaire ne part pas). TODO ONG : confirmer l'adresse.
+ * formulaire ne part pas). Confirmée par l'ONG (recette de décembre 2026).
  */
 export const CONTACT_EMAIL = 'contact@homme-environnement.org';
 
@@ -106,17 +106,18 @@ export function donatePath(lang: Lang): string {
 }
 
 /**
- * « Venir sur le terrain » : la page Stages et volontariat, à la section des sites.
+ * « Venir sur le terrain » : la page Stages et volontariat, en haut de page (recette de l'ONG :
+ * l'ancre #sites faisait arriver au milieu de la page).
  * TODO offre de séjour (écotourisme) : renvoyer vers la section du site (`site` est déjà passé).
  */
 export function fieldPath(lang: Lang, _site?: string): string {
-  return `${pagePath(lang, 'stages')}#sites`;
+  return pagePath(lang, 'stages');
 }
 
 export const SOCIAL_URLS = {
-  linkedin: '#', // TODO URL de la page LinkedIn de l'ONG
-  facebook: '#', // TODO URL de la page Facebook de l'ONG
-  instagram: '#', // TODO URL du compte Instagram de l'ONG (page Contact ; compte à confirmer)
+  linkedin: 'https://www.linkedin.com/company/hommeetenvironnement/',
+  facebook: 'https://www.facebook.com/hommeetenvironnement',
+  instagram: '#', // TODO ONG : URL du compte Instagram (pas affiché tant qu'il n'y en a pas)
 };
 
 /** Sections de la page L'ONG (ancres) : footer, sous-menu du header et accueil. */
@@ -134,7 +135,7 @@ const FOOTER_HREFS = [
   // « Plantes aromatiques » : thème Filières durables (ylang-ylang), en attendant d'aligner le libellé.
   [
     projectsByTheme('conservation'),
-    projectsByTheme('reboisement'),
+    projectsByTheme('restauration'),
     projectsByTheme('sante'),
     projectsByTheme('filieres'),
     PAGES.projets,

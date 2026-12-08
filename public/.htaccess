@@ -43,6 +43,12 @@ ErrorDocument 504 /500.html
   # À compléter avec les URL de l'ancien site WordPress à mesure que les pages cibles existent.
   RewriteRule ^(en/)?actions/madagascar/?$ /$1sites/madagascar/ [R=301,L]
   RewriteRule ^madagascar/?$ /sites/madagascar/ [R=301,L]
+  # Pages renommées ou fusionnées (corrections de l'ONG, décembre 2026).
+  RewriteRule ^(en/)?projets/lacs-sacres/?$ /$1projets/lacs-zones-humides/ [R=301,L]
+  RewriteRule ^(en/)?projets/ylang-ylang/?$ /$1projets/huiles-essentielles/ [R=301,L]
+  RewriteRule ^(en/)?projets/(chaines-de-valeur|eau-potable-solaire)/?$ /$1projets/ [R=301,L]
+  RewriteRule ^(en/)?sites/madagascar/angodroabe/?$ /$1sites/madagascar/ambalakalanoro/ [R=301,L]
+  RewriteRule ^(en/)?sites/burkina-faso/kollo-guiaro/?$ /$1sites/burkina-faso/ [R=301,L]
 </IfModule>
 
 <IfModule mod_mime.c>
@@ -70,6 +76,12 @@ ErrorDocument 504 /500.html
     Header set Cache-Control "public, max-age=31536000, immutable"
   </If>
   # Police auto-hébergée : un an (renommer le fichier si on la remplace).
+  # Backoffice : jamais indexé, jamais mis en cache.
+  <If "%{REQUEST_URI} =~ m#^/admin(/|$)#">
+    Header set X-Robots-Tag "noindex, nofollow"
+    Header set Cache-Control "no-cache"
+  </If>
+
   <If "%{REQUEST_URI} =~ m#^/fonts/#">
     Header set Cache-Control "public, max-age=31536000"
   </If>

@@ -170,7 +170,7 @@ Rules to follow for every new page (WCAG 2.2 AA, light and dark modes, checks be
 - **Contact form** (`/contact` page): see the next section.
 - **Social networks**: placeholder LinkedIn and Facebook URLs in `SOCIAL_URLS` ([`src/data/navigation.ts`](src/data/navigation.ts)).
 - **English translation** of the home page (see "Languages").
-- **Content**: hard-coded in `src/pages/index.astro` for now; move to Markdown / a CMS to be decided.
+- **Content**: sites and projects are editable in the back office (`/admin`, see "Back office"); the rest is still in `src/data/*.ts` and `src/i18n/*.ts`.
 - **Inner pages**: all links point to `#`.
 
 ## Contact form
@@ -188,6 +188,48 @@ Sending settings: a `contact-config.php` file, **never in the repository**, uplo
 | `user` / `pass` | Full address and password of the sending mailbox |
 
 While it is missing (and with `npm run dev`, which does not run PHP), sending fails gracefully: the page offers to send the message from the visitor's own email app (prefilled `mailto` link). Failures are written to the hosting's PHP error log (without the message content).
+
+## Back office (CMS)
+
+The NGO edits content at **`/admin`** with [Sveltia CMS](https://sveltiacms.app) (version pinned in [`public/admin/index.html`](public/admin/index.html)). It is a Git-based CMS: no database, the site stays static. Each "Publish" is a commit on `main` made with the NGO's own GitHub account, which triggers the usual deployment. User guide for the NGO (French): [`docs/notice-backoffice.md`](docs/notice-backoffice.md).
+
+- **Configuration**: [`public/admin/config.yml`](public/admin/config.yml). Editable today: site pages (`src/content/sites`) and projects (`src/content/projets`), and their English translations (`src/content/sites-en`, `projets-en`: texts only, merged item by item with the French file, see `src/lib/content.ts`). The fields mirror [`src/content.config.ts`](src/content.config.ts): **a field added to a schema must be added to `config.yml` too**. Fields missing from `config.yml` are kept as they are on save, but YAML comments inside the frontmatter are lost.
+- **Photos** uploaded in the CMS go to `src/assets/photos/` (converted to WebP in the browser, max 2400 px) and are optimised by Astro at build time.
+- **Isolation**: no link from the public site, `noindex` (meta tag and `X-Robots-Tag` header in `public/.htaccess`), not in the sitemap (static file in `public/`, not an Astro page) nor in the Open Graph images. It stays in the production build: the NGO edits from the live site.
+- **Updating Sveltia**: change the version in the script URL of `public/admin/index.html`, then recompute its `integrity` hash:
+  `curl -sL https://unpkg.com/@sveltia/cms@X.Y.Z/dist/sveltia-cms.js | openssl dgst -sha384 -binary | openssl base64 -A`
+
+### GitHub sign-in (OAuth)
+
+GitHub needs a small server step to exchange the sign-in code for a token (the app secret must never reach the browser): [`public/api/cms-auth.php`](public/api/cms-auth.php), `base_url: https://www.homme-environnement.org` and `auth_endpoint: api/cms-auth.php` in `config.yml`. The callback URL of the OAuth app must be `https://www.homme-environnement.org/api/cms-auth.php` (one URL per app: change it from the former Vercel address at the switch). Signing in therefore only works once `www` serves this site, not on a test subdomain. The token is only sent to the page's own origin (plus `CMS_ALLOWED_ORIGINS`), and it is scoped to `public_repo` (the repository is public; use `repo` if it becomes private).
+
+Settings:
+
+| Variable                   | Purpose |
+| -------------------------- | ------- |
+| `CMS_GITHUB_CLIENT_ID`     | Client ID of the GitHub OAuth app |
+| `CMS_GITHUB_CLIENT_SECRET` | Client secret of that app |
+| `CMS_ALLOWED_ORIGINS`      | Optional: other origins allowed to receive the token, comma-separated |
+
+- The Perso plan has no environment variables: copy [`ovh/cms-auth-config.example.php`](ovh/cms-auth-config.example.php) as `cms-auth-config.php` at the **root of the FTP space**, outside the published folder (ignored by Git). An environment variable, if any, takes precedence.
+
+Local check: `npm run dev`, then `http://localhost:4321/admin/` loads the CMS and its collections; signing in needs the deployed script. Sveltia's "Work with Local Repository" (Chrome/Edge) edits a local clone without signing in.
+
+### Deployment to OVH
+
+[`.github/workflows/deploy-ovh.yml`](.github/workflows/deploy-ovh.yml) builds the site and uploads `dist/` with [`ovh/deploy.sh`](ovh/deploy.sh) (FTPS or SFTP, `lftp`, deletes obsolete files, never touches a WordPress folder). It runs on every push to `main` and by hand (`workflow_dispatch`), but only uploads when the repository variable `OVH_DEPLOY` is `on`.
+
+Repository settings (Settings → Secrets and variables → Actions):
+
+| Name | Kind | Purpose |
+| ---- | ---- | ------- |
+| `OVH_FTP_HOST` | secret | FTP server of the cluster (`ftp.clusterXXX.hosting.ovh.net`) |
+| `OVH_FTP_USER` | secret | FTP login |
+| `OVH_FTP_PASSWORD` | secret | FTP password |
+| `OVH_SSH_KNOWN_HOSTS` | secret | SFTP only, optional: server fingerprint (`known_hosts` line) |
+| `OVH_FTP_DIR` | variable | Site folder, relative to the FTP root (a new folder, not the WordPress `www/`) |
+| `OVH_FTP_PROTOCOL` | variable | `ftps` (default) or `sftp` |
+| `OVH_DEPLOY` | variable | `on` to upload; otherwise the site is only built |
 
 ## Placeholder content (V1 mockup)
 

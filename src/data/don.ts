@@ -4,7 +4,6 @@
  * Les textes (libellés, équivalences rédigées) sont dans src/i18n (clé `don`).
  *
  * Points à confirmer par l'ONG (TODO) :
- * - éligibilité aux reçus fiscaux (réduction d'impôt de 66 %) ;
  * - équivalences « ce que permet votre don » (textes dans src/i18n) ;
  * - objectif et montant collecté de la campagne Ambalakalanoro ;
  * - répartition des dépenses (dernier rapport financier).
@@ -31,8 +30,9 @@ export const DEFAULT_AMOUNT_INDEX = 1;
 export const MIN_AMOUNT = 1;
 
 /**
- * Réduction d'impôt sur le revenu des particuliers (dons aux organismes d'intérêt général).
- * TODO ONG : confirmer que l'association peut délivrer des reçus fiscaux.
+ * Réduction d'impôt sur le revenu des particuliers (dons aux organismes d'intérêt général),
+ * dans la limite de 20 % du revenu imposable. L'association délivre des reçus fiscaux
+ * (confirmé par l'ONG, recette de décembre 2026).
  */
 export const TAX_REDUCTION_RATE = 0.66;
 
