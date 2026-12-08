@@ -65,7 +65,7 @@ const madagascarSites = (await getCollection('sites', ({ data }) => data.country
   .map((site) => site.data.name);
 ---
 
-<BaseLayout title={dict.meta.siteName} description={dict.meta.homeDescription}>
+<BaseLayout title={dict.meta.homeTitle} description={dict.meta.homeDescription}>
   <Header />
 
   <main id="contenu">

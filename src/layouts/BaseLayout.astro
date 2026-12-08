@@ -2,6 +2,7 @@
 import Intro from '../components/Intro.astro';
 import { getLang, languages, localeUrl, pathWithoutLocale, t, type Lang } from '../i18n';
 import { ogImageFor } from '../lib/og';
+import { homeStructuredData } from '../lib/structured-data';
 import '../styles/global.css';
 
 interface Props {
@@ -17,7 +18,8 @@ const SITE_NAME = dict.meta.siteName;
 
 const { title, description, noindex = false } = Astro.props;
 
-const fullTitle = title === SITE_NAME ? title : `${title} | ${SITE_NAME}`;
+// Le titre de l'accueil commence déjà par le nom du site (dict.meta.homeTitle).
+const fullTitle = title.startsWith(SITE_NAME) ? title : `${title} | ${SITE_NAME}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 // Versions de la même page dans chaque langue (balises hreflang).
 const path = pathWithoutLocale(Astro.url.pathname);
@@ -38,6 +40,11 @@ const ogUrl = new URL(og.src, mediaOrigin);
 // Test sur l'URL et non sur `path`, qui vaut aussi « » sur la 404.
 const isHome = /^\/(en\/?)?$/.test(Astro.url.pathname);
 const ogVideo = isHome ? new URL(`/video/partage-accueil-${lang}.mp4`, mediaOrigin) : undefined;
+// Données structurées de l'ONG et du site (src/lib/structured-data.ts), sur l'accueil seulement.
+const structuredData =
+  isHome && Astro.site
+    ? JSON.stringify(homeStructuredData(lang, Astro.site)).replace(/</g, '\\u003c')
+    : undefined;
 ---
 
 <!doctype html>
@@ -74,6 +81,8 @@ const ogVideo = isHome ? new URL(`/video/partage-accueil-${lang}.mp4`, mediaOrig
     <meta name="theme-color" content="#434840" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- Icône des résultats Google : PNG dont le côté est un multiple de 48 px. -->
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="preload" href="/fonts/Rubik-VariableFont_wght.woff2" as="font" type="font/woff2" crossorigin />
@@ -102,6 +111,7 @@ const ogVideo = isHome ? new URL(`/video/partage-accueil-${lang}.mp4`, mediaOrig
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={ogUrl} />
     <meta name="twitter:image:alt" content={og.alt} />
+    {structuredData && <script type="application/ld+json" set:html={structuredData} />}
     <slot name="head" />
   </head>
   <body>

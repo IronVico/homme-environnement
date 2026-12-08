@@ -9,6 +9,7 @@ import type { Dictionary } from './index';
 const en: Dictionary = {
   meta: {
     siteName: 'Man & the Environment',
+    homeTitle: 'Man & the Environment | NGO in Madagascar and Burkina Faso',
     // TODO traduction : description à valider par l'ONG.
     homeDescription:
       'Founded in 1993, Man & the Environment shows in Madagascar and Burkina Faso that fighting poverty and preserving biodiversity can go hand in hand.',
