@@ -66,4 +66,9 @@ KEEP="-x ^\.ovhconfig$ -x ^\.well-known/"
 remote "mkdir -p -f '$DIR/_astro'; mirror --reverse --ignore-time --parallel=4 --verbose dist/_astro '$DIR/_astro'"
 remote "mirror --reverse --delete --parallel=4 --verbose -x ^_astro/ $KEEP dist '$DIR'"
 remote "mirror --reverse --delete --ignore-time --parallel=4 --verbose dist/_astro '$DIR/_astro'"
+# Version de PHP du site (public/.ovhconfig) : exclue de la synchronisation ci-dessus pour ne jamais
+# être supprimée, donc déposée à part.
+if [ -f dist/.ovhconfig ]; then
+  remote "put dist/.ovhconfig -o '$DIR/.ovhconfig'"
+fi
 echo "Déploiement terminé dans « $DIR »."

@@ -2,7 +2,7 @@
 /**
  * Pages du lab : /lab/ (accueil) et /lab/couleurs/, /lab/button/… Contenu dans src/components/lab/,
  * liste dans src/lib/lab-nav.ts. Aucune page générée en production (LAB_ENABLED) : le lab
- * n'existe qu'en local et sur les previews Vercel.
+ * n'existe qu'en local et dans un build de recette (SITE_ENV=preview).
  */
 import type { GetStaticPaths } from 'astro';
 import LabAccueil from '../../components/lab/LabAccueil.astro';
