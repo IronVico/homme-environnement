@@ -40,14 +40,16 @@
       "role": {
         "fr": "Trésorière & responsable communication",
         "en": "Treasurer & head of communications"
-      }
+      },
+      "photo": "/src/assets/photos/equipe/jessica-lucas.webp"
     },
     {
       "name": "Paul Le Bourligu",
       "role": {
         "fr": "Coordination & recherche de financements",
         "en": "Coordination & fundraising"
-      }
+      },
+      "photo": "/src/assets/photos/equipe/img_0775.webp"
     }
   ],
   "madagascar": [
