@@ -8,7 +8,8 @@
     "quote": {
       "fr": "Innover pour que chaque action génère un impact positif réel et durable.",
       "en": "Innovating so that every action creates a real and lasting positive impact."
-    }
+    },
+    "photo": "/src/assets/photos/equipe/olivier-behra.webp"
   },
   "france": [
     {
@@ -16,14 +17,16 @@
       "role": {
         "fr": "Fondateur & responsable stratégique",
         "en": "Founder & head of strategy"
-      }
+      },
+      "photo": "/src/assets/photos/equipe/olivier-behra.webp"
     },
     {
       "name": "Laurent Bignolas",
       "role": {
         "fr": "Président",
         "en": "President"
-      }
+      },
+      "photo": "/src/assets/photos/equipe/outremer_2024_07_30_452971525-992673346195143-4647378327200187358-n-66a8e20504354769926289.webp"
     },
     {
       "name": "Denis Huber",
