@@ -7,7 +7,7 @@
     },
     "quote": {
       "fr": "Innover pour que chaque action génère un impact positif réel et durable.",
-      "en": "Innovating so that every action creates a real and lasting positive impact."
+      "en": "Innovate so that every action generates a real and lasting positive impact."
     },
     "photo": "/src/assets/photos/equipe/olivier-behra.webp"
   },
@@ -15,8 +15,8 @@
     {
       "name": "Olivier Behra",
       "role": {
-        "fr": "Fondateur & responsable stratégique",
-        "en": "Founder & head of strategy"
+        "fr": "Fondateur & Responsable Stratégique",
+        "en": "Founder & Head of Strategy"
       },
       "photo": "/src/assets/photos/equipe/olivier-behra.webp"
     },
@@ -24,7 +24,7 @@
       "name": "Laurent Bignolas",
       "role": {
         "fr": "Président",
-        "en": "President"
+        "en": "Chairman"
       },
       "photo": "/src/assets/photos/equipe/outremer_2024_07_30_452971525-992673346195143-4647378327200187358-n-66a8e20504354769926289.webp"
     },
@@ -32,21 +32,21 @@
       "name": "Denis Huber",
       "role": {
         "fr": "Vice-président",
-        "en": "Vice-president"
+        "en": "Deputy Chairman"
       }
     },
     {
       "name": "Jessica Lucas",
       "role": {
         "fr": "Trésorière & responsable communication",
-        "en": "Treasurer & head of communications"
+        "en": "Treasurer & Head of Communications"
       },
       "photo": "/src/assets/photos/equipe/jessica-lucas.webp"
     },
     {
       "name": "Paul Le Bourligu",
       "role": {
-        "fr": "Coordination & recherche de financements",
+        "fr": "Coordination & Recherche de financements",
         "en": "Coordination & fundraising"
       },
       "photo": "/src/assets/photos/equipe/img_0775.webp"
@@ -56,8 +56,8 @@
     {
       "name": "Saroy Rasoloson",
       "role": {
-        "fr": "Directrice exécutive à Madagascar",
-        "en": "Executive director in Madagascar"
+        "fr": "Directrice Exécutive à Madagascar",
+        "en": "Executive Director in Madagascar"
       },
       "photo": "/src/assets/photos/equipe/equipe_portrait_saroy_rasoloson_01.webp"
     },
@@ -65,7 +65,7 @@
       "name": "Myora Andriamihaja",
       "role": {
         "fr": "Coordinatrice de programme",
-        "en": "Programme coordinator"
+        "en": "Programme Coordinator"
       },
       "photo": "/src/assets/photos/equipe/equipe_portrait_myora_andrihamihaja_02.webp"
     },
@@ -73,7 +73,7 @@
       "name": "Mahefason Razafimahatratra",
       "role": {
         "fr": "Président",
-        "en": "President"
+        "en": "Madagascar Chairman"
       },
       "photo": "/src/assets/photos/equipe/equipe_portrait_mahefason_razafimahatratra_02.webp"
     },
@@ -81,15 +81,15 @@
       "name": "Marc Gansuana",
       "role": {
         "fr": "Consultant stratégie & opérationnel",
-        "en": "Strategy & operations consultant"
+        "en": "Strategy & Operations Consultant"
       },
       "photo": "/src/assets/photos/equipe/marc-gansuana.webp"
     },
     {
       "name": "Nabih Rabeharisoa",
       "role": {
-        "fr": "Communication & dynamisation",
-        "en": "Communications & community engagement"
+        "fr": "Communication & Dynamisation",
+        "en": "Communications & Community Engagement"
       },
       "photo": "/src/assets/photos/equipe/equipe_portrait_day_nabih_01.webp"
     },
@@ -97,7 +97,7 @@
       "name": "Sophie Rakotomalala",
       "role": {
         "fr": "Développement des programmes sociaux",
-        "en": "Social programme development"
+        "en": "Social Programmes Development"
       },
       "photo": "/src/assets/photos/equipe/equipe_portrait_sophie_rakotomalala-02.webp"
     },
@@ -105,7 +105,7 @@
       "name": "Julien Rajaonarison",
       "role": {
         "fr": "Environnement & production durable",
-        "en": "Environment & sustainable production"
+        "en": "Environment & Sustainable Production"
       },
       "photo": "/src/assets/photos/equipe/equipe_portrait_julien_rajaonarison_02.webp"
     }
