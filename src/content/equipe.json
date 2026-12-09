@@ -58,49 +58,56 @@
       "role": {
         "fr": "Directrice exécutive à Madagascar",
         "en": "Executive director in Madagascar"
-      }
+      },
+      "photo": "/src/assets/photos/equipe/equipe_portrait_saroy_rasoloson_01.webp"
     },
     {
       "name": "Myora Andriamihaja",
       "role": {
         "fr": "Coordinatrice de programme",
         "en": "Programme coordinator"
-      }
+      },
+      "photo": "/src/assets/photos/equipe/equipe_portrait_myora_andrihamihaja_02.webp"
     },
     {
       "name": "Mahefason Razafimahatratra",
       "role": {
         "fr": "Président",
         "en": "President"
-      }
+      },
+      "photo": "/src/assets/photos/equipe/equipe_portrait_mahefason_razafimahatratra_02.webp"
     },
     {
       "name": "Marc Gansuana",
       "role": {
         "fr": "Consultant stratégie & opérationnel",
         "en": "Strategy & operations consultant"
-      }
+      },
+      "photo": "/src/assets/photos/equipe/marc-gansuana.webp"
     },
     {
       "name": "Nabih Rabeharisoa",
       "role": {
         "fr": "Communication & dynamisation",
         "en": "Communications & community engagement"
-      }
+      },
+      "photo": "/src/assets/photos/equipe/equipe_portrait_day_nabih_01.webp"
     },
     {
       "name": "Sophie Rakotomalala",
       "role": {
         "fr": "Développement des programmes sociaux",
         "en": "Social programme development"
-      }
+      },
+      "photo": "/src/assets/photos/equipe/equipe_portrait_sophie_rakotomalala-02.webp"
     },
     {
       "name": "Julien Rajaonarison",
       "role": {
         "fr": "Environnement & production durable",
         "en": "Environment & sustainable production"
-      }
+      },
+      "photo": "/src/assets/photos/equipe/equipe_portrait_julien_rajaonarison_02.webp"
     }
   ],
   "experts": [
