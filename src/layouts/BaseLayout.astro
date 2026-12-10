@@ -3,6 +3,7 @@ import Intro from '../components/Intro.astro';
 import { getLang, languages, localeUrl, pathWithoutLocale, t, type Lang } from '../i18n';
 import { ogImageFor } from '../lib/og';
 import CookieConsent from '../components/CookieConsent.astro';
+import QuestionBubble from '../components/QuestionBubble.astro';
 import { GA_ID } from '../data/mesure-audience';
 import { homeStructuredData } from '../lib/structured-data';
 import '../styles/global.css';
@@ -121,6 +122,7 @@ const structuredData =
     <div class="site">
       <slot />
     </div>
+    <QuestionBubble />
     <script>
       import { initImages } from '../scripts/images';
       import { initIntro } from '../scripts/intro';

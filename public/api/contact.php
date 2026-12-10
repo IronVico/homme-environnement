@@ -123,6 +123,8 @@ function validate_field(string $field, array $values, array $fields): ?string
 {
     if ($field === 'consentement') return $values['consentement'] ? null : 'required';
     $value = trim_text($values[$field]);
+    // Nom facultatif pour les questions de la bulle « Une question ? » (QUESTION_SUBJECT).
+    if ($value === '' && $field === 'nom' && trim_text($values['sujet']) === ($fields['questionSubject'] ?? null)) return null;
     if ($value === '') return 'required';
     if ($field === 'sujet') return array_key_exists($value, $fields['subjects']) ? null : 'required';
     if (mb_strlen($value) > (int) $fields['max'][$field]) return 'tooLong';
@@ -281,8 +283,10 @@ $labels = $fields['labels'];
 $subject = $fields['subjects'][trim_text($values['sujet'])];
 $name = one_line($values['nom']);
 $email = trim_text($values['email']);
+// Sans nom (bulle « Une question ? ») : l'adresse le remplace dans l'objet.
+$sender = $name !== '' ? $name : $email;
 $body = implode("\r\n", [
-    "{$labels['name']} : {$name}",
+    "{$labels['name']} : " . ($name !== '' ? $name : '(non indiqué)'),
     "{$labels['email']} : {$email}",
     "{$labels['subject']} : {$subject}",
     'Page : ' . ($lang === 'en' ? 'anglaise' : 'française'),
@@ -295,14 +299,14 @@ $headers = [
     'Date: ' . date(DATE_RFC2822),
     'From: ' . address($fields['siteName'], $config['from']),
     'To: ' . implode(', ', array_map(function (string $to): string { return "<{$to}>"; }, $config['to'])),
-    'Subject: ' . ($subjectHeader = encode_header(one_line("[Site] {$subject} : {$name}"))),
+    'Subject: ' . ($subjectHeader = encode_header(one_line("[Site] {$subject} : {$sender}"))),
     'Message-ID: <' . bin2hex(random_bytes(16)) . "@{$domain}>",
     'MIME-Version: 1.0',
     'Content-Type: text/plain; charset=UTF-8',
     'Content-Transfer-Encoding: base64',
 ];
 // Réponse au visiteur : seulement une adresse sûre pour un en-tête (sinon elle reste dans le message).
-if (filter_var($email, FILTER_VALIDATE_EMAIL)) $headers[] = 'Reply-To: ' . address($name, $email);
+if (filter_var($email, FILTER_VALIDATE_EMAIL)) $headers[] = 'Reply-To: ' . ($name !== '' ? address($name, $email) : "<{$email}>");
 $encodedBody = rtrim(chunk_split(base64_encode($body), 76, "\r\n"));
 $message = implode("\r\n", $headers) . "\r\n\r\n" . $encodedBody;
 
