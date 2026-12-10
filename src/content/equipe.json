@@ -110,8 +110,8 @@
         "en": "Sustainable Architecture"
       },
       "description": {
-        "fr": "Architecte spécialisé dans la construction écologique, la conception bioclimatique et les matériaux naturels, Stéphane Kirkland enseigne à l'École urbaine de Sciences Po Paris et est l'auteur de « Paris Reborn ». Il accompagne la réflexion de l'association sur une architecture qui s'inspire des savoir-faire locaux tout en répondant aux usages d'aujourd'hui.",
-        "en": "Architect specializing in sustainable construction, bioclimatic design, and natural materials, Stéphane Kirkland teaches at the École urbaine at Sciences Po Paris and is the author of *Paris Reborn*. He guides the association’s thinking on architecture that draws inspiration from local expertise while meeting today’s practical needs."
+        "fr": "Architecte spécialisé en construction écologique et bioclimatique, il enseigne à l'École urbaine de Sciences Po Paris.",
+        "en": "Architect specializing in green and bioclimatic construction, he teaches at the École urbaine at Sciences Po Paris."
       },
       "photo": "/src/assets/photos/equipe/1732803553693.webp"
     },
@@ -122,8 +122,8 @@
         "en": "Biochemistry & Natural Cosmetic Components"
       },
       "description": {
-        "fr": "Biochimiste spécialiste de l'industrie cosmétique, Christian Lubrano accompagne L'Homme et l'Environnement depuis plus de 20 ans, depuis l'époque où il dirigeait la recherche sur les actifs naturels chez Yves Rocher. Il est venu à Vohimana et à Ambalakalanoro et conseille l'association sur la recherche et le développement autour des plantes.",
-        "en": "A biochemical specialist in the cosmetics industry, Christian Lubrano has been supporting Man and the Environment for more than 20 years, ever since he headed up research on natural active ingredients at Yves Rocher. He has visited Vohimana and Ambalakalanoro and advises the association on research and development related to plants."
+        "fr": "Biochimiste, ancien directeur de recherche sur les actifs naturels chez Yves Rocher, il conseille l'association depuis plus de 20 ans.",
+        "en": "A biochemist and former head of research into natural active ingredients at Yves Rocher, he has been advising the organisation for over 20 years."
       },
       "photo": "/src/assets/photos/equipe/christian-lubrano.webp"
     },
@@ -132,6 +132,10 @@
       "domain": {
         "fr": "Communication à Impact et Développement",
         "en": "Sustainable Communication & Development"
+      },
+      "description": {
+        "fr": "Consultant en communication à impact, il a cofondé avec Céline Cousteau le Javary Project en Amazonie.",
+        "en": "As a sustainable communications consultant, he co-founded the Javary Project in the Amazon with Céline Cousteau."
       },
       "photo": "/src/assets/photos/equipe/1600953097518.webp"
     },
@@ -142,8 +146,8 @@
         "en": "Forest Ecology & Global Change"
       },
       "description": {
-        "fr": "Responsable de recherche au CNRS à Toulouse, Mélanie Saulnier étudie l'impact du changement global sur les écosystèmes forestiers sensibles et enseigne la biologie, l'écologie et la géographie à l'université. Elle connaît Vohimana pour y avoir passé plusieurs mois pendant ses études, et y a encadré un travail sur la restauration forestière autour des plantes médicinales.",
-        "en": "As a research fellow at the CNRS in Toulouse, Mélanie Saulnier studies the impact of global change on sensitive forest ecosystems and teaches biology, ecology, and geography at the university. She is familiar with Vohimana, having spent several months there during her studies, and supervised a project there on forest restoration focused on medicinal plants."
+        "fr": "Chercheuse au CNRS de Toulouse, elle étudie l'impact du changement global sur les forêts et connaît Vohimana depuis ses études.",
+        "en": "As a researcher at the CNRS in Toulouse, she studies the impact of global change on forests and has known Vohimana since her student days."
       },
       "photo": "/src/assets/photos/equipe/images.webp"
     },
@@ -154,8 +158,8 @@
         "en": "Systemic Design & Narrative"
       },
       "description": {
-        "fr": "Journaliste de formation, Michael Grimm coordonne le programme Systemic Design Labs de l'ETH Zurich, qui propose de relire les crises à travers différentes visions du monde. Il accompagne l'association depuis de nombreuses années et a notamment porté la conception d'un film pour Arte au Burkina Faso.",
-        "en": "Journalist by profession, Michael Grimm coordinates the Systemic Design Labs program at ETH Zurich, which aims to reinterpret crises through different worldviews. He has been involved in the association for many years and, among other things, led the production of a film for Arte in Burkina Faso."
+        "fr": "Journaliste de formation, il coordonne les Systemic Design Labs de l'ETH Zurich et a conçu un film pour Arte au Burkina Faso.",
+        "en": "As a former journalist, he coordinates the Systemic Design Labs at ETH Zurich and has produced a film for Arte in Burkina Faso."
       },
       "photo": "/src/assets/photos/equipe/michael-grimm.webp"
     },
@@ -166,8 +170,8 @@
         "en": "Aromatherapy & Integrated Care"
       },
       "description": {
-        "fr": "Docteur en biologie et aromathérapeute, il est l'auteur de « Huiles essentielles de Madagascar, propriétés et résultats cliniques ». Associé à l'association depuis un premier voyage à Vohimana, il travaille avec les équipes santé du site pour faire avancer les soins intégrés à Madagascar.",
-        "en": "Doctor of Biology and aromatherapist, he is the author of *Essential Oils of Madagascar: Properties and Clinical Results*. He has been involved with the organization since his first trip to Vohimana and works with the site’s healthcare teams to advance integrated care in Madagascar."
+        "fr": "Docteur en biologie et aromathérapeute, il accompagne les équipes santé de Vohimana sur les soins intégrés.",
+        "en": "Doctor of Biology and an aromatherapist, he supports Vohimana’s healthcare teams in the delivery of integrated care."
       },
       "photo": "/src/assets/photos/equipe/michel-pidoux.webp"
     },
@@ -178,7 +182,7 @@
         "en": "Innovation & Healthcare Strategy"
       },
       "description": {
-        "fr": "Cofondatrice et présidente d'Alara Group, Fanny Carbillet a construit son parcours dans le secteur de la santé, avec une base en gestion de l'innovation, stratégie informatique, dosimétrie et physique nucléaire. Engagée dans l'association Ligne Verte Terre de Paix, elle a rencontré l'équipe de L'Homme et l'Environnement et le tradipraticien en chef de Vohimana au Forum des peuples racines, à Strasbourg, en 2025.",
+        "fr": "Cofondatrice et présidente d'Alara Group, elle apporte son expérience de l'innovation dans le secteur de la santé.",
         "en": "As co-founder and president of Alara Group, Fanny Carbillet has built her career in the healthcare sector, drawing on her background in innovation management, IT strategy, dosimetry, and nuclear physics. As an active member of the Ligne Verte Terre de Paix association, she met the team from Man & The Environment and Vohimana’s chief traditional healer at the Indigenous Peoples’ Forum in Strasbourg in 2025."
       },
       "photo": "/src/assets/photos/equipe/images-1.webp"
@@ -190,8 +194,8 @@
         "en": "Communication & CSR"
       },
       "description": {
-        "fr": "Héloïse Belmont construit des stratégies de communication alignées avec la mission sociétale des entreprises, en France et à l'international. Elle a consacré une série de publications Birdeo « People 4 Impact » à l'impact des filières cosmétiques sur la biodiversité, avec L'Homme et l'Environnement.",
-        "en": "Héloïse Belmont develops communication strategies aligned with companies’ social missions, both in France and internationally. She has dedicated a series of Birdeo “People 4 Impact” publications to the impact of the cosmetics industry on biodiversity, in collaboration with Man & The Environment."
+        "fr": "Elle pilote des stratégies de communication et des projets RSE en entreprise, en France et à l'international.",
+        "en": "She leads communication strategies and CSR projects within companies, both in France and internationally."
       },
       "photo": "/src/assets/photos/equipe/heloise-belmont.webp"
     },
@@ -202,8 +206,8 @@
         "en": "Pharmacy, Ethnology, & Clinical Aromatherapy"
       },
       "description": {
-        "fr": "Docteur en pharmacie de l'Université de Strasbourg et docteur en ethnologie, il a été directeur des recherches puis directeur général des Laboratoires Weleda. Membre fondateur de l'Association française d'aromathérapie clinique et cofondateur d'une pharmacie-herboristerie spécialisée en médecine intégrative, il a rejoint l'association après le Forum des peuples racines.",
-        "en": "He holds a Ph.D. in Pharmacy from the University of Strasbourg and a Ph.D. in Ethnology, and served as Director of Research and then General Manager of Weleda Laboratories. A founding member of the French Association of Clinical Aromatherapy and co-founder of a pharmacy and herbal shop specializing in integrative medicine, he joined the association after the Indigenous Peoples’ Forum."
+        "fr": "Docteur en pharmacie et en ethnologie, il a été directeur général des Laboratoires Weleda.",
+        "en": "He holds a PhD in pharmacy and ethnology and was managing director of Weleda Laboratories."
       },
       "photo": "/src/assets/photos/equipe/christian-busser.webp"
     },
@@ -214,8 +218,8 @@
         "en": "Nursing & Women's and Children's Health"
       },
       "description": {
-        "fr": "Infirmière diplômée d'État de l'hôpital Purpan à Toulouse et artiste peintre, Florence Cazanobe mène des projets en Afrique depuis 2006 et dirige l'association Gazelle Harambee depuis fin 2010. Elle a aidé à structurer le centre de santé de Vohimana, en particulier le suivi des accouchements et la santé des femmes et des enfants.",
-        "en": "With a state-certified nursing degree from Purpan Hospital in Toulouse and as a painter, Florence Cazanobe has been leading projects in Africa since 2006 and has headed the Gazelle Harambee association since late 2010. She helped establish the Vohimana health center, focusing particularly on childbirth care and the health of women and children."
+        "fr": "Infirmière, elle a aidé à structurer le centre de santé de Vohimana, notamment pour la santé des femmes et des enfants.",
+        "en": "As a nurse, she helped to organise the Vohimana health centre, particularly with regard to women’s and children’s health."
       },
       "photo": "/src/assets/photos/equipe/1420604.webp"
     },
@@ -226,8 +230,8 @@
         "en": "Phytochemistry & Natural Substances"
       },
       "description": {
-        "fr": "Docteure ès sciences pharmaceutiques de l'Université de Genève, Léonie Pélissier est chercheuse en phytochimie : elle identifie des molécules naturelles et évalue leur potentiel thérapeutique. Après avoir visité Vohimana et Ambalakalanoro, elle accompagne l'association dans la valorisation scientifique de la biodiversité de ses sites.",
-        "en": "Léonie Pélissier, who holds a Ph.D. in Pharmaceutical Sciences from the University of Geneva, is a researcher in phytochemistry: she identifies natural molecules and evaluates their therapeutic potential. After visiting Vohimana and Ambalakalanoro, she is assisting the organization in the scientific assessment of the biodiversity at its sites."
+        "fr": "Chercheuse en phytochimie formée à l'Université de Genève, elle aide à valoriser scientifiquement la biodiversité des sites.",
+        "en": "A researcher in phytochemistry who trained at the University of Geneva, she helps to scientifically promote the biodiversity of different sites."
       },
       "photo": "/src/assets/photos/equipe/pellissier34.webp"
     },
@@ -238,8 +242,8 @@
         "en": "Sustainability & ESG"
       },
       "description": {
-        "fr": "Elle travaille dans l'équipe Développement durable de Pure Trade, sur les packagings et accessoires des grandes marques de luxe et de cosmétique. Elle y structure stratégies RSE, certifications, projets climat et communication responsable, et aide l'association à valoriser son travail.",
-        "en": "She works on Pure Trade’s Sustainable Development team, focusing on packaging and accessories for major luxury and cosmetics brands. In this role, she develops CSR strategies, oversees certifications, manages climate projects and responsible communication initiatives, and helps the organization showcase its work."
+        "fr": "Spécialiste RSE et ESG chez Pure Trade, elle aide l'association à valoriser son travail auprès des entreprises.",
+        "en": "As a CSR and ESG specialist at Pure Trade, she helps the organisation promote its work to businesses."
       },
       "photo": "/src/assets/photos/equipe/laura-betancourt-2026-12-10-10-34-08.webp"
     }
