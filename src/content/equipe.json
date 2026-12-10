@@ -13,14 +13,6 @@
   },
   "france": [
     {
-      "name": "Olivier Behra",
-      "role": {
-        "fr": "Fondateur & Responsable Stratégique",
-        "en": "Founder & Head of Strategy"
-      },
-      "photo": "/src/assets/photos/equipe/olivier-behra.webp"
-    },
-    {
       "name": "Laurent Bignolas",
       "role": {
         "fr": "Président",
@@ -118,7 +110,7 @@
         "en": "Sustainable architecture"
       },
       "description": {
-        "fr": "Expert construction bioclimatique, enseignant à Sciences Po Paris",
+        "fr": "Expert en construction bioclimatique, enseignant à Sciences Po Paris. Il apporte au comité son regard sur la conception de bâtiments adaptés au climat et à leur environnement.",
         "en": "Bioclimatic construction expert, lecturer at Sciences Po Paris"
       },
       "photo": "/src/assets/photos/equipe/1732803553693.webp"
