@@ -106,37 +106,70 @@
     {
       "name": "Stéphane Kirkland",
       "domain": {
-        "fr": "Architecture durable",
+        "fr": "Architecture Durable",
         "en": "Sustainable Architecture"
       },
       "description": {
-        "fr": "Expert en construction bioclimatique et enseignant à Sciences Po Paris, il apporte au comité son regard sur la conception de bâtiments adaptés au climat et à leur environnement.",
-        "en": "Expert in bioclimatic construction and a professor at Sciences Po Paris, he brings to the board his perspective on the design of structures that are tailored to the environment and its climate."
+        "fr": "Architecte spécialisé dans la construction écologique, la conception bioclimatique et les matériaux naturels, Stéphane Kirkland enseigne à l'École urbaine de Sciences Po Paris et est l'auteur de « Paris Reborn ». Il accompagne la réflexion de l'association sur une architecture qui s'inspire des savoir-faire locaux tout en répondant aux usages d'aujourd'hui.",
+        "en": "Architect specializing in sustainable construction, bioclimatic design, and natural materials, Stéphane Kirkland teaches at the École urbaine at Sciences Po Paris and is the author of *Paris Reborn*. He guides the association’s thinking on architecture that draws inspiration from local expertise while meeting today’s practical needs."
       },
       "photo": "/src/assets/photos/equipe/1732803553693.webp"
     },
     {
       "name": "Christian Lubrano",
       "domain": {
-        "fr": "Architecture durable",
-        "en": "Sustainable Architecture"
+        "fr": "Biochimie et actifs naturels cosmétiques",
+        "en": "Biochemistry & Natural Cosmetic Components"
       },
       "description": {
-        "fr": "Expert construction bioclimatique, enseignant à Sciences Po Paris",
-        "en": "Bioclimatic construction expert, lecturer at Sciences Po Paris"
-      }
+        "fr": "Biochimiste spécialiste de l'industrie cosmétique, Christian Lubrano accompagne L'Homme et l'Environnement depuis plus de 20 ans, depuis l'époque où il dirigeait la recherche sur les actifs naturels chez Yves Rocher. Il est venu à Vohimana et à Ambalakalanoro et conseille l'association sur la recherche et le développement autour des plantes.",
+        "en": "A biochemical specialist in the cosmetics industry, Christian Lubrano has been supporting Man and the Environment for more than 20 years, ever since he headed up research on natural active ingredients at Yves Rocher. He has visited Vohimana and Ambalakalanoro and advises the association on research and development related to plants."
+      },
+      "photo": "/src/assets/photos/equipe/christian-lubrano.webp"
     },
     {
-      "name": "Tadzio Mac Gregor"
+      "name": "Tadzio Mac Gregor",
+      "domain": {
+        "fr": "Communication à Impact et Développement",
+        "en": "Sustainable Communication & Development"
+      },
+      "photo": "/src/assets/photos/equipe/1600953097518.webp"
     },
     {
-      "name": "Mélanie Saulnier"
+      "name": "Mélanie Saulnier",
+      "domain": {
+        "fr": "Écologie forestière et changement global",
+        "en": "Forest Ecology & Global Change"
+      },
+      "description": {
+        "fr": "Responsable de recherche au CNRS à Toulouse, Mélanie Saulnier étudie l'impact du changement global sur les écosystèmes forestiers sensibles et enseigne la biologie, l'écologie et la géographie à l'université. Elle connaît Vohimana pour y avoir passé plusieurs mois pendant ses études, et y a encadré un travail sur la restauration forestière autour des plantes médicinales.",
+        "en": "As a research fellow at the CNRS in Toulouse, Mélanie Saulnier studies the impact of global change on sensitive forest ecosystems and teaches biology, ecology, and geography at the university. She is familiar with Vohimana, having spent several months there during her studies, and supervised a project there on forest restoration focused on medicinal plants."
+      },
+      "photo": "/src/assets/photos/equipe/images.webp"
     },
     {
-      "name": "Michael Grimm"
+      "name": "Michael Grimm",
+      "domain": {
+        "fr": "Design systémique et récit",
+        "en": "Systemic Design & Narrative"
+      },
+      "description": {
+        "fr": "Journaliste de formation, Michael Grimm coordonne le programme Systemic Design Labs de l'ETH Zurich, qui propose de relire les crises à travers différentes visions du monde. Il accompagne l'association depuis de nombreuses années et a notamment porté la conception d'un film pour Arte au Burkina Faso.",
+        "en": "Journalist by profession, Michael Grimm coordinates the Systemic Design Labs program at ETH Zurich, which aims to reinterpret crises through different worldviews. He has been involved in the association for many years and, among other things, led the production of a film for Arte in Burkina Faso."
+      },
+      "photo": "/src/assets/photos/equipe/michael-grimm.webp"
     },
     {
-      "name": "Michel Pidoux"
+      "name": "Michel Pidoux",
+      "domain": {
+        "fr": "Aromathérapie et soins intégrés",
+        "en": "Aromatherapy & Integrated Care"
+      },
+      "description": {
+        "fr": "Docteur en biologie et aromathérapeute, il est l'auteur de « Huiles essentielles de Madagascar, propriétés et résultats cliniques ». Associé à l'association depuis un premier voyage à Vohimana, il travaille avec les équipes santé du site pour faire avancer les soins intégrés à Madagascar.",
+        "en": "Doctor of Biology and aromatherapist, he is the author of *Essential Oils of Madagascar: Properties and Clinical Results*. He has been involved with the organization since his first trip to Vohimana and works with the site’s healthcare teams to advance integrated care in Madagascar."
+      },
+      "photo": "/src/assets/photos/equipe/michel-pidoux.webp"
     },
     {
       "name": "Fanny Carbillet"
