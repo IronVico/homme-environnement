@@ -22,8 +22,11 @@
         "fr": "Organisation internationale de conservation qui protège et restaure la biodiversité.",
         "en": "International conservation organization that protects and restores biodiversity."
       },
+      "sites": [
+        "ambalakalanoro"
+      ],
       "url": "https://www.rewild.org/",
-      "monogram": "RW"
+      "logo": "/src/assets/logos/partenaires/rewild-logo-small.svg"
     },
     {
       "name": "La Guilde",
@@ -36,7 +39,8 @@
       "sites": [
         "vohimana"
       ],
-      "url": "https://la-guilde.org/"
+      "url": "https://la-guilde.org/",
+      "logo": "/src/assets/logos/partenaires/la-guilde-white.svg"
     },
     {
       "name": "SOS Lemurs – UICN Save Our Species",
@@ -90,6 +94,9 @@
         "fr": "Fonds de dotation créé en 2018 par des vétérinaires et des écologues, qui finance des associations de protection de la nature, notamment à Madagascar.",
         "en": "Endowment fund created in 2018 by veterinarians and ecologists, which funds nature conservation associations, notably in Madagascar."
       },
+      "sites": [
+        "vohimana"
+      ],
       "url": "https://univetnature.org/",
       "logo": "/src/assets/logos/partenaires/univet-nature.png"
     },
@@ -105,7 +112,7 @@
         "burkina-faso"
       ],
       "url": "https://fondation-mecenat-leanature.org/fondation-lea-nature/les-missions-de-la-fondation/",
-      "monogram": "LN"
+      "logo": "/src/assets/logos/partenaires/fondation-lea-nature.webp"
     },
     {
       "name": "Pure Trade",
@@ -136,7 +143,7 @@
       "sites": [
         "vohimana"
       ],
-      "monogram": "TT"
+      "logo": "/src/assets/logos/partenaires/tam-tam-phytoaroma.webp"
     },
     {
       "name": "Bourrelier Group",
@@ -171,6 +178,9 @@
         "fr": "Fabricant français de bougies et de parfums d'intérieur depuis 1902, labellisé Entreprise du patrimoine vivant.",
         "en": "French maker of candles and home fragrances since 1902, awarded the Living Heritage Company label."
       },
+      "sites": [
+        "mont-passot"
+      ],
       "logo": "/src/assets/logos/partenaires/bougies-denis-fils.png"
     },
     {
@@ -225,6 +235,9 @@
         "fr": "Parfumerie inspirée par l’assemblage « sans limite » de matières premières.",
         "en": "Perfumery inspired by the “limitless” blending of raw materials."
       },
+      "countries": [
+        "madagascar"
+      ],
       "url": "https://perfumista.fr/",
       "logo": "/src/assets/logos/partenaires/perfumista.png"
     },
@@ -233,8 +246,8 @@
       "id": "films-de-pierre",
       "type": "entreprises",
       "role": {
-        "fr": "Société de production de cinéma basée à Paris (notamment Anatomie d'une chute et L'Île rouge).",
-        "en": "Paris-based film production company (Anatomy of a Fall and The Red Island, among others)."
+        "fr": "Société de production de cinéma basée à Paris (notamment \"Anatomie d'une chute\" et \"L'Île rouge\").",
+        "en": "Paris-based film production company (\"Anatomy of a Fall\" and \"The Red Island\", among others)."
       },
       "url": "https://www.instagram.com/lesfilmsdepierre/",
       "logo": "/src/assets/logos/partenaires/films-de-pierre.png"
@@ -272,7 +285,8 @@
       "sites": [
         "ambohidravy"
       ],
-      "url": "https://atelierdesors.com/"
+      "url": "https://atelierdesors.com/",
+      "logo": "/src/assets/logos/partenaires/atelier-des-ors.svg"
     },
     {
       "name": "TechnicoFlor",
@@ -282,7 +296,7 @@
         "burkina-faso"
       ],
       "url": "https://www.technicoflor.fr/",
-      "monogram": "TF"
+      "logo": "/src/assets/logos/partenaires/technicoflor.webp"
     },
     {
       "name": "CIRAD",
@@ -292,7 +306,11 @@
         "fr": "Organisme français de recherche agronomique et de coopération internationale pour le développement durable des régions tropicales.",
         "en": "French agricultural research and international cooperation organization for the sustainable development of tropical regions."
       },
-      "url": "https://www.cirad.fr/"
+      "sites": [
+        "ambalakalanoro"
+      ],
+      "url": "https://www.cirad.fr/",
+      "logo": "/src/assets/logos/partenaires/ddb97f6d95c4-logo-cirad-fr.webp"
     },
     {
       "name": "CNRS",
@@ -302,7 +320,11 @@
         "fr": "Centre national de la recherche scientifique, principal organisme public de recherche en France.",
         "en": "French National Centre for Scientific Research, the largest public research organization in France."
       },
-      "url": "https://www.cnrs.fr/"
+      "sites": [
+        "ambalakalanoro"
+      ],
+      "url": "https://www.cnrs.fr/",
+      "logo": "/src/assets/logos/partenaires/cnrs.svg"
     },
     {
       "name": "Muséum national d'Histoire naturelle (MNHN)",
@@ -316,7 +338,7 @@
         "vohimana"
       ],
       "url": "https://www.mnhn.fr/",
-      "logo": "/src/assets/logos/partenaires/mnhn.png"
+      "logo": "/src/assets/logos/partenaires/images.webp"
     },
     {
       "name": "Parc zoologique de Paris (MNHN)",
@@ -337,7 +359,8 @@
         "fr": "Université publique de Madagascar, située dans la capitale.",
         "en": "Public university of Madagascar, located in the capital."
       },
-      "url": "https://univ-antananarivo.mg/"
+      "url": "https://univ-antananarivo.mg/",
+      "logo": "/src/assets/logos/partenaires/universite-d-antanarivo.webp"
     },
     {
       "name": "Université de Mahajanga",
@@ -347,7 +370,11 @@
         "fr": "Université publique malgache située à Mahajanga.",
         "en": "Malagasy public university located in Mahajanga."
       },
-      "url": "https://www.mahajanga-univ.mg/"
+      "sites": [
+        "ambalakalanoro"
+      ],
+      "url": "https://www.mahajanga-univ.mg/",
+      "logo": "/src/assets/logos/partenaires/universite-mahajanga.webp"
     },
     {
       "name": "CNARP",
@@ -357,7 +384,11 @@
         "fr": "Centre national d'application des recherches pharmaceutiques : établissement public malgache de recherche sur les plantes et produits naturels aux propriétés thérapeutiques.",
         "en": "National Centre for Applied Pharmaceutical Research: Malagasy public institution researching plants and natural products with therapeutic properties."
       },
-      "url": "https://cnarp.mg/"
+      "sites": [
+        "ambalakalanoro"
+      ],
+      "url": "https://cnarp.mg/",
+      "logo": "/src/assets/logos/partenaires/cnarp.webp"
     },
     {
       "name": "Faculté de pharmacie de Montpellier",
@@ -367,7 +398,8 @@
         "fr": "Faculté de pharmacie de l'Université de Montpellier.",
         "en": "Faculty of Pharmacy of the University of Montpellier."
       },
-      "url": "https://pharmacie.edu.umontpellier.fr/"
+      "url": "https://pharmacie.edu.umontpellier.fr/",
+      "logo": "/src/assets/logos/partenaires/faculte-pharmacie-montpellier.webp"
     },
     {
       "name": "AEFE",
@@ -380,7 +412,8 @@
       "sites": [
         "vohimana"
       ],
-      "url": "https://www.aefe.gouv.fr/"
+      "url": "https://www.aefe.gouv.fr/",
+      "logo": "/src/assets/logos/partenaires/aefe_logo.svg"
     },
     {
       "name": "Ministère de l'Environnement et du Développement durable (Madagascar)",
@@ -433,7 +466,7 @@
         "burkina-faso"
       ],
       "url": "https://gamowigna.blogspot.com/",
-      "monogram": "GMW"
+      "logo": "/src/assets/logos/partenaires/ga-mo-wigna.webp"
     },
     {
       "name": "Caméléon Center Conservation",
@@ -542,7 +575,8 @@
       "sites": [
         "ambalakalanoro"
       ],
-      "url": "https://www.impactmadagascar.org/"
+      "url": "https://www.impactmadagascar.org/",
+      "logo": "/src/assets/logos/partenaires/impact-madagascar.webp"
     }
   ]
 }
