@@ -172,22 +172,76 @@
       "photo": "/src/assets/photos/equipe/michel-pidoux.webp"
     },
     {
-      "name": "Fanny Carbillet"
+      "name": "Fanny Carbillet",
+      "domain": {
+        "fr": "Innovation et stratégie en santé",
+        "en": "Innovation & Healthcare Strategy"
+      },
+      "description": {
+        "fr": "Cofondatrice et présidente d'Alara Group, Fanny Carbillet a construit son parcours dans le secteur de la santé, avec une base en gestion de l'innovation, stratégie informatique, dosimétrie et physique nucléaire. Engagée dans l'association Ligne Verte Terre de Paix, elle a rencontré l'équipe de L'Homme et l'Environnement et le tradipraticien en chef de Vohimana au Forum des peuples racines, à Strasbourg, en 2025.",
+        "en": "As co-founder and president of Alara Group, Fanny Carbillet has built her career in the healthcare sector, drawing on her background in innovation management, IT strategy, dosimetry, and nuclear physics. As an active member of the Ligne Verte Terre de Paix association, she met the team from Man & The Environment and Vohimana’s chief traditional healer at the Indigenous Peoples’ Forum in Strasbourg in 2025."
+      },
+      "photo": "/src/assets/photos/equipe/images-1.webp"
     },
     {
-      "name": "Héloïse Belmont"
+      "name": "Héloïse Belmont",
+      "domain": {
+        "fr": "Communication et RSE",
+        "en": "Communication & CSR"
+      },
+      "description": {
+        "fr": "Héloïse Belmont construit des stratégies de communication alignées avec la mission sociétale des entreprises, en France et à l'international. Elle a consacré une série de publications Birdeo « People 4 Impact » à l'impact des filières cosmétiques sur la biodiversité, avec L'Homme et l'Environnement.",
+        "en": "Héloïse Belmont develops communication strategies aligned with companies’ social missions, both in France and internationally. She has dedicated a series of Birdeo “People 4 Impact” publications to the impact of the cosmetics industry on biodiversity, in collaboration with Man & The Environment."
+      },
+      "photo": "/src/assets/photos/equipe/heloise-belmont.webp"
     },
     {
-      "name": "Christian Busser"
+      "name": "Christian Busser",
+      "domain": {
+        "fr": "Pharmacie, ethnologie et aromathérapie clinique",
+        "en": "Pharmacy, Ethnology, & Clinical Aromatherapy"
+      },
+      "description": {
+        "fr": "Docteur en pharmacie de l'Université de Strasbourg et docteur en ethnologie, il a été directeur des recherches puis directeur général des Laboratoires Weleda. Membre fondateur de l'Association française d'aromathérapie clinique et cofondateur d'une pharmacie-herboristerie spécialisée en médecine intégrative, il a rejoint l'association après le Forum des peuples racines.",
+        "en": "He holds a Ph.D. in Pharmacy from the University of Strasbourg and a Ph.D. in Ethnology, and served as Director of Research and then General Manager of Weleda Laboratories. A founding member of the French Association of Clinical Aromatherapy and co-founder of a pharmacy and herbal shop specializing in integrative medicine, he joined the association after the Indigenous Peoples’ Forum."
+      },
+      "photo": "/src/assets/photos/equipe/christian-busser.webp"
     },
     {
-      "name": "Florence Cazanobe"
+      "name": "Florence Cazanobe",
+      "domain": {
+        "fr": "Soins infirmiers et santé des femmes et des enfants",
+        "en": "Nursing & Women's and Children's Health"
+      },
+      "description": {
+        "fr": "Infirmière diplômée d'État de l'hôpital Purpan à Toulouse et artiste peintre, Florence Cazanobe mène des projets en Afrique depuis 2006 et dirige l'association Gazelle Harambee depuis fin 2010. Elle a aidé à structurer le centre de santé de Vohimana, en particulier le suivi des accouchements et la santé des femmes et des enfants.",
+        "en": "With a state-certified nursing degree from Purpan Hospital in Toulouse and as a painter, Florence Cazanobe has been leading projects in Africa since 2006 and has headed the Gazelle Harambee association since late 2010. She helped establish the Vohimana health center, focusing particularly on childbirth care and the health of women and children."
+      },
+      "photo": "/src/assets/photos/equipe/1420604.webp"
     },
     {
-      "name": "Léonie Pélissier"
+      "name": "Léonie Pélissier",
+      "domain": {
+        "fr": "Phytochimie et substances naturelles",
+        "en": "Phytochemistry & Natural Substances"
+      },
+      "description": {
+        "fr": "Docteure ès sciences pharmaceutiques de l'Université de Genève, Léonie Pélissier est chercheuse en phytochimie : elle identifie des molécules naturelles et évalue leur potentiel thérapeutique. Après avoir visité Vohimana et Ambalakalanoro, elle accompagne l'association dans la valorisation scientifique de la biodiversité de ses sites.",
+        "en": "Léonie Pélissier, who holds a Ph.D. in Pharmaceutical Sciences from the University of Geneva, is a researcher in phytochemistry: she identifies natural molecules and evaluates their therapeutic potential. After visiting Vohimana and Ambalakalanoro, she is assisting the organization in the scientific assessment of the biodiversity at its sites."
+      },
+      "photo": "/src/assets/photos/equipe/pellissier34.webp"
     },
     {
-      "name": "Laura Betancourt"
+      "name": "Laura Betancourt",
+      "domain": {
+        "fr": "Développement durable et ESG",
+        "en": "Sustainability & ESG"
+      },
+      "description": {
+        "fr": "Elle travaille dans l'équipe Développement durable de Pure Trade, sur les packagings et accessoires des grandes marques de luxe et de cosmétique. Elle y structure stratégies RSE, certifications, projets climat et communication responsable, et aide l'association à valoriser son travail.",
+        "en": "She works on Pure Trade’s Sustainable Development team, focusing on packaging and accessories for major luxury and cosmetics brands. In this role, she develops CSR strategies, oversees certifications, manages climate projects and responsible communication initiatives, and helps the organization showcase its work."
+      },
+      "photo": "/src/assets/photos/equipe/laura-betancourt-2026-12-10-10-34-08.webp"
     }
   ]
 }
