@@ -107,11 +107,11 @@
       "name": "Stéphane Kirkland",
       "domain": {
         "fr": "Architecture durable",
-        "en": "Sustainable architecture"
+        "en": "Sustainable Architecture"
       },
       "description": {
-        "fr": "Expert en construction bioclimatique, enseignant à Sciences Po Paris. Il apporte au comité son regard sur la conception de bâtiments adaptés au climat et à leur environnement.",
-        "en": "Bioclimatic construction expert, lecturer at Sciences Po Paris"
+        "fr": "Expert en construction bioclimatique et enseignant à Sciences Po Paris, il apporte au comité son regard sur la conception de bâtiments adaptés au climat et à leur environnement.",
+        "en": "Expert in bioclimatic construction and a professor at Sciences Po Paris, he brings to the board his perspective on the design of structures that are tailored to the environment and its climate."
       },
       "photo": "/src/assets/photos/equipe/1732803553693.webp"
     },
@@ -119,7 +119,7 @@
       "name": "Christian Lubrano",
       "domain": {
         "fr": "Architecture durable",
-        "en": "Sustainable architecture"
+        "en": "Sustainable Architecture"
       },
       "description": {
         "fr": "Expert construction bioclimatique, enseignant à Sciences Po Paris",
