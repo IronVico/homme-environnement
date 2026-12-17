@@ -1,10 +1,9 @@
 /**
- * Formulaire de don (DonationForm) et cartes « Ce que permet votre don » (DonPage) :
- * choisir un montant met sa carte en avant, cliquer une carte choisit le montant.
+ * Formulaire de don (DonationForm) : fréquence, montant, coût après réduction d'impôt.
  * Sans JS, le formulaire reste lisible avec le montant par défaut et le bouton
  * mène quand même à HelloAsso.
  */
-import { donationHref, fill, formatEuros, formatPercent, netCost, parseAmount, tierFor } from '../lib/don';
+import { donationHref, fill, formatEuros, formatPercent, netCost, parseAmount } from '../lib/don';
 
 type Frequency = 'once' | 'monthly';
 
@@ -15,7 +14,7 @@ interface Config {
   min: number;
   rate: number;
   helloasso: { donation: string; donationMonthly: string; amountParam: string };
-  texts: { customError: string; perMonth: string; impactLead: string; taxTitle: string; submit: string; impacts: string[] };
+  texts: { customError: string; perMonth: string; taxTitle: string; submit: string };
 }
 
 export function initDonationForm() {
@@ -25,17 +24,11 @@ export function initDonationForm() {
 
   const freqButtons = Array.from(form.querySelectorAll<HTMLButtonElement>('[data-freq]'));
   const amountButtons = Array.from(form.querySelectorAll<HTMLButtonElement>('[data-amount-index]'));
-  const impactLine = form.querySelector<HTMLElement>('[data-impact-line]');
-  const impactPhotos = Array.from(form.querySelectorAll<HTMLElement>('[data-impact-photo]'));
-  const impactLead = form.querySelector<HTMLElement>('[data-impact-lead]');
-  const impactText = form.querySelector<HTMLElement>('[data-impact-text]');
   const custom = form.querySelector<HTMLInputElement>('[data-custom-amount]');
   const customError = form.querySelector<HTMLElement>('[data-custom-error]');
   const taxTitle = form.querySelector<HTMLElement>('[data-tax] .info-note__title');
   const submit = form.querySelector<HTMLAnchorElement>('.don-form__submit');
   const submitLabel = form.querySelector<HTMLElement>('[data-submit-label]');
-  const cards = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-impact-card]'));
-  const aside = form.closest<HTMLElement>('.don-form');
 
   const state: { freq: Frequency; index: number; custom: number | null } = {
     freq: 'once',
@@ -49,8 +42,6 @@ export function initDonationForm() {
   function render() {
     const tiers = config.amounts[state.freq];
     const amount = state.custom ?? tiers[state.index]!;
-    // Montant libre : carte du plus grand palier atteint ; montant proposé : sa carte.
-    const tier = state.custom === null ? state.index : tierFor(state.custom, tiers);
     const per = state.freq === 'monthly' ? config.texts.perMonth : '';
     const withPer = (value: number) => `${euros(value)}${per}`;
 
@@ -59,13 +50,6 @@ export function initDonationForm() {
       button.textContent = euros(tiers[i]!);
       button.setAttribute('aria-pressed', String(state.custom === null && i === state.index));
     });
-
-    if (impactLine) impactLine.hidden = tier === null;
-    if (tier !== null) {
-      impactPhotos.forEach((photo, i) => (photo.hidden = i !== tier));
-      if (impactLead) impactLead.textContent = fill(config.texts.impactLead, { amount: withPer(amount) });
-      if (impactText) impactText.textContent = config.texts.impacts[tier] ?? '';
-    }
 
     if (taxTitle) {
       taxTitle.textContent = fill(config.texts.taxTitle, { net: withPer(netCost(amount, config.rate)), rate });
@@ -77,13 +61,6 @@ export function initDonationForm() {
       const base = state.freq === 'monthly' && donationMonthly ? donationMonthly : donation;
       submit.href = donationHref(base, amountParam, amount);
     }
-
-    cards.forEach((card, i) => {
-      const label = card.querySelector('[data-card-amount]');
-      if (label) label.textContent = withPer(tiers[i]!);
-      card.setAttribute('aria-pressed', String(state.custom === null && i === state.index));
-      card.classList.toggle('is-near', state.custom !== null && i === tier);
-    });
   }
 
   function pickAmount(index: number) {
@@ -121,19 +98,6 @@ export function initDonationForm() {
   custom?.addEventListener('change', () => {
     setCustomError(custom.value.trim() !== '' && state.custom === null);
   });
-
-  // Une carte choisit le montant ; si le formulaire n'est pas à l'écran (mobile), on y remonte.
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  cards.forEach((card, i) =>
-    card.addEventListener('click', () => {
-      pickAmount(i);
-      if (!aside) return;
-      const box = aside.getBoundingClientRect();
-      if (box.bottom < 0 || box.top > window.innerHeight) {
-        aside.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'start' });
-      }
-    }),
-  );
 
   render();
   keepStickyFormVisible(form);

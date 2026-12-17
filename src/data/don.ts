@@ -1,27 +1,18 @@
 /**
- * Données de la page « Faire un don » : montants, équivalences, taux fiscal,
- * liens HelloAsso (lus dans src/content/helloasso.json, backoffice), répartition des dépenses, campagne, derniers dons.
- * Les textes (libellés, équivalences rédigées) sont dans src/i18n (clé `don`).
+ * Données de la page « Faire un don » : montants, taux fiscal, liens HelloAsso (lus dans
+ * src/content/helloasso.json, backoffice), sites à soutenir, répartition des dépenses, derniers dons.
+ * Les textes sont dans src/content/don.json (backoffice, « Textes des pages »).
  *
- * Points à confirmer par l'ONG (TODO) :
- * - équivalences « ce que permet votre don » (textes dans src/i18n) ;
- * - objectif et montant collecté de la campagne Ambalakalanoro ;
- * - répartition des dépenses (dernier rapport financier).
+ * Point à confirmer par l'ONG (TODO) : répartition des dépenses (dernier rapport financier).
  */
-import type { ImageMetadata } from 'astro';
 import { z } from 'astro/zod';
 
 import helloassoRaw from '../content/helloasso.json';
 import { parseContent } from '../lib/cms';
 
-import impactClasse from '../assets/photos/pilier-responsabilisation-classe.jpg';
-import impactPatrouille from '../assets/photos/especes/indri-indri.jpg';
-import impactReboisement from '../assets/photos/don/impact-reboisement.jpg';
-import impactYlang from '../assets/photos/don/impact-ylang-ylang.jpg';
-
 export type Frequency = 'once' | 'monthly';
 
-/** Montants proposés, dans l'ordre des boutons ; le n-ième montant correspond à la n-ième carte d'impact. */
+/** Montants proposés, dans l'ordre des boutons. */
 export const AMOUNTS: Record<Frequency, readonly number[]> = {
   once: [30, 50, 100, 200],
   monthly: [10, 20, 30, 50],
@@ -50,13 +41,35 @@ const optionalUrl = z
   .transform((value) => value?.trim() || null)
   .transform((value) => (value && /^https:\/\/\S+$/.test(value) ? value : null));
 
+/**
+ * Sites qui ont leur formulaire de don HelloAsso (issue #91) : clé du lien dans
+ * src/content/helloasso.json (`sites`) → identifiant du site (fichier de src/content/sites/),
+ * dans l'ordre des cartes « Choisissez le site que vous soutenez ».
+ */
+export const DONATION_SITES = {
+  vohimana: 'vohimana',
+  ambalakalanoro: 'ambalakalanoro',
+  montPassot: 'mont-passot',
+  fohisokina: 'fohisokina',
+  ambohidravy: 'ambohidravy',
+  burkina: 'kollo-guiaro',
+} as const;
+
+export type DonationSiteKey = keyof typeof DONATION_SITES;
+
+const siteKeys = Object.keys(DONATION_SITES) as DonationSiteKey[];
+
 const helloassoSchema = z.object({
   don: optionalUrl,
   donMensuel: optionalUrl,
   adhesion: optionalUrl,
   boutique: optionalUrl,
-  campagne: optionalUrl,
   association: optionalUrl,
+  /** Un formulaire par site ; vide : formulaire de don général. */
+  sites: z
+    .object(Object.fromEntries(siteKeys.map((key) => [key, optionalUrl])) as Record<DonationSiteKey, typeof optionalUrl>)
+    .partial()
+    .nullish(),
 });
 
 const helloasso = parseContent('src/content/helloasso.json', helloassoSchema, helloassoRaw);
@@ -76,10 +89,8 @@ export const HELLOASSO = {
   association: associationUrl,
   /** Formulaire d'adhésion (« Devenir membre », pages Don et Particuliers). */
   membership: helloasso.adhesion ?? associationUrl,
-  /** Boutique HelloAsso (produits Aroma Forest, page Particuliers). */
+  /** Boutique HelloAsso (produits Aroma Forest, pages Don et Particuliers). */
   shop: helloasso.boutique ?? associationUrl,
-  /** Formulaire de la campagne en cours (page Don, carte « Campagne »). */
-  campaign: helloasso.campagne ?? associationUrl,
   /**
    * Paramètre d'URL qui préremplit le montant sur le formulaire HelloAsso, s'il existe.
    * Aucun paramètre documenté à ce jour : vide, le lien n'emporte pas le montant
@@ -93,16 +104,21 @@ export const HELLOASSO = {
 export const HERO_VIDEO: { src: string; type: string } | undefined = undefined;
 
 /**
- * Cartes « Ce que permet votre don », dans l'ordre des montants.
- * TODO ONG : équivalences à confirmer (textes dans src/i18n, don.impact.cards).
+ * Formulaire HelloAsso d'un site (cartes de la page Don, boutons « Donner » de la fiche du site
+ * et de la page Burkina Faso). Lien vide dans le backoffice : formulaire de don général.
  */
-export const IMPACTS: { photo: ImageMetadata; position: string }[] = [
-  { photo: impactReboisement, position: '50% 50%' },
-  { photo: impactPatrouille, position: '50% 30%' },
-  { photo: impactYlang, position: '50% 40%' },
-  { photo: impactClasse, position: '50% 50%' },
-];
-export const IMPACTS_CONFIRMED = false;
+export function siteDonationUrl(key: DonationSiteKey): string {
+  return helloasso.sites?.[key] ?? HELLOASSO.donation;
+}
+
+/**
+ * Formulaire propre à un site, depuis son identifiant (« mont-passot ») : `null` si le site n'en a
+ * pas ou si le lien est vide (les boutons « Donner » mènent alors à la page Faire un don).
+ */
+export function ownSiteDonationUrl(siteId: string): string | null {
+  const key = siteKeys.find((k) => DONATION_SITES[k] === siteId);
+  return (key && helloasso.sites?.[key]) || null;
+}
 
 /**
  * « Où va votre argent » : part de chaque poste, en %.
@@ -114,12 +130,6 @@ export const SPENDING: { percent: number | null; placeholderWidth: number; color
   { percent: null, placeholderWidth: 15, color: 'sauge' },
   { percent: null, placeholderWidth: 10, color: 'ardoise' },
 ];
-
-/** TODO ONG : montant collecté et objectif de la campagne Ambalakalanoro, en euros. */
-export const CAMPAIGN: { collected: number | null; goal: number | null } = {
-  collected: null,
-  goal: null,
-};
 
 export interface RecentDonation {
   firstName: string;

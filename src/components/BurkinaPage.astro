@@ -16,6 +16,7 @@ import Users from '@lucide/astro/icons/users';
 import UsersRound from '@lucide/astro/icons/users-round';
 import Waypoints from '@lucide/astro/icons/waypoints';
 import { BURKINA } from '../data/chiffres';
+import { ownSiteDonationUrl } from '../data/don';
 import { donatePath, pagePath, projectPath } from '../data/navigation';
 import { getLang, localeUrl, t } from '../i18n';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -224,7 +225,7 @@ const breadcrumb = [
       spaced
     >
       <div class="cta__buttons">
-        <Button href={donatePath(lang)} variant="don">{dict.ui.donate}</Button>
+        <Button href={ownSiteDonationUrl('kollo-guiaro') ?? donatePath(lang)} variant="don">{dict.ui.donate}</Button>
         <Button href={pagePath(lang, 'projets')} variant="on-dark">{page.cta.projects}</Button>
       </div>
     </PhotoBanner>

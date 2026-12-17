@@ -1,18 +1,16 @@
 ---
 /**
- * Formulaire de don (page « Faire un don ») : fréquence, 4 montants, ligne d'impact,
- * montant libre, coût après réduction d'impôt et bouton vers HelloAsso.
- * Rendu avec le montant par défaut ; src/scripts/don.ts le rend interactif et
- * le relie aux cartes « Ce que permet votre don ». Données : src/data/don.ts.
+ * Formulaire de don (page « Faire un don ») : fréquence, 4 montants, montant libre,
+ * coût après réduction d'impôt et bouton vers le formulaire HelloAsso général.
+ * Rendu avec le montant par défaut ; src/scripts/don.ts le rend interactif.
+ * Données : src/data/don.ts.
  */
 import Lock from '@lucide/astro/icons/lock';
 import ShieldCheck from '@lucide/astro/icons/shield-check';
-import { Picture } from 'astro:assets';
 import {
   AMOUNTS,
   DEFAULT_AMOUNT_INDEX,
   HELLOASSO,
-  IMPACTS,
   MIN_AMOUNT,
   RECENT_DONATIONS,
   TAX_REDUCTION_RATE,
@@ -29,10 +27,6 @@ const { form } = don;
 
 const amount = AMOUNTS.once[DEFAULT_AMOUNT_INDEX]!;
 const euros = (value: number) => formatEuros(lang, value);
-const impactTitle = (i: number) => {
-  const title = don.impact.cards[i]!.title;
-  return `${title.charAt(0).toLocaleLowerCase(lang)}${title.slice(1)}.`;
-};
 
 // Tout ce dont le script a besoin pour recalculer les libellés.
 const config = {
@@ -45,10 +39,8 @@ const config = {
   texts: {
     customError: fill(form.customError, { min: euros(MIN_AMOUNT) }),
     perMonth: form.perMonth,
-    impactLead: form.impactLead,
     taxTitle: form.taxTitle,
     submit: form.submit,
-    impacts: don.impact.cards.map((_, i) => impactTitle(i)),
   },
 };
 ---
@@ -78,29 +70,6 @@ const config = {
           </button>
         ))
       }
-    </div>
-
-    <div class="don-form__impact" aria-live="polite" data-impact-line>
-      {
-        IMPACTS.map((impact, i) => (
-          <Picture
-            class="don-form__impact-photo"
-            src={impact.photo}
-            alt=""
-            style={`object-position: ${impact.position}`}
-            data-impact-photo={i}
-            hidden={i !== DEFAULT_AMOUNT_INDEX}
-            formats={['avif', 'webp']}
-            widths={[144]}
-            sizes="72px"
-          />
-        ))
-      }
-      <span class="don-form__impact-text">
-        <strong data-impact-lead>{fill(form.impactLead, { amount: euros(amount) })}</strong>
-        {' '}
-        <span data-impact-text>{impactTitle(DEFAULT_AMOUNT_INDEX)}</span>
-      </span>
     </div>
 
     <label class="don-form__custom">
@@ -250,36 +219,6 @@ const config = {
     color: var(--texte-sur-bouton);
   }
 
-  .don-form__impact {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 12px;
-    border: 1px solid var(--bordure-carte);
-    border-radius: var(--radius-card-sm);
-    background: var(--surface);
-  }
-
-  .don-form__impact[hidden] {
-    display: none;
-  }
-
-  .don-form :global(.don-form__impact-photo) {
-    flex-shrink: 0;
-    width: 72px;
-    height: 72px;
-    border-radius: 12px;
-    object-fit: cover;
-  }
-
-  .don-form :global(.don-form__impact-photo[hidden]) {
-    display: none;
-  }
-
-  .don-form__impact-text {
-    font-size: var(--fs-body-sm);
-    line-height: 1.45;
-  }
 
   .don-form__custom {
     display: flex;

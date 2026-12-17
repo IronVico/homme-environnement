@@ -95,8 +95,8 @@ export function homeMeta(lang: Lang) {
 // Faire un don
 // ---------------------------------------------------------------------------------------------
 
-const impactCard = texts('theme', 'title', 'text', 'imageAlt');
-const otherCard = texts('title', 'text', 'cta');
+/** Carte d'un site : nom, titre, public visé (en italique) et texte (issue #91). */
+const siteCard = texts('name', 'title', 'audience', 'text');
 
 const donSchema = textBlock({
   hero: texts('eyebrow', ...titled, 'lead', 'imageAlt'),
@@ -110,7 +110,6 @@ const donSchema = textBlock({
     'monthly',
     'amountLabel',
     'perMonth',
-    'impactLead',
     'customLabel',
     'customPlaceholder',
     'customError',
@@ -119,28 +118,26 @@ const donSchema = textBlock({
     'submit',
     'footnote',
   ),
-  impact: textBlock({
+  sites: textBlock({
     titleStrong: pageText,
     titleLight: pageText,
-    text: pageText,
-    reforestation: impactCard,
-    patrol: impactCard,
-    supplyChain: impactCard,
-    education: impactCard,
+    cta: pageText,
+    general: texts('name', 'title', 'audience', 'text', 'cta', 'imageAlt'),
+    vohimana: siteCard,
+    ambalakalanoro: siteCard,
+    montPassot: siteCard,
+    fohisokina: siteCard,
+    ambohidravy: siteCard,
+    burkina: siteCard,
   }),
   spending: texts(...titled, 'text', 'field', 'training', 'operating', 'reports'),
-  further: textBlock({
+  engage: textBlock({
     titleStrong: pageText,
     titleLight: pageText,
-    member: texts('eyebrow', 'title', 'text', 'cta'),
-    campaign: texts('badge', 'title', 'imageAlt', 'progressLabel', 'cta', 'share', 'shareText'),
-  }),
-  other: textBlock({
-    titleStrong: pageText,
-    titleLight: pageText,
-    shop: otherCard,
-    civicService: otherCard,
-    company: otherCard,
+    member: engageCard,
+    shop: engageCard,
+    field: engageCard,
+    company: engageCard,
   }),
   faq: textBlock({
     titleStrong: pageText,
@@ -155,24 +152,18 @@ const don = parseContent('src/content/don.json', donSchema, donRaw);
 
 /** Textes de la page Don restés dans le code (src/i18n) : mentions provisoires, liées à src/data/don.ts. */
 interface DonCodeTexts {
-  /** Après le texte des équivalences, tant qu'elles ne sont pas confirmées (IMPACTS_CONFIRMED). */
-  impactTodo: string;
   /** Part d'un poste de dépenses pas encore connue (SPENDING). */
   spendingPlaceholder: string;
   /** Sous les barres de dépenses, tant qu'une part manque. */
   spendingNote: string;
-  /** Avancement de la campagne ; {collected}, {goal} : montants (CAMPAIGN). */
-  campaignProgress: string;
-  /** Avancement de la campagne, tant que les montants manquent. */
-  campaignProgressTodo: string;
 }
 
 /** Textes de la page « Faire un don » (clé `don` des dictionnaires). */
 export function donTexts(lang: Lang, code: DonCodeTexts) {
-  const { hero, recent, form, impact, spending, further, other, faq, seo } = inLang(don, lang);
-  const { reforestation, patrol, supplyChain, education, ...impactTexts } = impact;
+  const { hero, recent, form, sites, spending, engage, faq, seo } = inLang(don, lang);
+  const { titleStrong, titleLight, cta, general, ...siteCards } = sites;
   const { field, training, operating, ...spendingTexts } = spending;
-  const { shop, civicService, company, ...otherTitles } = other;
+  const { member, shop, field: fieldCard, company, ...engageTitles } = engage;
   return {
     title: seo.title,
     description: seo.description,
@@ -180,18 +171,16 @@ export function donTexts(lang: Lang, code: DonCodeTexts) {
     recent,
     // L'espace avant « par mois » est mis ici : il se perdrait dans le backoffice.
     form: { ...form, perMonth: ` ${form.perMonth}` },
-    impact: { ...impactTexts, todo: code.impactTodo, cards: [reforestation, patrol, supplyChain, education] },
+    /** Cartes des sites par clé de src/data/don.ts (DONATION_SITES) ; liens et photos dans DonPage.astro. */
+    sites: { titleStrong, titleLight, cta, general, cards: siteCards },
     spending: {
       ...spendingTexts,
       items: [field, training, operating],
       placeholder: code.spendingPlaceholder,
       note: code.spendingNote,
     },
-    further: {
-      ...further,
-      campaign: { ...further.campaign, progress: code.campaignProgress, progressTodo: code.campaignProgressTodo },
-    },
-    other: { ...otherTitles, cards: [shop, civicService, company] },
+    /** Dans l'ordre d'affichage : adhésion, boutique, terrain, entreprises (liens dans DonPage.astro). */
+    engage: { ...engageTitles, cards: [member, shop, fieldCard, company] },
     faq: { ...faq, items: faq.items.filter((item) => item.question || item.answer) },
   };
 }

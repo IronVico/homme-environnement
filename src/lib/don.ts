@@ -39,18 +39,6 @@ export function parseAmount(value: string, min: number): number | null {
 }
 
 /**
- * Carte d'impact d'un montant libre : le plus grand palier qu'il atteint
- * (null sous le premier palier).
- */
-export function tierFor(amount: number, tiers: readonly number[]): number | null {
-  let tier: number | null = null;
-  tiers.forEach((value, i) => {
-    if (amount >= value) tier = i;
-  });
-  return tier;
-}
-
-/**
  * Lien vers le formulaire HelloAsso. Sans URL configurée : « # ».
  * Avec un paramètre de montant configuré, le montant est ajouté à l'URL.
  */

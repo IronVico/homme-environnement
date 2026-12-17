@@ -2,16 +2,18 @@
 /**
  * Page « Faire un don » (S'engager), commune aux deux langues
  * (/s-engager/faire-un-don et /en/s-engager/faire-un-don).
- * Textes dans src/i18n (clé `don`), montants, liens HelloAsso et points
- * à confirmer dans src/data/don.ts. Les dons passent par HelloAsso.
+ * Textes dans src/content/don.json (backoffice), montants, liens HelloAsso et points
+ * à confirmer dans src/data/don.ts. Les dons passent par HelloAsso : de simples liens
+ * vers ses formulaires (pas d'intégration en iframe, qui déposerait ses cookies et
+ * alourdirait la page).
  */
 import ArrowRight from '@lucide/astro/icons/arrow-right';
 import { getImage, Picture } from 'astro:assets';
-import { AMOUNTS, CAMPAIGN, DEFAULT_AMOUNT_INDEX, HELLOASSO, HERO_VIDEO, IMPACTS, IMPACTS_CONFIRMED, SPENDING } from '../data/don';
-import { engagePath, pagePath } from '../data/navigation';
+import { DONATION_SITES, HELLOASSO, HERO_VIDEO, SPENDING, siteDonationUrl, type DonationSiteKey } from '../data/don';
+import { engagePath, fieldPath, pagePath } from '../data/navigation';
 import { getLang, localeUrl, t } from '../i18n';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { fill, formatEuros } from '../lib/don';
+import { getSites } from '../lib/content';
 import Breadcrumb from './Breadcrumb.astro';
 import Button from './Button.astro';
 import DonationForm from './DonationForm.astro';
@@ -19,33 +21,50 @@ import Faq from './Faq.astro';
 import Footer from './Footer.astro';
 import Header from './Header.astro';
 import SectionHeading from './SectionHeading.astro';
-import ShareButtons from './ShareButtons.astro';
 
-import campagnePhoto from '../assets/photos/don/campagne-ambalakalanoro.jpg';
-import otherBoutique from '../assets/photos/hero-artisane-vohimana.jpg';
-import otherEntreprise from '../assets/photos/site-mont-passot.jpg';
-import otherService from '../assets/photos/engager-entreprises.jpg';
+import generalPhoto from '../assets/photos/don/impact-reboisement.jpg';
+import engageBoutique from '../assets/photos/don/impact-ylang-ylang.jpg';
+import engageEntreprise from '../assets/photos/engager-entreprises.jpg';
+import engageMembre from '../assets/photos/pilier-responsabilisation-classe.jpg';
+import engageTerrain from '../assets/photos/engager-terrain.jpg';
 import heroPhoto from '../assets/photos/pays-madagascar.jpg';
 
 const lang = getLang(Astro.currentLocale);
 const dict = t(lang);
 const page = dict.don;
-const euros = (value: number) => formatEuros(lang, value);
+// Page anglaise : un texte encore en français (anglais vide dans le backoffice) prend lang="fr".
+const frPage = t('fr').don;
+const frenchIf = (text: string, fr: string) => (lang !== 'fr' && text === fr ? 'fr' : undefined);
 
 const heroPoster = HERO_VIDEO ? await getImage({ src: heroPhoto, width: 1920, format: 'jpg' }) : undefined;
 
-const impacts = IMPACTS.map((impact, i) => ({ ...impact, ...page.impact.cards[i]!, amount: AMOUNTS.once[i]! }));
+// « Choisissez le site que vous soutenez » : photo principale de la fiche du site,
+// textes du backoffice, formulaire HelloAsso du site.
+const siteEntries = new Map((await getSites(lang)).map((site) => [site.id, site.data]));
+const ctaLang = frenchIf(page.sites.cta, frPage.sites.cta);
+const siteCards = (Object.keys(DONATION_SITES) as DonationSiteKey[]).map((key) => {
+  const site = siteEntries.get(DONATION_SITES[key]);
+  if (!site) throw new Error(`Page Don : site « ${DONATION_SITES[key]} » introuvable dans src/content/sites.`);
+  return {
+    key,
+    ...page.sites.cards[key],
+    photo: site.photo,
+    photoAlt: site.photoAlt ?? '',
+    position: site.photoPosition,
+    href: siteDonationUrl(key),
+    lang: frenchIf(page.sites.cards[key].text, frPage.sites.cards[key].text),
+  };
+});
 
 const spending = SPENDING.map((item, i) => ({ ...item, label: page.spending.items[i]! }));
 
-const campaignProgress =
-  CAMPAIGN.collected !== null && CAMPAIGN.goal ? Math.min(100, Math.round((CAMPAIGN.collected / CAMPAIGN.goal) * 100)) : null;
-
-const otherCards = [
-  { href: '#', image: otherBoutique, position: '50% 40%' }, // TODO URL de la boutique solidaire
-  { href: pagePath(lang, 'stages'), image: otherService, position: '50% 40%' },
-  { href: pagePath(lang, 'entreprises'), image: otherEntreprise, position: '50% 35%' },
-].map((card, i) => ({ ...card, ...page.other.cards[i]! }));
+// « S'engager avec nous », dans l'ordre des textes : adhésion, boutique, terrain, entreprises.
+const engageCards = [
+  { href: HELLOASSO.membership, image: engageMembre, position: '50% 40%' },
+  { href: HELLOASSO.shop, image: engageBoutique, position: '50% 40%' },
+  { href: fieldPath(lang), image: engageTerrain, position: '50% 35%' },
+  { href: pagePath(lang, 'entreprises'), image: engageEntreprise, position: '50% 40%' },
+].map((card, i) => ({ ...card, ...page.engage.cards[i]!, lang: frenchIf(page.engage.cards[i]!.text, frPage.engage.cards[i]!.text) }));
 
 const faqItems = page.faq.items.map(({ question, answer }) => ({ question, answer: [answer] }));
 
@@ -94,39 +113,78 @@ const breadcrumb = [
     <div class="container don-grid">
       <DonationForm />
 
-      <section class="don-impact" aria-labelledby="impact-titre">
-        <SectionHeading id="impact-titre" strong={page.impact.titleStrong} light={page.impact.titleLight} />
-        <p class="body-text" data-reveal>
-          {page.impact.text}
-          {!IMPACTS_CONFIRMED && <span class="todo"> {page.impact.todo}</span>}
-        </p>
-        <div class="impact-cards">
+      <section class="don-sites" aria-labelledby="sites-titre">
+        <SectionHeading
+          id="sites-titre"
+          strong={page.sites.titleStrong}
+          light={page.sites.titleLight}
+          titleLang={frenchIf(page.sites.titleStrong, frPage.sites.titleStrong)}
+        />
+        <article class="card site-card site-card--general" aria-labelledby="site-general" data-reveal>
+          <Picture
+            class="site-card__photo"
+            src={generalPhoto}
+            alt={page.sites.general.imageAlt}
+            lang={frenchIf(page.sites.general.imageAlt, frPage.sites.general.imageAlt)}
+            formats={['avif', 'webp']}
+            widths={[320, 480, 640, 960]}
+            sizes="(max-width: 700px) 100vw, (max-width: 1100px) 40vw, 320px"
+          />
+          <div class="site-card__body">
+            <div class="site-card__texts" lang={frenchIf(page.sites.general.text, frPage.sites.general.text)}>
+              <h3 class="site-card__heading" id="site-general">
+                <span class="site-card__name">{page.sites.general.name}</span>
+                <span class="visually-hidden"> : </span>
+                <span class="site-card__title">{page.sites.general.title}</span>
+              </h3>
+              <p class="site-card__audience">{page.sites.general.audience}</p>
+              <p class="site-card__text">{page.sites.general.text}</p>
+            </div>
+            <div class="site-card__cta">
+              <Button href={HELLOASSO.donation} variant="don">
+                <span lang={frenchIf(page.sites.general.cta, frPage.sites.general.cta)}>{page.sites.general.cta}</span>
+              </Button>
+            </div>
+          </div>
+        </article>
+        <ul class="site-cards">
           {
-            impacts.map((impact, i) => (
-              <button type="button" class="impact-card" data-impact-card aria-pressed={i === DEFAULT_AMOUNT_INDEX ? 'true' : 'false'} data-reveal>
-                <Picture
-                  class="impact-card__photo"
-                  src={impact.photo}
-                  alt={impact.imageAlt}
-                  style={`object-position: ${impact.position}`}
-                  formats={['avif', 'webp']}
-                  widths={[264, 400, 640]}
-                  sizes="(max-width: 700px) 100vw, 132px"
-                />
-                <span class="impact-card__body">
-                  <span class="impact-card__meta">
-                    <span class="impact-card__amount" data-card-amount>
-                      {euros(impact.amount)}
-                    </span>
-                    <span class="impact-card__theme">{impact.theme}</span>
-                  </span>
-                  <span class="impact-card__title">{impact.title}</span>
-                  <span class="impact-card__text">{impact.text}</span>
-                </span>
-              </button>
+            siteCards.map((card) => (
+              <li data-reveal>
+                <article class="card site-card" aria-labelledby={`site-${card.key}`}>
+                  <Picture
+                    class="site-card__photo"
+                    src={card.photo}
+                    alt={card.photoAlt}
+                    style={`object-position: ${card.position}`}
+                    formats={['avif', 'webp']}
+                    widths={[320, 480, 640, 960]}
+                    sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 400px"
+                  />
+                  <div class="site-card__body">
+                    <div class="site-card__texts" lang={card.lang}>
+                      <h3 class="site-card__heading" id={`site-${card.key}`}>
+                        <span class="site-card__name">{card.name}</span>
+                        <span class="visually-hidden"> : </span>
+                        <span class="site-card__title">{card.title}</span>
+                      </h3>
+                      <p class="site-card__audience">{card.audience}</p>
+                      <p class="site-card__text">{card.text}</p>
+                    </div>
+                    <div class="site-card__cta">
+                      <Button href={card.href} variant="secondary">
+                        <span lang={ctaLang}>
+                          {page.sites.cta}
+                          <span class="visually-hidden"> : {card.name}</span>
+                        </span>
+                      </Button>
+                    </div>
+                  </div>
+                </article>
+              </li>
             ))
           }
-        </div>
+        </ul>
       </section>
 
       <section class="don-spending" aria-labelledby="argent-titre">
@@ -156,70 +214,17 @@ const breadcrumb = [
       </section>
     </div>
 
-    <section class="section section--tinted" aria-labelledby="plus-loin-titre">
+    <section class="section section--tinted" aria-labelledby="engager-titre">
       <div class="container stack stack--40">
-        <SectionHeading id="plus-loin-titre" strong={page.further.titleStrong} light={page.further.titleLight} />
-        <div class="further">
-          <div class="card further__member" data-reveal>
-            <p class="eyebrow">{page.further.member.eyebrow}</p>
-            <h3 class="further__title">{page.further.member.title}</h3>
-            <p class="further__text">{page.further.member.text}</p>
-            <div class="further__cta">
-              <Button href={HELLOASSO.membership}>{page.further.member.cta}</Button>
-            </div>
-          </div>
-          <div class="card further__campaign" data-reveal>
-            <Picture
-              class="further__photo"
-              src={campagnePhoto}
-              alt={page.further.campaign.imageAlt}
-              formats={['avif', 'webp']}
-              widths={[400, 640, 960]}
-              sizes="(max-width: 700px) 100vw, 320px"
-            />
-            <div class="further__campaign-body">
-              <p class="further__badge">{page.further.campaign.badge}</p>
-              <h3 class="further__title">{page.further.campaign.title}</h3>
-              <div class="progress">
-                {
-                  campaignProgress !== null && (
-                    <div
-                      class="progress__track"
-                      role="progressbar"
-                      aria-label={page.further.campaign.progressLabel}
-                      aria-valuemin="0"
-                      aria-valuemax="100"
-                      aria-valuenow={campaignProgress}
-                    >
-                      <span class="progress__fill" style={`width: ${campaignProgress}%`} />
-                    </div>
-                  )
-                }
-                <p class="caption-text">
-                  {
-                    campaignProgress !== null
-                      ? fill(page.further.campaign.progress, { collected: euros(CAMPAIGN.collected!), goal: euros(CAMPAIGN.goal!) })
-                      : page.further.campaign.progressTodo
-                  }
-                </p>
-              </div>
-              <a class="text-link" href={HELLOASSO.campaign}>
-                {page.further.campaign.cta}
-                <ArrowRight size={18} />
-              </a>
-              <ShareButtons class="further__share" label={page.further.campaign.share} text={page.further.campaign.shareText} />
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="autrement-titre">
-      <div class="container stack stack--40">
-        <SectionHeading id="autrement-titre" strong={page.other.titleStrong} light={page.other.titleLight} />
+        <SectionHeading
+          id="engager-titre"
+          strong={page.engage.titleStrong}
+          light={page.engage.titleLight}
+          titleLang={frenchIf(page.engage.titleStrong, frPage.engage.titleStrong)}
+        />
         <ul class="other">
           {
-            otherCards.map((card) => (
+            engageCards.map((card) => (
               <li data-reveal>
                 <a class="card other-card card-lift" href={card.href}>
                   <Picture
@@ -229,9 +234,9 @@ const breadcrumb = [
                     style={`object-position: ${card.position}`}
                     formats={['avif', 'webp']}
                     widths={[400, 640, 960]}
-                    sizes="(max-width: 900px) 100vw, 420px"
+                    sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 320px"
                   />
-                  <span class="other-card__body">
+                  <span class="other-card__body" lang={card.lang}>
                     <span class="other-card__title">{card.title}</span>
                     <span class="other-card__text">{card.text}</span>
                     <span class="other-card__link">
@@ -404,7 +409,7 @@ const breadcrumb = [
     }
   }
 
-  /* ---------- Formulaire collant + impact + dépenses ---------- */
+  /* ---------- Formulaire collant + sites + dépenses ---------- */
 
   .don-grid {
     display: grid;
@@ -434,14 +439,14 @@ const breadcrumb = [
     top: var(--sticky-top, 100px);
   }
 
-  .don-impact,
+  .don-sites,
   .don-spending {
     grid-column: 1;
     display: flex;
     flex-direction: column;
   }
 
-  .don-impact {
+  .don-sites {
     grid-row: 1;
     gap: var(--space-7);
     padding-top: clamp(48px, 6vw, 80px);
@@ -453,89 +458,114 @@ const breadcrumb = [
     padding-top: var(--space-6);
   }
 
-  .impact-cards {
+  /* Cartes des sites : la carte entière n'est pas cliquable, seul son bouton l'est
+     (pas d'effet de survol sur la carte). */
+  .site-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+    gap: var(--space-6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-cards > li {
+    display: flex;
+  }
+
+  .site-card {
     display: flex;
     flex-direction: column;
-    gap: 14px;
-  }
-
-  .impact-card {
-    display: flex;
-    align-items: center;
-    gap: var(--space-5);
     width: 100%;
-    padding: 14px 20px 14px 14px;
-    border: 2px solid var(--bordure-carte);
+    overflow: hidden;
     border-radius: var(--radius-card);
-    background: var(--surface);
-    box-shadow: 0 1px 2px color-mix(in srgb, var(--ombre-teinte) 6%, transparent), 0 10px 28px color-mix(in srgb, var(--ombre-teinte) 8%, transparent);
     color: var(--texte);
-    text-align: left;
-    cursor: pointer;
-    transition:
-      border-color var(--transition-ui),
-      box-shadow var(--transition-ui);
   }
 
-  .impact-card:hover {
-    border-color: var(--trait);
-  }
-
-  .impact-card[aria-pressed='true'] {
-    border-color: var(--texte);
-    box-shadow: 0 1px 2px color-mix(in srgb, var(--ombre-teinte) 6%, transparent), 0 14px 32px color-mix(in srgb, var(--ombre-teinte) 16%, transparent);
-  }
-
-  /* Montant libre : la carte du palier atteint est signalée plus discrètement. */
-  .impact-card.is-near {
-    border-color: var(--accent);
-  }
-
-  .impact-card :global(.impact-card__photo) {
-    flex-shrink: 0;
-    width: 132px;
-    height: 132px;
-    border-radius: var(--radius-card-sm);
+  .site-card :global(.site-card__photo) {
+    width: 100%;
+    height: 200px;
     object-fit: cover;
   }
 
-  .impact-card__body {
+  /* Bouton aligné en bas des cartes, quelle que soit la longueur du texte. */
+  .site-card__body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 22px 24px 24px;
+  }
+
+  /* Groupe sans boîte : il ne porte que la langue des textes (page anglaise pas encore traduite). */
+  .site-card__texts {
+    display: contents;
+  }
+
+  .site-card__heading {
     display: flex;
     flex-direction: column;
     gap: 6px;
-    min-width: 0;
   }
 
-  .impact-card__meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 4px 12px;
-  }
-
-  .impact-card__amount {
-    font-size: 28px;
-    font-weight: 800;
-    letter-spacing: var(--ls-h2);
-  }
-
-  .impact-card__theme {
+  .site-card__name {
     font-size: var(--fs-eyebrow);
     font-weight: 600;
     letter-spacing: 0.08em;
+    line-height: 1.3;
     text-transform: uppercase;
     color: var(--texte-doux);
   }
 
-  .impact-card__title {
-    font-size: var(--fs-body-lg);
+  .site-card__title {
+    font-size: 22px;
     font-weight: 700;
-    line-height: 1.3;
+    line-height: 1.25;
+    letter-spacing: var(--ls-h2);
+    overflow-wrap: break-word;
   }
 
-  .impact-card__text {
+  .site-card__audience {
     font-size: var(--fs-body-sm);
+    font-style: italic;
     line-height: 1.5;
+  }
+
+  .site-card__text {
+    font-size: var(--fs-body-sm);
+    line-height: 1.55;
+  }
+
+  .site-card__cta {
+    margin-top: auto;
+    padding-top: 8px;
+  }
+
+  /* Carte « Là où les besoins sont les plus grands » : proposée par défaut, en tête et en large. */
+  .site-card--general {
+    flex-direction: row;
+    border: 2px solid var(--texte);
+  }
+
+  .site-card--general :global(.site-card__photo) {
+    flex: 0 0 38%;
+    width: 38%;
+    height: auto;
+    min-height: 260px;
+  }
+
+  .site-card--general .site-card__body {
+    padding: 28px 32px 32px;
+  }
+
+  .site-card--general .site-card__title {
+    font-size: 28px;
+    font-weight: 800;
+  }
+
+  .site-card--general .site-card__audience,
+  .site-card--general .site-card__text {
+    font-size: var(--fs-body);
   }
 
   .bars {
@@ -603,104 +633,12 @@ const breadcrumb = [
     background: var(--texte-doux);
   }
 
-  /* ---------- Deux façons d'aller plus loin ---------- */
+  /* ---------- S'engager avec nous ---------- */
 
-  .further {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
-    gap: var(--space-6);
-  }
-
-  .further__member,
-  .further__campaign-body {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    padding: var(--space-8);
-  }
-
-  .further__member,
-  .further__campaign {
-    border-radius: var(--radius-card-lg);
-  }
-
-  .further__campaign {
-    display: flex;
-    flex-wrap: wrap;
-    overflow: hidden;
-  }
-
-  .further__campaign :global(.further__photo) {
-    flex: 1 1 200px;
-    width: 100%;
-    height: auto;
-    min-width: 0;
-    min-height: 220px;
-    object-fit: cover;
-  }
-
-  .further__campaign-body {
-    flex: 1 1 260px;
-    min-width: 0;
-  }
-
-  .further__title {
-    font-size: 28px;
-    font-weight: 800;
-    line-height: 1.15;
-    letter-spacing: var(--ls-h2);
-  }
-
-  .further__text {
-    font-size: 16px;
-    line-height: var(--lh-body);
-  }
-
-  .further__cta {
-    margin-top: 6px;
-  }
-
-  .further__campaign-body :global(.further__share) {
-    margin-top: auto;
-    padding-top: var(--space-3);
-    border-top: 1px solid var(--bordure-carte);
-  }
-
-  .further__badge {
-    align-self: flex-start;
-    padding: 6px 12px;
-    border-radius: var(--radius-pill);
-    background: var(--don);
-    color: var(--noir-95);
-    font-size: var(--fs-eyebrow);
-    font-weight: 600;
-  }
-
-  .progress {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .progress__track {
-    height: 10px;
-    overflow: hidden;
-    border-radius: var(--radius-pill);
-    background: var(--ligne-grille);
-  }
-
-  .progress__fill {
-    display: block;
-    height: 100%;
-    border-radius: var(--radius-pill);
-    background: var(--bouton-plein);
-  }
-
-  /* ---------- Aider autrement ---------- */
-
+  /* Quatre cartes côte à côte, deux par ligne sur tablette, une sur mobile. */
   .other {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: var(--space-6);
     margin: 0;
     padding: 0;
@@ -771,7 +709,6 @@ const breadcrumb = [
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .impact-card,
     .text-link :global(svg),
     .other-card :global(.other-card__arrow) {
       transition: none;
@@ -787,6 +724,10 @@ const breadcrumb = [
   /* ---------- Tablette : le formulaire passe sous la photo ---------- */
 
   @media (max-width: 1100px) {
+    .other {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
     .don-hero__text {
       right: clamp(20px, 4vw, 56px);
     }
@@ -808,7 +749,7 @@ const breadcrumb = [
       margin: 24px auto 0;
     }
 
-    .don-impact,
+    .don-sites,
     .don-spending {
       grid-column: 1;
       grid-row: auto;
@@ -818,6 +759,10 @@ const breadcrumb = [
   /* ---------- Mobile ---------- */
 
   @media (max-width: 700px) {
+    .other {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
     .don-hero {
       height: 460px;
       border-radius: var(--radius-card-lg);
@@ -828,14 +773,23 @@ const breadcrumb = [
       background: linear-gradient(to top, rgba(35, 31, 32, 0.8) 0%, rgba(35, 31, 32, 0.66) 65%, rgba(35, 31, 32, 0) 100%);
     }
 
-    .impact-card {
+    .site-card--general {
       flex-direction: column;
-      align-items: flex-start;
     }
 
-    .impact-card :global(.impact-card__photo) {
+    .site-card--general :global(.site-card__photo) {
+      flex: none;
       width: 100%;
-      height: 160px;
+      height: 200px;
+      min-height: 0;
+    }
+
+    .site-card--general .site-card__body {
+      padding: 22px 24px 24px;
+    }
+
+    .site-card--general .site-card__title {
+      font-size: 24px;
     }
   }
 </style>
