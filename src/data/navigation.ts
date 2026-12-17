@@ -137,8 +137,9 @@ const MAIN_HREFS = [PAGES.ong, '#', PAGES.projets, HOME_ENGAGE, '#', PAGES.conta
 const FOOTER_HREFS = [
   [`${PAGES.ong}#${ONG_ANCHORS.approach}`, `${PAGES.ong}#${ONG_ANCHORS.history}`, PAGES.equipe, PAGES.partenaires],
   [PAGES.madagascar, PAGES.burkina],
-  // Une entrée par thème de projet (PROJECT_THEMES, même ordre que les filtres), puis « Tous les projets ».
-  [...PROJECT_THEMES.map(projectsByTheme), PAGES.projets],
+  // Une entrée par thème de projet (PROJECT_THEMES, même ordre que les filtres), « Tous les projets »,
+  // puis « Autres projets soutenus » : une autre page, hors de la liste filtrée (issue #99).
+  [...PROJECT_THEMES.map(projectsByTheme), PAGES.projets, PAGES.autresProjets],
   [PAGES.particuliers, PAGES.stages, PAGES.entreprises],
   [PAGES.rapports, PAGES.galerie, PAGES.contact],
 ];
@@ -181,11 +182,13 @@ export function getMainNav(lang: Lang): MainNavLink[] {
 
 /**
  * Libellés de la colonne « Nos projets » : ceux des filtres de la page (projets.themes et
- * « Tous les projets »), pour que menu, footer et filtres ne divergent jamais.
+ * « Tous les projets »), pour que menu, footer et filtres ne divergent jamais, puis le titre
+ * de la page « Autres projets soutenus ».
  */
 function projectsColumnLabels(lang: Lang): string[] {
-  const { themes, list } = t(lang).projets;
-  return [...PROJECT_THEMES.map((theme) => themes[theme]), list.allThemes];
+  const dict = t(lang);
+  const { themes, list } = dict.projets;
+  return [...PROJECT_THEMES.map((theme) => themes[theme]), list.allThemes, dict.autresProjets.title];
 }
 
 export function getFooterNav(lang: Lang): NavColumn[] {

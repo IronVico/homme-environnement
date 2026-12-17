@@ -63,7 +63,7 @@ const fr = {
     footer: [
       { title: "L'ONG", links: ['Notre approche', 'Notre histoire', 'Équipe', 'Partenaires et bailleurs'] },
       { title: 'Nos sites', links: ['Madagascar', 'Burkina Faso'] },
-      // Liens : les thèmes de projets (projets.themes) puis « Tous les projets », voir navigation.ts.
+      // Liens : les thèmes de projets (projets.themes), « Tous les projets » puis « Autres projets soutenus » (autresProjets.title), voir navigation.ts.
       { title: 'Nos projets', links: [] },
       { title: "S'engager", links: ['Particuliers', 'Stages et volontariat', 'Entreprises'] },
       { title: 'Ressources', links: ['Rapports et études', 'Galerie photos', 'Contact'] },
@@ -460,7 +460,8 @@ const fr = {
       listLabel: 'Entreprises partenaires',
       outro: 'Le programme a ensuite été transmis aux acteurs locaux.',
       imageAlt: "L'équipe en tenue de randonnée, sacs au dos, pose sur un chemin en forêt",
-      caption: "Président, Responsable stratégique et Directrice de L'Homme & l'Environnement avec les équipes d'ERuDeF au Cameroun en 2012.",
+      caption:
+        "Laurent Bignolas, Président, Olivier Behra, responsable stratégique, et Saroy Rasoloson, directrice exécutive de L'Homme & l'Environnement, avec les équipes d'ERuDeF au Cameroun en 2012.",
     },
     list: {
       titleStrong: 'Sur trois continents,',
@@ -503,7 +504,6 @@ const fr = {
       karite: 'Le karité et le miel pour la sauvegarde de la grande faune africaine',
       'kwabre-tanoe': "La réserve transfrontalière de Kwabre-Tanoé pour sauver de l'extinction 3 primates africains",
       'nord-sud': 'Un partenariat Nord-Sud exemplaire',
-      'produits-foret': 'Valoriser les produits de la forêt pour améliorer les revenus des populations autochtones',
       'cross-river': "De l'huile de palme pour sauver le gorille de Cross River",
       dja: 'Des beurres végétaux pour la préservation de la réserve du Dja',
       oku: "Miel blanc et cire d'abeille : deux alternatives pour sauver la forêt du mont Oku",
@@ -520,6 +520,8 @@ const fr = {
       photoTodo: '[photo à fournir]',
       /** La photo porte le logo et la devise de HISA : le texte alternatif les reprend. */
       tanzanieAlt: 'Logo de HISA, « Protection de la faune sauvage », au-dessus de trois éléphants dans la savane',
+      /** Photo de groupe : le texte de la carte ne dit pas qui pose ni où. */
+      perouAlt: "Une vingtaine d'étudiants et leurs encadrants posent sous les arbres, devant une pépinière forestière",
       items: {
         burkina: {
           place: 'Burkina Faso',

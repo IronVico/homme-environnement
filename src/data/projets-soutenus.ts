@@ -8,7 +8,7 @@
 export const PROGRAMME = {
   from: 2010,
   to: 2019,
-  /** TODO ONG : 21 projets annoncés, 16 détaillés dans le PDF. */
+  /** TODO ONG : 21 projets annoncés, 16 détaillés dans le PDF (15 sur la page : « Valoriser les produits de la forêt » retiré à la demande de l'ONG, issue #99). */
   projects: 21,
   /** TODO ONG : 17 pays annoncés, 12 sur la carte. */
   countries: 17,
@@ -54,17 +54,16 @@ export type SupportedIcon = 'faune' | 'foret' | 'femmes' | 'filiere' | 'miel';
 
 /**
  * Projets, dans l'ordre du PDF. countries vide : pays à confirmer par l'ONG,
- * le projet n'apparaît que dans « Tous les pays ».
+ * le projet n'apparaît que dans « Tous les pays ». Pays de « karite » et « nord-sud » donnés par l'ONG (issue #99).
  */
 export const SUPPORTED_PROJECTS = [
   { id: 'tamarin', icon: 'faune', countries: ['co'] },
   { id: 'saloum', icon: 'femmes', countries: ['sn'] },
   { id: 'argan', icon: 'miel', countries: ['ma'] },
   { id: 'balanites', icon: 'filiere', countries: ['bf'] },
-  { id: 'karite', icon: 'faune', countries: [] },
+  { id: 'karite', icon: 'faune', countries: ['bf'] },
   { id: 'kwabre-tanoe', icon: 'faune', countries: ['ci', 'gh'] },
-  { id: 'nord-sud', icon: 'femmes', countries: [] },
-  { id: 'produits-foret', icon: 'foret', countries: [] },
+  { id: 'nord-sud', icon: 'femmes', countries: ['cm'] },
   { id: 'cross-river', icon: 'filiere', countries: ['cm'] },
   { id: 'dja', icon: 'filiere', countries: ['cm'] },
   { id: 'oku', icon: 'miel', countries: ['cm'] },

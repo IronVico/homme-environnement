@@ -62,7 +62,7 @@ const en: Dictionary = {
     footer: [
       { title: 'The NGO', links: ['Our approach', 'Our history', 'Team', 'Partners and funders'] },
       { title: 'Our sites', links: ['Madagascar', 'Burkina Faso'] },
-      // Links: the project themes (projets.themes), then « All projects », see navigation.ts.
+      // Links: the project themes (projets.themes), « All projects », then « Other supported projects » (autresProjets.title), see navigation.ts.
       { title: 'Our projects', links: [] },
       { title: 'Get involved', links: ['Individuals', 'Internships and volunteering', 'Companies'] },
       { title: 'Resources', links: ['Reports and studies', 'Photo gallery', 'Contact'] },
@@ -433,7 +433,8 @@ const en: Dictionary = {
       listLabel: 'Partner companies',
       outro: 'The programme was then handed over to local stakeholders.',
       imageAlt: 'The team in hiking clothes, backpacks on, posing on a forest path',
-      caption: 'President, Strategy Manager and Director of Man & the Environment with the ERuDeF teams in Cameroon in 2012.',
+      caption:
+        'Laurent Bignolas, President, Olivier Behra, Strategy Manager, and Saroy Rasoloson, Executive Director of Man & the Environment, with the ERuDeF teams in Cameroon in 2012.',
     },
     list: {
       titleStrong: 'On three continents,',
@@ -471,7 +472,6 @@ const en: Dictionary = {
       karite: "Shea and honey to safeguard Africa's large wildlife",
       'kwabre-tanoe': 'The Kwabre-Tanoé transboundary reserve to save 3 African primates from extinction',
       'nord-sud': 'An exemplary North-South partnership',
-      'produits-foret': 'Adding value to forest products to improve the incomes of indigenous peoples',
       'cross-river': 'Palm oil to save the Cross River gorilla',
       dja: 'Plant butters to preserve the Dja reserve',
       oku: 'White honey and beeswax: two alternatives to save the Mount Oku forest',
@@ -487,6 +487,8 @@ const en: Dictionary = {
       lead: 'Man & the Environment has focused on long-term commitments, considered necessary to ensure that local communities can truly take ownership of sustainable environmental management programmes. Besides Madagascar, we mainly continue to follow:',
       photoTodo: '[photo à fournir]',
       tanzanieAlt: 'HISA logo, “Protection de la faune sauvage” (wildlife protection), above three elephants in the savannah',
+      /** Group photo: the card text does not say who is posing or where. */
+      perouAlt: 'About twenty students and their supervisors pose under the trees in front of a forest tree nursery',
       items: {
         burkina: {
           place: 'Burkina Faso',
