@@ -26,6 +26,10 @@ const isCurrent = (href: string) => {
   const target = href.replace(/\/$/, '');
   return target !== '' && (currentPath === target || currentPath.startsWith(`${target}/`));
 };
+// Dans un sous-menu, seul le lien le plus précis est la page courante : sur « /projets/autres-projets-soutenus »,
+// « Autres projets soutenus » et non « Tous les projets » (/projets).
+const currentChild = (children: { href: string }[]) =>
+  children.filter((child) => isCurrent(child.href)).sort((a, b) => b.href.length - a.href.length)[0];
 ---
 
 <!-- La place du header est réservée dans le flux : le passage en pilule compacte ne décale pas la page. -->
@@ -51,6 +55,7 @@ const isCurrent = (href: string) => {
             );
           }
           const id = `sous-menu-${link.section}`;
+          const activeChild = currentChild(link.children);
           // Rubrique qui a sa propre page (L'ONG, Nos projets) : le libellé mène à la page,
           // la flèche ouvre le sous-menu. Sinon, tout le libellé ouvre le sous-menu.
           const hasPage = link.href !== '#';
@@ -86,7 +91,7 @@ const isCurrent = (href: string) => {
               <ul id={id} class="header__submenu">
                 {link.children.map((child) => (
                   <li>
-                    <a href={child.href} aria-current={isCurrent(child.href) ? 'page' : undefined}>
+                    <a href={child.href} aria-current={child === activeChild ? 'page' : undefined}>
                       {child.label}
                     </a>
                   </li>

@@ -40,6 +40,7 @@ import burkinaPhoto from '../assets/photos/pays-burkina-elephants.jpg';
 import tanzaniePhoto from '../assets/photos/projets-soutenus-hisa.jpg';
 import teamPhoto from '../assets/photos/projets-soutenus-equipe-cameroun.jpg';
 import heroPhoto from '../assets/photos/projets-soutenus-nicaragua.jpg';
+import perouPhoto from '../assets/photos/projets-soutenus-perou-casitas.jpg';
 
 const lang = getLang(Astro.currentLocale);
 const dict = t(lang);
@@ -89,7 +90,7 @@ const followed = [
   { ...page.followed.items.burkina, image: burkinaPhoto, imageAlt: '' },
   { ...page.followed.items.tanzanie, image: tanzaniePhoto, imageAlt: page.followed.tanzanieAlt },
   { ...page.followed.items.cameroun, image: teamPhoto, imageAlt: '' },
-  { ...page.followed.items.perou, image: undefined, imageAlt: '' },
+  { ...page.followed.items.perou, image: perouPhoto, imageAlt: page.followed.perouAlt },
 ];
 
 const breadcrumb = [
