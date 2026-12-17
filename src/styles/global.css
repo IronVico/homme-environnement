@@ -234,6 +234,14 @@ a.card-lift:focus-visible {
   border: 0;
 }
 
+/* Icône « lien externe » ajoutée aux liens texte vers un autre site (src/lib/external-links.ts),
+   la même que sur les liens des partenaires. Couleur du lien (currentColor). */
+.ext-link-icon {
+  display: inline-block;
+  margin-left: 0.25em;
+  vertical-align: -0.1em;
+}
+
 .skip-link {
   position: absolute;
   left: var(--gutter);
@@ -281,6 +289,15 @@ a.card-lift:focus-visible {
   transition:
     opacity 150ms ease-out,
     translate 150ms ease-out;
+}
+
+/* Petit écran : un libellé long (« … (nouvel onglet) ») passe sur deux lignes plutôt que de sortir de l'écran. */
+@media (max-width: 480px) {
+  [data-tooltip]::after {
+    width: max-content;
+    max-width: 230px;
+    white-space: normal;
+  }
 }
 
 [data-tooltip]:hover::after {
