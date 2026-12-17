@@ -1004,14 +1004,6 @@ const fr = {
       titleLight: 'entre la France, Madagascar et le Burkina Faso',
       lead: 'Des gens de terrain et des experts reconnus, réunis depuis 1993 pour que la protection de la nature profite d\'abord à ceux qui y vivent.',
     },
-    teamFrance: {
-      titleStrong: "L'équipe",
-      titleLight: 'en France',
-    },
-    teamMadagascar: {
-      titleStrong: "L'équipe",
-      titleLight: 'à Madagascar',
-    },
     gallery: {
       label: "L'équipe sur le terrain",
       /** Dans l'ordre de la maquette. */
@@ -1024,9 +1016,8 @@ const fr = {
         'Fête de village à Ambohidravy',
       ],
     },
+    // Titres des sections Équipe et comité : src/content/equipe.json (backoffice).
     experts: {
-      titleStrong: 'Le comité',
-      titleLight: 'stratégique',
       lead: "Chercheurs, pharmaciens, spécialistes des filières et du climat : ils conseillent l'ONG et apportent la rigueur scientifique à ses projets.",
     },
     join: {

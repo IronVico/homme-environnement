@@ -1,10 +1,11 @@
 ---
 /**
  * Page « Équipe » (L'ONG), commune aux deux langues (/ong/equipe et /en/ong/equipe).
- * Textes dans src/i18n (clé `equipe`), membres dans src/content/equipe.json (backoffice, lu par src/data/equipe.ts).
+ * Textes dans src/i18n (clé `equipe`) ; membres et titres des sections Équipe / comité dans
+ * src/content/equipe.json (backoffice, lu par src/data/equipe.ts).
  * Portraits : avatars aux initiales tant que l'ONG n'a pas fourni les vraies photos.
  */
-import { EXPERTS, FOUNDER, TEAM_FRANCE, TEAM_MADAGASCAR } from '../data/equipe';
+import { EXPERTS, FOUNDER, TEAM_FRANCE, TEAM_MADAGASCAR, sectionTitles } from '../data/equipe';
 import { pagePath } from '../data/navigation';
 import { getLang, localeUrl, t } from '../i18n';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -29,6 +30,7 @@ import galleryClasse from '../assets/photos/pilier-responsabilisation-classe.jpg
 const lang = getLang(Astro.currentLocale);
 const dict = t(lang);
 const page = dict.equipe;
+const titles = sectionTitles(lang);
 
 const gallery = [
   { image: galleryGuide },
@@ -40,8 +42,8 @@ const gallery = [
 ].map((photo, i) => ({ ...photo, alt: page.gallery.photos[i]! }));
 
 const teams = [
-  { id: 'equipe-france-titre', heading: page.teamFrance, members: TEAM_FRANCE },
-  { id: 'equipe-madagascar-titre', heading: page.teamMadagascar, members: TEAM_MADAGASCAR },
+  { id: 'equipe-france-titre', heading: titles.france, members: TEAM_FRANCE },
+  { id: 'equipe-madagascar-titre', heading: titles.madagascar, members: TEAM_MADAGASCAR },
 ];
 
 const breadcrumb = [
@@ -68,7 +70,7 @@ const breadcrumb = [
       teams.map(({ id, heading, members }, i) => (
         <section class:list={['team-section', { 'team-section--first': i === 0 }]} aria-labelledby={id}>
           <div class="container stack">
-            <SectionHeading id={id} strong={heading.titleStrong} light={heading.titleLight} />
+            <SectionHeading id={id} strong={heading.strong} light={heading.light} titleLang={heading.lang} />
             <ul class="team">
               {members.map((member) => (
                 <li class="card member" data-reveal>
@@ -100,8 +102,9 @@ const breadcrumb = [
       <div class="container stack stack--40">
         <SectionHeading
           id="experts-titre"
-          strong={page.experts.titleStrong}
-          light={page.experts.titleLight}
+          strong={titles.experts.strong}
+          light={titles.experts.light}
+          titleLang={titles.experts.lang}
           lead={page.experts.lead}
         />
         <ul class="experts">

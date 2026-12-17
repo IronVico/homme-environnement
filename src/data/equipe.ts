@@ -30,8 +30,19 @@ const member = {
   photoPosition: optionalText,
 };
 
+/**
+ * Titre d'une section, en deux temps (début en gras, suite en léger). `frInEnglish` : le titre de
+ * la page française est écrit en anglais (« Strategic board ») et prend `lang="en"`.
+ */
+const sectionTitle = z.object({
+  titleStrong: localized,
+  titleLight: optionalLocalized,
+  frInEnglish: z.boolean().optional(),
+});
+
 const schema = z.object({
   founder: z.object({ ...member, role: localized, quote: localized }),
+  titles: z.object({ france: sectionTitle, madagascar: sectionTitle, experts: sectionTitle }),
   france: z.array(z.object({ ...member, role: localized })),
   madagascar: z.array(z.object({ ...member, role: localized })),
   /** Comité stratégique : la plupart n'ont pas de titre, nom seul. */
@@ -79,6 +90,24 @@ export const TEAM_MADAGASCAR: TeamMember[] = content.madagascar.map(withPhoto);
 
 /** Le comité stratégique, dans l'ordre du backoffice. */
 export const EXPERTS: Expert[] = content.experts.map(withPhoto);
+
+/** Titre d'une section dans une langue, avec la langue du texte si elle diffère de la page. */
+export interface SectionTitle {
+  strong: string;
+  light?: string;
+  lang?: Lang;
+}
+
+/** Titres des sections de la page (backoffice), dans la langue de la page. */
+export function sectionTitles(lang: Lang): Record<'france' | 'madagascar' | 'experts', SectionTitle> {
+  const pick = ({ titleStrong, titleLight, frInEnglish }: z.output<typeof sectionTitle>): SectionTitle => ({
+    strong: titleStrong[lang],
+    light: titleLight?.[lang],
+    lang: lang === 'fr' && frInEnglish ? 'en' : undefined,
+  });
+  const { france, madagascar, experts } = content.titles;
+  return { france: pick(france), madagascar: pick(madagascar), experts: pick(experts) };
+}
 
 /** Initiales de l'avatar : première lettre du prénom et du nom (« Paul Le Bourligu » → « PB »). */
 export function initials(name: string): string {

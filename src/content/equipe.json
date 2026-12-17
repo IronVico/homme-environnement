@@ -11,6 +11,39 @@
     },
     "photo": "/src/assets/photos/equipe/olivier-behra.webp"
   },
+  "titles": {
+    "france": {
+      "titleStrong": {
+        "fr": "L'équipe exécutive",
+        "en": "Executive team"
+      },
+      "titleLight": {
+        "fr": "en France",
+        "en": "in France"
+      }
+    },
+    "madagascar": {
+      "titleStrong": {
+        "fr": "L'équipe exécutive",
+        "en": "Executive team"
+      },
+      "titleLight": {
+        "fr": "à Madagascar",
+        "en": "in Madagascar"
+      }
+    },
+    "experts": {
+      "titleStrong": {
+        "fr": "Strategic",
+        "en": "Strategic"
+      },
+      "titleLight": {
+        "fr": "board",
+        "en": "board"
+      },
+      "frInEnglish": true
+    }
+  },
   "france": [
     {
       "name": "Laurent Bignolas",
