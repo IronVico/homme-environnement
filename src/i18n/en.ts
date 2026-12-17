@@ -646,7 +646,7 @@ const en: Dictionary = {
   equipe: {
     ...structuredClone(fr.equipe),
     description:
-      'The team in France, the team in Madagascar and the strategic committee of Man & the Environment: field workers and recognised experts.',
+      'The executive team in France and in Madagascar, and the Strategic board of Man & the Environment: field workers and recognised experts.',
   },
 
   // TODO traduction : page « L'ONG » traduite (décembre 2026), à relire par l'ONG.

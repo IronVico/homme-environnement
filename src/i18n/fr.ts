@@ -998,7 +998,7 @@ const fr = {
   equipe: {
     title: 'Équipe',
     description:
-      "L'équipe en France, l'équipe à Madagascar et le comité stratégique de L'Homme & l'Environnement : des gens de terrain et des experts reconnus.",
+      "L'équipe exécutive en France et à Madagascar, et le Strategic board de L'Homme & l'Environnement : des gens de terrain et des experts reconnus.",
     hero: {
       titleStrong: 'Une équipe',
       titleLight: 'entre la France, Madagascar et le Burkina Faso',
