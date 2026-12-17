@@ -2,14 +2,16 @@
  * Textes en français (langue par défaut).
  * Toute chaîne visible ou lue par un lecteur d'écran passe par ce fichier ;
  * en.ts doit avoir exactement la même forme (vérifié par TypeScript).
+ * Les textes de l'accueil et de la page Don sont dans src/content (backoffice), lus par
+ * src/data/textes-pages.ts.
  */
+import { donTexts, homeMeta, homeTexts } from '../data/textes-pages';
+
 const fr = {
   meta: {
     siteName: "L'Homme & l'Environnement",
-    // Titre de l'accueil dans les résultats de recherche (nom du site + ce que fait l'ONG, 60 signes environ).
-    homeTitle: "L'Homme & l'Environnement | ONG à Madagascar et au Burkina Faso",
-    homeDescription:
-      "ONG fondée en 1993, L'Homme & l'Environnement montre à Madagascar et au Burkina Faso que lutter contre la pauvreté et préserver la biodiversité peuvent aller de pair.",
+    // Titre et description de l'accueil dans les résultats de recherche : src/content/accueil.json.
+    ...homeMeta('fr'),
     skipLink: 'Aller au contenu',
   },
 
@@ -69,19 +71,10 @@ const fr = {
     legal: ['Mentions légales', 'Confidentialité'],
   },
 
-  home: {
-    hero: {
-      eyebrow: 'ONG · Madagascar · Burkina Faso · depuis 1993',
-      titleStrong: 'Les solutions',
-      titleLight: 'se trouvent au sein du vivant',
-      lead: "Depuis 1993, L'Homme & l'Environnement protège la biodiversité là où elle est menacée, en soutenant les communautés qui l'entourent.",
-      secondaryCta: 'Découvrir nos actions',
-      imageAlt: 'Une artisane tresse des fibres végétales devant sa maison, Vohimana',
-    },
-    /**
-     * Noms des illustrations des chiffres clés, pour les lecteurs d'écran, dans l'ordre des cartes.
-     * Les chiffres et leurs textes sont dans src/content/chiffres-accueil.json (backoffice).
-     */
+  // Textes de l'accueil : src/content/accueil.json (backoffice, rubrique « Textes des pages »).
+  home: homeTexts('fr', {
+    // Noms des dessins des chiffres clés, pour les lecteurs d'écran, dans l'ordre des cartes : ils
+    // décrivent les dessins, qui ne changent pas. Chiffres et textes : src/content/chiffres-accueil.json.
     statIllustrations: [
       '30 traits, un par année de présence',
       '5 pastilles en cercle, une par site',
@@ -89,80 +82,8 @@ const fr = {
       "Barres en croissance du nombre d'arbres plantés",
       'Deux silhouettes, pour les personnes soutenues',
     ],
-    approach: {
-      titleStrong: 'Notre approche :',
-      titleLight: "la nature, le développement et l'humain, ensemble",
-      link: 'Lire notre philosophie',
-      pillars: [
-        {
-          title: 'Protéger la biodiversité',
-          text: "Nous protégeons des zones de biodiversité d'une richesse exceptionnelle, là où notre action fait la différence : lémuriens, grenouilles, oiseaux et plantes qu'on ne trouve nulle part ailleurs.",
-          imageAlt: 'Souimanga se nourrissant sur une fleur rouge, Vohimana',
-        },
-        {
-          title: "Faire vivre l'économie locale",
-          text: "Quand on gagne sa vie grâce aux fruits d'un arbre, on s'assure qu'il ne sera pas coupé. Huiles essentielles, karité, miel, artisanat : nos filières font vivre les familles et assurent la survie de ces écosystèmes.",
-          imageAlt: "Deux femmes dansent lors d'une fête de village, Ambohidravy",
-        },
-        {
-          title: 'Rendre les communautés autonomes',
-          text: "Nous formons et accompagnons les acteurs locaux, pour qu'ils puissent assurer une protection durable.",
-          imageAlt: 'Des élèves travaillent dans une salle de classe en bois, Vohimana',
-        },
-      ],
-    },
-    actions: {
-      title: 'Où nous agissons',
-      link: 'Tous nos sites',
-      madagascar: {
-        name: 'Madagascar',
-        /** {count} : nombre de sites (HOME.madagascarSites, src/data/chiffres.ts). */
-        description: "{count} sites protégés par les communautés locales, d'une richesse exceptionnelle en espèces endémiques.",
-      },
-      burkina: {
-        title: 'Burkina Faso',
-        text: 'Trois villages, Kollo, Torem et Koro, situés le long du corridor emprunté par les éléphants entre Kaboré Tambi et Nazinga.',
-        imageAlt: "Un troupeau d'éléphants traverse une piste de terre rouge, Burkina Faso",
-      },
-      supported: {
-        title: 'Projets soutenus',
-        text: 'Nicaragua, Cameroun, Kenya, Sénégal, Cambodge…',
-        imageAlt: 'Oiseau dans un palmier chargé de fruits, Nicaragua',
-      },
-    },
-    engage: {
-      eyebrow: "S'engager",
-      titleStrong: 'Chacun peut agir,',
-      titleLight: 'à sa mesure',
-      /** Dans l'ordre d'affichage : don, entreprises, terrain (liens dans HomePage.astro). */
-      cards: [
-        {
-          title: 'Vous êtes un particulier',
-          text: 'Soutenez directement les projets de terrain, ponctuellement ou chaque mois.',
-          cta: 'Faire un don',
-        },
-        {
-          title: 'Vous êtes une entreprise',
-          text: "Financez la protection d'un écosystème et des filières qui font vivre cet équilibre, avec des résultats suivis. Reboisement, CO₂ et préservation : allez au-delà de la réduction de votre impact.",
-          cta: 'Agir avec nous',
-        },
-        {
-          title: 'Vous voulez venir sur le terrain',
-          text: 'Écotourisme, stage, volontariat et missions de recherche : participez concrètement à nos programmes de conservation.',
-          cta: 'Contactez-nous',
-        },
-      ],
-    },
-    partners: {
-      title: 'Ils nous font confiance',
-      link: 'Voir tous nos partenaires',
-    },
-    newsletter: {
-      titleStrong: 'Des nouvelles du terrain,',
-      titleLight: 'quelques fois par an',
-      text: 'Suivi & résultats de projets, départs de volontariat, espèces protégées, visites de partenaires…',
-    },
-  },
+    actionsLink: 'Tous nos sites',
+  }),
   // Page pays Madagascar. Contenu de la maquette PaysMadagascar (canvas v81) ; chiffres dans src/data/chiffres.ts.
   madagascar: {
     title: 'Madagascar',
@@ -1237,164 +1158,15 @@ const fr = {
       write: 'Nous écrire',
     },
   },
-  don: {
-    title: 'Faire un don',
-    description:
-      "Faites un don à L'Homme & l'Environnement : il finance la protection des forêts de Madagascar et du Burkina Faso, et les activités qui permettent aux communautés locales d'en vivre.",
-    hero: {
-      eyebrow: 'Faire un don',
-      titleStrong: 'Votre don',
-      titleLight: 'agit directement sur le terrain',
-      lead: "Il finance la protection des forêts de Madagascar et du Burkina Faso, et les activités qui permettent aux communautés locales d'en vivre.",
-      imageAlt: "Forêts et mangroves d'Ambohidravy, vues du ciel",
-    },
-    recent: {
-      label: 'Derniers dons',
-      /** Bandeau sans dons à afficher : chiffres clés de l'accueil (src/content/chiffres-accueil.json). */
-      factsLabel: "L'Homme & l'Environnement en chiffres",
-      /** {amount} : montant, {name} : prénom, {city} : ville. */
-      text: 'Un don de {amount} de la part de {name}, de {city}. Merci !',
-    },
-    form: {
-      label: 'Formulaire de don',
-      title: 'Je fais un don',
-      secure: 'Paiement sécurisé',
-      frequencyLabel: 'Fréquence du don',
-      once: 'Une fois',
-      monthly: 'Chaque mois',
-      amountLabel: 'Montant',
-      /** Ajouté après un montant mensuel : « 20 € par mois ». */
-      perMonth: ' par mois',
-      /** {amount} : montant choisi, suivi de « par mois » le cas échéant. */
-      impactLead: 'Avec {amount} :',
-      customLabel: 'Montant libre en euros',
-      customPlaceholder: 'Montant libre',
-      customError: 'Saisissez un montant en euros, {min} minimum (par exemple 25 ou 12,50).',
-      /** {net} : coût réel après réduction d'impôt, {rate} : taux (src/data/don.ts). */
-      taxTitle: "Soit {net} après réduction d'impôt de {rate}.",
-      taxText: 'Dans la limite de 20 % de votre revenu imposable. Votre reçu fiscal vous est envoyé par email.',
-      /** {amount} : montant, suivi de « par mois » le cas échéant. */
-      submit: 'Donner {amount}',
-      footnote: 'Paiement par HelloAsso. Reçu envoyé par email.',
-    },
-    impact: {
-      titleStrong: 'Ce que permet',
-      titleLight: 'votre don',
-      text: "Choisissez un montant : la carte correspondante s'allume. Les équivalences sont données à titre d'exemple.",
-      todo: "[À confirmer avec l'ONG]",
-      /** Une carte par montant, dans l'ordre des montants. TODO ONG : équivalences à confirmer. */
-      cards: [
-        {
-          theme: 'Reboisement',
-          title: 'Des plants pour reboiser une parcelle',
-          text: "Environ 30 jeunes arbres produits en pépinière et plantés avec les villages d'Ambalakalanoro.",
-          imageAlt: 'Villageoises portant des brassées de jeunes plants',
-        },
-        {
-          theme: 'Conservation',
-          title: 'Une journée de patrouille en forêt',
-          text: 'Un garde forestier recruté au village surveille la forêt de Vohimana et suit la faune.',
-          imageAlt: 'Indri dans la forêt de Vohimana',
-        },
-        {
-          theme: 'Filières durables',
-          title: 'Une filière qui remplace le brûlis',
-          text: "Formation et matériel pour une famille qui cultive l'ylang-ylang sans entamer la forêt, à Mont-Passot.",
-          imageAlt: "Cueillette des fleurs d'ylang-ylang",
-        },
-        {
-          theme: 'Éducation',
-          title: 'Une classe sensibilisée à la forêt',
-          text: "Des animations et des fournitures pour une classe d'un village voisin de Vohimana.",
-          imageAlt: "Élèves d'une classe pendant une animation",
-        },
-      ],
-    },
-    spending: {
-      titleStrong: 'Où va',
-      titleLight: 'votre argent',
-      text: "Nos comptes sont publics. Chaque année, nous publions un rapport d'activité et un rapport financier.",
-      items: ['Actions de terrain', 'Formation et sensibilisation', 'Fonctionnement'],
-      placeholder: '[X] %',
-      note: 'Répartition indicative, à remplacer par les chiffres du dernier rapport financier.',
-      reports: 'Consulter nos rapports',
-    },
-    further: {
-      titleStrong: 'Deux façons',
-      titleLight: "d'aller plus loin",
-      member: {
-        eyebrow: 'Soutien régulier',
-        title: 'Soutenir chaque mois',
-        text: "Devenez membre de l'association (de 18 à 25 € par an) et ajoutez la contribution mensuelle de votre choix. Un soutien régulier permet de planifier les actions sur plusieurs années.",
-        cta: 'Devenir membre',
-      },
-      campaign: {
-        badge: 'Campagne en cours',
-        title: "Sauvegarder la forêt d'Ambalakalanoro",
-        imageAlt: "Le cirque d'Ambalakalanoro et sa forêt",
-        progressLabel: 'Avancement de la collecte',
-        /** {collected}, {goal} : montants. */
-        progress: '{collected} collectés sur {goal}',
-        /** TODO ONG : objectif et montant collecté de la campagne. */
-        progressTodo: '[X] € collectés sur [objectif] €',
-        cta: 'Soutenir la campagne',
-        share: 'Partager la collecte',
-        shareText: "Aidez L'Homme & l'Environnement à sauvegarder la forêt d'Ambalakalanoro, à Madagascar :",
-      },
-    },
-    other: {
-      titleStrong: 'Aider',
-      titleLight: 'autrement',
-      cards: [
-        {
-          title: 'Boutique solidaire',
-          text: 'Huiles essentielles Aroma Forest et produits du Burkina Faso : chaque achat soutient les communautés.',
-          cta: 'Voir la boutique',
-        },
-        {
-          title: 'Partir en service civique',
-          text: 'Donnez de votre temps sur nos sites, à Madagascar ou au Burkina Faso.',
-          cta: 'Voir les missions',
-        },
-        {
-          title: 'Engager son entreprise',
-          text: 'Mécénat financier ou de compétences, programme Net Positive Impact.',
-          cta: 'Devenir partenaire',
-        },
-      ],
-    },
-    faq: {
-      titleStrong: 'Questions',
-      titleLight: 'fréquentes',
-      items: [
-        {
-          question: 'Le paiement est-il sécurisé ?',
-          answer:
-            "Oui. Les dons passent par HelloAsso, plateforme de paiement agréée dédiée aux associations. Nous n'avons jamais accès à vos coordonnées bancaires.",
-        },
-        {
-          question: 'Pourquoi HelloAsso me propose une contribution ?',
-          answer:
-            'HelloAsso est gratuit pour les associations et se finance grâce à une contribution volontaire des donateurs. Elle est facultative : vous pouvez la mettre à 0 € avant de valider.',
-        },
-        {
-          question: 'Vais-je recevoir un reçu fiscal ?',
-          // TODO ONG : délai d'envoi des reçus fiscaux, si on veut l'annoncer.
-          answer:
-            "Oui, L'Homme & l'Environnement délivre des reçus fiscaux : le vôtre vous est envoyé par email. En tant que particulier, vous déduisez 66 % du montant de votre don de votre impôt sur le revenu, dans la limite de 20 % de votre revenu imposable. En tant qu'entreprise, vous déduisez 60 % du montant de votre don de votre impôt sur les sociétés, dans la limite de 20 000 € ou de 5 ‰ de votre chiffre d'affaires hors taxes ; l'excédent est reportable sur les cinq exercices suivants.",
-        },
-        {
-          question: 'Comment arrêter un soutien mensuel ?',
-          answer: "Depuis votre espace HelloAsso, ou en nous écrivant : nous l'arrêtons sans condition.",
-        },
-        {
-          question: 'Mon nom apparaîtra-t-il sur la page ?',
-          answer:
-            "Seulement si vous l'acceptez au moment du don : votre prénom et votre ville s'affichent alors dans les derniers dons. Sinon, rien n'apparaît.",
-        },
-      ],
-    },
-  },
+  // Textes de la page « Faire un don » : src/content/don.json (backoffice, rubrique « Textes des pages »).
+  don: donTexts('fr', {
+    impactTodo: "[À confirmer avec l'ONG]",
+    spendingPlaceholder: '[X] %',
+    spendingNote: 'Répartition indicative, à remplacer par les chiffres du dernier rapport financier.',
+    campaignProgress: '{collected} collectés sur {goal}',
+    // TODO ONG : objectif et montant collecté de la campagne (src/data/don.ts).
+    campaignProgressTodo: '[X] € collectés sur [objectif] €',
+  }),
   mentionsLegales: {
     title: 'Mentions légales',
     description:

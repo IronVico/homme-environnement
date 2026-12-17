@@ -1,0 +1,315 @@
+{
+  "hero": {
+    "eyebrow": {
+      "fr": "Faire un don"
+    },
+    "titleStrong": {
+      "fr": "Votre don"
+    },
+    "titleLight": {
+      "fr": "agit directement sur le terrain"
+    },
+    "lead": {
+      "fr": "Il finance la protection des forêts de Madagascar et du Burkina Faso, et les activités qui permettent aux communautés locales d'en vivre."
+    },
+    "imageAlt": {
+      "fr": "Forêts et mangroves d'Ambohidravy, vues du ciel"
+    }
+  },
+  "recent": {
+    "label": {
+      "fr": "Derniers dons"
+    },
+    "text": {
+      "fr": "Un don de {amount} de la part de {name}, de {city}. Merci !"
+    },
+    "factsLabel": {
+      "fr": "L'Homme & l'Environnement en chiffres",
+      "en": "L'Homme & l'Environnement in figures"
+    }
+  },
+  "form": {
+    "label": {
+      "fr": "Formulaire de don"
+    },
+    "title": {
+      "fr": "Je fais un don"
+    },
+    "secure": {
+      "fr": "Paiement sécurisé"
+    },
+    "frequencyLabel": {
+      "fr": "Fréquence du don"
+    },
+    "once": {
+      "fr": "Une fois"
+    },
+    "monthly": {
+      "fr": "Chaque mois"
+    },
+    "amountLabel": {
+      "fr": "Montant"
+    },
+    "perMonth": {
+      "fr": "par mois"
+    },
+    "impactLead": {
+      "fr": "Avec {amount} :"
+    },
+    "customLabel": {
+      "fr": "Montant libre en euros"
+    },
+    "customPlaceholder": {
+      "fr": "Montant libre"
+    },
+    "customError": {
+      "fr": "Saisissez un montant en euros, {min} minimum (par exemple 25 ou 12,50)."
+    },
+    "taxTitle": {
+      "fr": "Soit {net} après réduction d'impôt de {rate}."
+    },
+    "taxText": {
+      "fr": "Dans la limite de 20 % de votre revenu imposable. Votre reçu fiscal vous est envoyé par email."
+    },
+    "submit": {
+      "fr": "Donner {amount}"
+    },
+    "footnote": {
+      "fr": "Paiement par HelloAsso. Reçu envoyé par email."
+    }
+  },
+  "impact": {
+    "titleStrong": {
+      "fr": "Ce que permet"
+    },
+    "titleLight": {
+      "fr": "votre don"
+    },
+    "text": {
+      "fr": "Choisissez un montant : la carte correspondante s'allume. Les équivalences sont données à titre d'exemple."
+    },
+    "reforestation": {
+      "theme": {
+        "fr": "Reboisement"
+      },
+      "title": {
+        "fr": "Des plants pour reboiser une parcelle"
+      },
+      "text": {
+        "fr": "Environ 30 jeunes arbres produits en pépinière et plantés avec les villages d'Ambalakalanoro."
+      },
+      "imageAlt": {
+        "fr": "Villageoises portant des brassées de jeunes plants"
+      }
+    },
+    "patrol": {
+      "theme": {
+        "fr": "Conservation"
+      },
+      "title": {
+        "fr": "Une journée de patrouille en forêt"
+      },
+      "text": {
+        "fr": "Un garde forestier recruté au village surveille la forêt de Vohimana et suit la faune."
+      },
+      "imageAlt": {
+        "fr": "Indri dans la forêt de Vohimana"
+      }
+    },
+    "supplyChain": {
+      "theme": {
+        "fr": "Filières durables"
+      },
+      "title": {
+        "fr": "Une filière qui remplace le brûlis"
+      },
+      "text": {
+        "fr": "Formation et matériel pour une famille qui cultive l'ylang-ylang sans entamer la forêt, à Mont-Passot."
+      },
+      "imageAlt": {
+        "fr": "Cueillette des fleurs d'ylang-ylang"
+      }
+    },
+    "education": {
+      "theme": {
+        "fr": "Éducation"
+      },
+      "title": {
+        "fr": "Une classe sensibilisée à la forêt"
+      },
+      "text": {
+        "fr": "Des animations et des fournitures pour une classe d'un village voisin de Vohimana."
+      },
+      "imageAlt": {
+        "fr": "Élèves d'une classe pendant une animation"
+      }
+    }
+  },
+  "spending": {
+    "titleStrong": {
+      "fr": "Où va"
+    },
+    "titleLight": {
+      "fr": "votre argent"
+    },
+    "text": {
+      "fr": "Nos comptes sont publics. Chaque année, nous publions un rapport d'activité et un rapport financier."
+    },
+    "field": {
+      "fr": "Actions de terrain"
+    },
+    "training": {
+      "fr": "Formation et sensibilisation"
+    },
+    "operating": {
+      "fr": "Fonctionnement"
+    },
+    "reports": {
+      "fr": "Consulter nos rapports"
+    }
+  },
+  "further": {
+    "titleStrong": {
+      "fr": "Deux façons"
+    },
+    "titleLight": {
+      "fr": "d'aller plus loin"
+    },
+    "member": {
+      "eyebrow": {
+        "fr": "Soutien régulier"
+      },
+      "title": {
+        "fr": "Soutenir chaque mois"
+      },
+      "text": {
+        "fr": "Devenez membre de l'association (de 18 à 25 € par an) et ajoutez la contribution mensuelle de votre choix. Un soutien régulier permet de planifier les actions sur plusieurs années."
+      },
+      "cta": {
+        "fr": "Devenir membre"
+      }
+    },
+    "campaign": {
+      "badge": {
+        "fr": "Campagne en cours"
+      },
+      "title": {
+        "fr": "Sauvegarder la forêt d'Ambalakalanoro"
+      },
+      "imageAlt": {
+        "fr": "Le cirque d'Ambalakalanoro et sa forêt"
+      },
+      "progressLabel": {
+        "fr": "Avancement de la collecte"
+      },
+      "cta": {
+        "fr": "Soutenir la campagne"
+      },
+      "share": {
+        "fr": "Partager la collecte"
+      },
+      "shareText": {
+        "fr": "Aidez L'Homme & l'Environnement à sauvegarder la forêt d'Ambalakalanoro, à Madagascar :"
+      }
+    }
+  },
+  "other": {
+    "titleStrong": {
+      "fr": "Aider"
+    },
+    "titleLight": {
+      "fr": "autrement"
+    },
+    "shop": {
+      "title": {
+        "fr": "Boutique solidaire"
+      },
+      "text": {
+        "fr": "Huiles essentielles Aroma Forest et produits du Burkina Faso : chaque achat soutient les communautés."
+      },
+      "cta": {
+        "fr": "Voir la boutique"
+      }
+    },
+    "civicService": {
+      "title": {
+        "fr": "Partir en service civique"
+      },
+      "text": {
+        "fr": "Donnez de votre temps sur nos sites, à Madagascar ou au Burkina Faso."
+      },
+      "cta": {
+        "fr": "Voir les missions"
+      }
+    },
+    "company": {
+      "title": {
+        "fr": "Engager son entreprise"
+      },
+      "text": {
+        "fr": "Mécénat financier ou de compétences, programme Net Positive Impact."
+      },
+      "cta": {
+        "fr": "Devenir partenaire"
+      }
+    }
+  },
+  "faq": {
+    "titleStrong": {
+      "fr": "Questions"
+    },
+    "titleLight": {
+      "fr": "fréquentes"
+    },
+    "items": [
+      {
+        "question": {
+          "fr": "Le paiement est-il sécurisé ?"
+        },
+        "answer": {
+          "fr": "Oui. Les dons passent par HelloAsso, plateforme de paiement agréée dédiée aux associations. Nous n'avons jamais accès à vos coordonnées bancaires."
+        }
+      },
+      {
+        "question": {
+          "fr": "Pourquoi HelloAsso me propose une contribution ?"
+        },
+        "answer": {
+          "fr": "HelloAsso est gratuit pour les associations et se finance grâce à une contribution volontaire des donateurs. Elle est facultative : vous pouvez la mettre à 0 € avant de valider."
+        }
+      },
+      {
+        "question": {
+          "fr": "Vais-je recevoir un reçu fiscal ?"
+        },
+        "answer": {
+          "fr": "Oui, L'Homme & l'Environnement délivre des reçus fiscaux : le vôtre vous est envoyé par email. En tant que particulier, vous déduisez 66 % du montant de votre don de votre impôt sur le revenu, dans la limite de 20 % de votre revenu imposable. En tant qu'entreprise, vous déduisez 60 % du montant de votre don de votre impôt sur les sociétés, dans la limite de 20 000 € ou de 5 ‰ de votre chiffre d'affaires hors taxes ; l'excédent est reportable sur les cinq exercices suivants."
+        }
+      },
+      {
+        "question": {
+          "fr": "Comment arrêter un soutien mensuel ?"
+        },
+        "answer": {
+          "fr": "Depuis votre espace HelloAsso, ou en nous écrivant : nous l'arrêtons sans condition."
+        }
+      },
+      {
+        "question": {
+          "fr": "Mon nom apparaîtra-t-il sur la page ?"
+        },
+        "answer": {
+          "fr": "Seulement si vous l'acceptez au moment du don : votre prénom et votre ville s'affichent alors dans les derniers dons. Sinon, rien n'apparaît."
+        }
+      }
+    ]
+  },
+  "seo": {
+    "title": {
+      "fr": "Faire un don"
+    },
+    "description": {
+      "fr": "Faites un don à L'Homme & l'Environnement : il finance la protection des forêts de Madagascar et du Burkina Faso, et les activités qui permettent aux communautés locales d'en vivre."
+    }
+  }
+}

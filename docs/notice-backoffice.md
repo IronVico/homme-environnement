@@ -22,11 +22,12 @@ Le backoffice ne doit pas être partagé : une seule personne s'y connecte, avec
 3. Les blocs repliés (« Histoire du site », « Espèces emblématiques »…) s'ouvrent d'un clic sur leur titre. Dans une liste, **Ajouter** crée un élément ; les trois points à droite d'un élément permettent de le déplacer ou de le supprimer.
 4. L'œil en haut à gauche affiche ou masque l'aperçu.
 
-**Équipe, Partenaires, Chiffres de l'accueil** : chaque rubrique est un seul formulaire, avec le français et l'anglais côte à côte (« En français », « En anglais » : remplissez les deux).
+**Équipe, Partenaires, Chiffres de l'accueil, Textes des pages** : chaque rubrique est un formulaire, avec le français et l'anglais côte à côte (« En français », « En anglais » : remplissez les deux).
 
 - **Équipe** : le fondateur (portrait en haut de page), l'équipe en France, l'équipe à Madagascar et le comité stratégique. L'ordre de la liste est celui de la page : faites glisser un membre, ou utilisez les flèches, pour le déplacer. Sans portrait, la page affiche ses initiales.
 - **Partenaires** : un partenaire par élément, dans l'ordre de la page. À l'ajout d'un partenaire, choisissez un **identifiant** court (« rainforest-trust ») et ne le changez plus. Avant de supprimer un partenaire, demandez à Victor : il peut être cité par un projet ou une autre page.
 - **Chiffres de l'accueil** : les cinq cartes de la bande verte. Chaque carte garde son dessin ; changez le chiffre (sans espace : 400000) et ses textes.
+- **Textes des pages** : les textes de la **page d'accueil** et de la **page Faire un don**, bloc par bloc dans l'ordre de la page (« En-tête », « Notre approche »…). Seuls les textes changent : la mise en page, les photos et les liens restent les mêmes. Un texte anglais laissé vide affiche le texte français sur la page anglaise. Les mots entre accolades (`{amount}`, `{count}`…) sont remplacés par la page (un montant, un nombre) : gardez-les tels quels. Les montants proposés, les parts des dépenses et l'avancement de la campagne se changent dans le code : envoyez-les à Victor.
 
 Quelques règles pour que le site reste lisible et accessible :
 
