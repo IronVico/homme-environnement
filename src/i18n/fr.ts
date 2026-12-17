@@ -1087,7 +1087,7 @@ const fr = {
       titleLight: 'à nos côtés',
       lead: 'Bailleurs, chercheurs, entreprises et associations : nos programmes avancent grâce à des partenaires qui partagent une même conviction, protéger la nature avec ceux qui en vivent.',
       become: 'Devenir partenaire',
-      list: 'Voir nos partenaires',
+      list: 'Découvrir nos partenaires',
       imageAlt: 'Un vari noir et blanc dans la canopée',
     },
     ways: {

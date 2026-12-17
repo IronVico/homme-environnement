@@ -715,7 +715,7 @@ const en: Dictionary = {
       titleLight: 'alongside us',
       lead: 'Funders, researchers, companies and associations: our programs move forward thanks to partners who share one conviction, protecting nature with those who live from it.',
       become: 'Become a partner',
-      list: 'See our partners',
+      list: 'Discover our partners',
       imageAlt: 'A black-and-white ruffed lemur in the canopy',
     },
     ways: {
