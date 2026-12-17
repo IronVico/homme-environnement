@@ -39,13 +39,13 @@ const dict = t(lang);
 const page = dict.particuliers;
 
 // Destinations des six cartes, dans l'ordre de page.ways.cards.
-// Adhésion et boutique : page de l'association sur HelloAsso tant que leurs formulaires ne sont pas fournis.
+// Adhésion et boutique : liens du backoffice ; vides, page de l'association sur HelloAsso (src/data/don.ts).
 const ways = [
   { icon: Heart, href: donatePath(lang) },
-  { icon: Users, href: HELLOASSO.membership || HELLOASSO.association },
+  { icon: Users, href: HELLOASSO.membership },
   { icon: Compass, href: pagePath(lang, 'stages') },
   { icon: Tent, href: sitePath(lang, 'vohimana') }, // TODO offre de séjour : section dédiée de la fiche
-  { icon: ShoppingBag, href: HELLOASSO.shop || HELLOASSO.association },
+  { icon: ShoppingBag, href: HELLOASSO.shop },
   { icon: Megaphone, href: `${localeUrl(lang)}#newsletter-titre` }, // Lettre d'information de l'accueil
 ].map((way, i) => ({ ...way, ...page.ways.cards[i]! }));
 

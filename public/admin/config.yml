@@ -14,6 +14,7 @@
 # Équipe, partenaires et chiffres de l'accueil : fichiers JSON de src/content, en fin de fichier.
 # Coordonnées (page Contact, mentions légales, footer) : src/content/coordonnees.json, lu par
 # src/data/coordonnees.ts, qui tolère tout champ vide ou absent.
+# Liens HelloAsso (dons, adhésion, boutique) : src/content/helloasso.json, lu par src/data/don.ts.
 # Ce qui est encore en TypeScript (src/data/*.ts, src/i18n/*.ts : chiffres des sites, textes de
 # l'accueil et de l'ONG) n'est pas éditable ici : voir le plan de conversion dans la PR du
 # backoffice (issue #60).
@@ -1026,3 +1027,56 @@ collections:
               - { name: facebook, label: Facebook, widget: string, required: false, pattern: ['^https://\S+$', "L'adresse doit commencer par https://."] }
               - { name: linkedin, label: LinkedIn, widget: string, required: false, pattern: ['^https://\S+$', "L'adresse doit commencer par https://."] }
               - { name: instagram, label: Instagram, widget: string, required: false, hint: "Pastille sur la page Contact seulement.", pattern: ['^https://\S+$', "L'adresse doit commencer par https://."] }
+
+  # =============================================================================================
+  # Liens HelloAsso (issue #87) : src/content/helloasso.json, lu par src/data/don.ts. Tout lien
+  # vide, absent ou ne commençant pas par https:// renvoie vers la page de l'association.
+  # =============================================================================================
+  - name: helloasso
+    label: Liens HelloAsso
+    description: >-
+      Adresses des pages HelloAsso de l'ONG : formulaire de don, adhésion, boutique, campagne. Un
+      lien laissé vide renvoie vers la page de l'association sur HelloAsso, qui liste tous ses
+      formulaires.
+    format: json
+    files:
+      - name: helloasso
+        label: Liens HelloAsso
+        file: src/content/helloasso.json
+        fields:
+          - name: don
+            label: Formulaire de don
+            widget: string
+            required: false
+            hint: "Bouton « Donner » de la page Faire un don. Adresse complète du formulaire, par exemple `https://www.helloasso.com/associations/association-l-homme-et-l-environnement/formulaires/1`. Vide : page de l'association."
+            pattern: ['^https://\S+$', "L'adresse doit commencer par https://."]
+          - name: donMensuel
+            label: Formulaire de don mensuel
+            widget: string
+            required: false
+            hint: "Seulement si le don mensuel a son propre formulaire, par exemple `https://www.helloasso.com/associations/association-l-homme-et-l-environnement/formulaires/2`. Vide : le bouton « Donner » mène au formulaire de don ci-dessus."
+            pattern: ['^https://\S+$', "L'adresse doit commencer par https://."]
+          - name: adhesion
+            label: Adhésion
+            widget: string
+            required: false
+            hint: "Boutons « Devenir membre » des pages Faire un don et Particuliers, par exemple `https://www.helloasso.com/associations/association-l-homme-et-l-environnement/adhesions/adhesion-2027`. Vide : page de l'association."
+            pattern: ['^https://\S+$', "L'adresse doit commencer par https://."]
+          - name: boutique
+            label: Boutique
+            widget: string
+            required: false
+            hint: "Carte « Boutique » de la page Particuliers, par exemple `https://www.helloasso.com/associations/association-l-homme-et-l-environnement/boutiques/aroma-forest`. Vide : page de l'association."
+            pattern: ['^https://\S+$', "L'adresse doit commencer par https://."]
+          - name: campagne
+            label: Campagne
+            widget: string
+            required: false
+            hint: "Lien de la carte « Campagne » de la page Faire un don, par exemple `https://www.helloasso.com/associations/association-l-homme-et-l-environnement/collectes/ambalakalanoro`. Vide : page de l'association."
+            pattern: ['^https://\S+$', "L'adresse doit commencer par https://."]
+          - name: association
+            label: Page de l'association
+            widget: string
+            required: false
+            hint: "Page HelloAsso de l'ONG, qui liste tous ses formulaires : `https://www.helloasso.com/associations/association-l-homme-et-l-environnement`. Sert de repli pour chaque lien laissé vide."
+            pattern: ['^https://\S+$', "L'adresse doit commencer par https://."]
