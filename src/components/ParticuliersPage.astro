@@ -8,7 +8,6 @@ import ArrowRight from '@lucide/astro/icons/arrow-right';
 import Compass from '@lucide/astro/icons/compass';
 import Handshake from '@lucide/astro/icons/handshake';
 import Heart from '@lucide/astro/icons/heart';
-import Info from '@lucide/astro/icons/info';
 import Megaphone from '@lucide/astro/icons/megaphone';
 import Shield from '@lucide/astro/icons/shield';
 import ShoppingBag from '@lucide/astro/icons/shopping-bag';
@@ -25,7 +24,6 @@ import Button from './Button.astro';
 import Faq from './Faq.astro';
 import Footer from './Footer.astro';
 import Header from './Header.astro';
-import InfoNote from './InfoNote.astro';
 import PageHero from './PageHero.astro';
 import PhotoBanner from './PhotoBanner.astro';
 import SectionHeading from './SectionHeading.astro';
@@ -51,7 +49,14 @@ const ways = [
 
 const impactIcons = [Sprout, Shield, Handshake];
 
-const faqItems = page.faq.items.map(({ question, answer }) => ({ question, answer: [answer] }));
+// Réponse suivie, si besoin, d'un lien vers la section « Choisissez le site que vous soutenez » de la page Don.
+const faqItems = page.faq.items.map((item) => ({
+  question: item.question,
+  answer:
+    item.donateSitesLink
+      ? [`${item.answer} `, { label: item.donateSitesLink, href: `${donatePath(lang)}#sites-titre` }, '.']
+      : [item.answer],
+}));
 
 const breadcrumb = [
   { label: dict.ui.breadcrumbHome, href: localeUrl(lang) },
@@ -125,9 +130,6 @@ const contentLang = lang === 'en' ? 'fr' : undefined;
               })
             }
           </ul>
-          <div data-reveal>
-            <InfoNote icon={Info} title={page.impact.noteTitle} text={page.impact.noteText} />
-          </div>
         </div>
         <figure class="impact__figure" data-reveal>
           <Picture

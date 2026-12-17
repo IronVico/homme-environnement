@@ -1626,9 +1626,6 @@ const fr = {
           text: 'Il aide à structurer des filières durables, comme les plantes aromatiques, pour que la forêt debout rapporte plus que la forêt coupée.',
         },
       ],
-      noteTitle: 'Des chiffres à venir',
-      noteText:
-        "Le détail de l'utilisation des fonds sera publié ici à partir de notre dernier rapport d'activité [à fournir].",
       imageAlt: 'Des cueilleurs de plantes aromatiques à Vohimana',
       caption: 'Cueilleurs de plantes, Vohimana',
     },
@@ -1642,19 +1639,16 @@ const fr = {
             'Oui : en tant que particulier imposable en France, vous pouvez déduire 66 % du montant de votre don de votre impôt sur le revenu, dans la limite de 20 % de votre revenu imposable. Un reçu fiscal vous est envoyé pour chaque don.',
         },
         {
-          question: 'Quelle différence entre un don et une adhésion ?',
-          answer:
-            "L'adhésion fait de vous un membre de l'association, pour une cotisation de 18 à 25 € par an. Le don, libre et sans engagement, finance directement nos programmes. Les droits liés à l'adhésion (vote en assemblée générale, etc.) sont précisés dans nos statuts [à confirmer].",
-        },
-        {
           question: 'Puis-je choisir le projet que je soutiens ?',
           answer:
-            'Les modalités pour affecter un don à un site ou à un projet précis sont en cours de définition [à confirmer]. En attendant, écrivez-nous : nous vous dirons où votre soutien est le plus utile.',
+            'Oui, vous pouvez choisir le site associé à votre don. Il financera directement les projets mis en place sur ce site.',
+          /** Lien vers « Choisissez le site que vous soutenez » de la page Don (ParticuliersPage). */
+          donateSitesLink: 'Voir les sites à soutenir',
         },
         {
           question: 'Comment organiser un séjour à Vohimana ?',
           answer:
-            "Contactez-nous pour connaître les périodes d'accueil, les conditions d'hébergement et les tarifs [à fournir]. Les visites se font avec des guides formés issus des villages voisins.",
+            "Contactez-nous pour connaître les périodes d'accueil, les conditions d'hébergement et les tarifs. Les visites se font avec des guides formés issus des villages voisins.",
         },
         {
           question: 'Où trouver les produits Aroma Forest ?',
