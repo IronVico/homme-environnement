@@ -6,12 +6,11 @@
  * tableau des projets menés au Burkina Faso, appel au don.
  * Textes dans src/i18n (clé `burkina`), chiffres dans src/data/chiffres.ts (BURKINA).
  * La carte est un contour stylisé (src/lib/burkina.ts) : un seul repère, la commune de Guiaro,
- * à la position indicative du site (src/content/sites/kollo-guiaro.md).
+ * à la position du site (src/content/sites/kollo-guiaro.md).
  */
 import ArrowRight from '@lucide/astro/icons/arrow-right';
 import HandHeart from '@lucide/astro/icons/hand-heart';
 import House from '@lucide/astro/icons/house';
-import Info from '@lucide/astro/icons/info';
 import Users from '@lucide/astro/icons/users';
 import UsersRound from '@lucide/astro/icons/users-round';
 import Waypoints from '@lucide/astro/icons/waypoints';
@@ -105,10 +104,6 @@ const breadcrumb = [
                 }
               </BurkinaMap>
             </div>
-            <p class="villages__note">
-              <Info size={16} />
-              {page.sites.map.note}
-            </p>
           </div>
           <ul class="villages__list">
             {
@@ -310,18 +305,6 @@ const breadcrumb = [
     font-weight: 700;
     white-space: nowrap;
     transform: translate(-50%, 16px);
-  }
-
-  .villages__note {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
-    font-size: var(--fs-caption);
-    color: var(--texte-doux);
-  }
-
-  .villages__note :global(svg) {
-    flex-shrink: 0;
   }
 
   .villages__list {

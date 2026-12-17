@@ -14,7 +14,6 @@ import Backpack from '@lucide/astro/icons/backpack';
 import Droplets from '@lucide/astro/icons/droplets';
 import GraduationCap from '@lucide/astro/icons/graduation-cap';
 import HandHeart from '@lucide/astro/icons/hand-heart';
-import Info from '@lucide/astro/icons/info';
 import Scissors from '@lucide/astro/icons/scissors';
 import ShieldCheck from '@lucide/astro/icons/shield-check';
 import Sprout from '@lucide/astro/icons/sprout';
@@ -356,14 +355,6 @@ const breadcrumb = [
               </span>
             </CountryMap>
           </div>
-          {
-            burkina && (
-              <p class="locator__note">
-                <Info size={16} />
-                {burkinaMap.note}
-              </p>
-            )
-          }
           <dl class="locator__facts">
             <div class="locator__fact">
               <dt><span class="locator__fact-icon"><MapPin size={20} /></span>{page.location}</dt>
@@ -878,17 +869,7 @@ const breadcrumb = [
     width: 100%;
   }
 
-  .locator__note {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    margin-top: calc(-1 * var(--space-3));
-    font-size: 13px;
-  }
 
-  .locator__note :global(svg) {
-    flex-shrink: 0;
-  }
 
   .locator__facts {
     display: grid;

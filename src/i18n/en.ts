@@ -257,7 +257,6 @@ const en: Dictionary = {
         capital: 'Ouagadougou',
         north: 'N',
         neighbours: ['Mali', 'Niger', 'Ghana', "Côte d'Ivoire", 'Togo', 'Benin'],
-        note: 'Approximate position, to be confirmed.',
       },
     },
     cta: {
