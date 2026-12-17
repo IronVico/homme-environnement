@@ -31,7 +31,9 @@ const { ui } = t(getLang(Astro.currentLocale));
   <g class="stamp__spin">
     <g class="stamp__ring">
       <text aria-hidden="true" font-size="13" font-weight="600" letter-spacing="2.6" style="fill: var(--texte)">
-        <textPath href="#stamp-circle">{ui.stampText}</textPath>
+        {/* Texte étiré sur tout le cercle (2π × 74 ≈ 465) : le dernier « · » tombe à égale distance
+           de « Faso » et de « Depuis », sans trou en fin de tour, en FR comme en EN. */}
+        <textPath href="#stamp-circle" textLength="465" lengthAdjust="spacing">{ui.stampText}</textPath>
       </text>
     </g>
   </g>
