@@ -797,7 +797,6 @@ const fr = {
       titleLight: 'sur le terrain ?',
       text: "Envoyez votre candidature à tout moment de l'année, ou posez-nous d'abord vos questions.",
       apply: 'Envoyer ma candidature',
-      ask: 'Poser une question',
     },
   },
   // Page « Entreprises » (S'engager, maquettes Entreprises / EntreprisesMobile). « [à …] » : à fournir par l'ONG.
