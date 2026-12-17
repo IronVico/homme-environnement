@@ -1,0 +1,120 @@
+{
+  "documents": [
+    {
+      "id": "rapport-annuel-2025",
+      "title": {
+        "fr": "Rapport annuel 2025",
+        "en": "2025 Annual Report"
+      },
+      "type": "annuel",
+      "year": "2025",
+      "file": "/documents/rapport-annuel-2025.pdf",
+      "featured": true,
+      "summary": {
+        "fr": "Le bilan de notre année 2025, site par site : les actions menées avec les communautés locales et nos partenaires, et les résultats obtenus.",
+        "en": "Our 2025 review, site by site: the work carried out with local communities and our partners, and what it achieved."
+      },
+      "pages": 59,
+      "language": "fr-en",
+      "cover": "/src/assets/photos/rapports/couverture-rapport-annuel-2025.jpg"
+    },
+    {
+      "id": "rapport-financier-2025",
+      "title": {
+        "fr": "Rapport financier 2025",
+        "en": "2025 Financial Report"
+      },
+      "type": "financier",
+      "year": "2025",
+      "pending": true
+    },
+    {
+      "id": "rapport-annuel-2024",
+      "title": {
+        "fr": "Rapport annuel 2024",
+        "en": "2024 Annual Report"
+      },
+      "type": "annuel",
+      "year": "2024",
+      "pending": true
+    },
+    {
+      "id": "site-ambalakalanoro",
+      "title": {
+        "fr": "Présentation du site d'Ambalakalanoro",
+        "en": "Ambalakalanoro site presentation"
+      },
+      "type": "site",
+      "year": "2025",
+      "site": "ambalakalanoro",
+      "file": "/documents/presentation-ambalakalanoro.pdf",
+      "pages": 8
+    },
+    {
+      "id": "site-ambohidravy",
+      "title": {
+        "fr": "Présentation du site d'Ambohidravy",
+        "en": "Ambohidravy site presentation"
+      },
+      "type": "site",
+      "year": "2025",
+      "site": "ambohidravy",
+      "file": "/documents/presentation-ambohidravy.pdf",
+      "pages": 5
+    },
+    {
+      "id": "site-fohisokina",
+      "title": {
+        "fr": "Présentation du site de Fohisokina",
+        "en": "Fohisokina site presentation"
+      },
+      "type": "site",
+      "year": "2025",
+      "site": "fohisokina",
+      "file": "/documents/presentation-fohisokina.pdf",
+      "pages": 5
+    },
+    {
+      "id": "site-mont-passot",
+      "title": {
+        "fr": "Présentation du site du Mont-Passot",
+        "en": "Mont Passot site presentation"
+      },
+      "type": "site",
+      "year": "2025",
+      "site": "mont-passot",
+      "file": "/documents/presentation-mont-passot.pdf",
+      "pages": 5
+    },
+    {
+      "id": "site-vohimana",
+      "title": {
+        "fr": "Présentation du site de Vohimana",
+        "en": "Vohimana site presentation"
+      },
+      "type": "site",
+      "year": "2025",
+      "site": "vohimana",
+      "file": "/documents/presentation-vohimana.pdf",
+      "pages": 10
+    },
+    {
+      "id": "inventaire-vohimana",
+      "title": {
+        "fr": "Inventaire de la biodiversité de Vohimana",
+        "en": "Vohimana biodiversity inventory"
+      },
+      "type": "etude",
+      "pending": true
+    },
+    {
+      "id": "etude-ethnobotanique",
+      "title": {
+        "fr": "Étude ethnobotanique",
+        "en": "Ethnobotanical study"
+      },
+      "type": "etude",
+      "pending": true
+    }
+  ]
+}

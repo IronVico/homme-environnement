@@ -15,6 +15,8 @@
 # Coordonnées (page Contact, mentions légales, footer) : src/content/coordonnees.json, lu par
 # src/data/coordonnees.ts, qui tolère tout champ vide ou absent.
 # Liens HelloAsso (dons, adhésion, boutique) : src/content/helloasso.json, lu par src/data/don.ts.
+# Rapports et études (page Rapports, PDF des fiches de site) : src/content/rapports.json, lu par
+# src/data/rapports.ts.
 # Ce qui est encore en TypeScript (src/data/*.ts, src/i18n/*.ts : chiffres des sites, textes de
 # l'accueil et de l'ONG) n'est pas éditable ici : voir le plan de conversion dans la PR du
 # backoffice (issue #60).
@@ -1027,6 +1029,107 @@ collections:
               - { name: facebook, label: Facebook, widget: string, required: false, pattern: ['^https://\S+$', "L'adresse doit commencer par https://."] }
               - { name: linkedin, label: LinkedIn, widget: string, required: false, pattern: ['^https://\S+$', "L'adresse doit commencer par https://."] }
               - { name: instagram, label: Instagram, widget: string, required: false, hint: "Pastille sur la page Contact seulement.", pattern: ['^https://\S+$', "L'adresse doit commencer par https://."] }
+
+  # =============================================================================================
+  # Rapports et études (issue #92) : src/content/rapports.json, lu et vérifié au build par
+  # src/data/rapports.ts. Les PDF vont dans public/documents/ ; leur poids est calculé au build.
+  # Une présentation de site (champ « Site présenté ») est aussi proposée sur la fiche du site.
+  # =============================================================================================
+  - name: rapports
+    label: Rapports et études
+    description: >-
+      Documents de la page « Rapports et études » (/ressources/rapports) : rapports annuels et
+      financiers, études, présentations de sites, en français et en anglais. Le poids du PDF est
+      calculé par le site : rien à saisir.
+    format: json
+    files:
+      - name: rapports
+        label: Rapports et études
+        file: src/content/rapports.json
+        fields:
+          - name: documents
+            label: Documents
+            label_singular: Document
+            widget: list
+            collapsed: true
+            summary: "{{title.fr}}"
+            hint: "Dans l'ordre d'affichage de la page : faites glisser un document pour le déplacer. Un nouveau rapport annuel se place en haut de la liste."
+            fields:
+              - name: title
+                label: Titre
+                widget: object
+                fields:
+                  - { name: fr, label: En français, widget: string, hint: "« Rapport annuel 2026 »." }
+                  - { name: en, label: En anglais, widget: string, hint: "« 2026 Annual Report »." }
+              - name: id
+                label: Identifiant
+                widget: string
+                pattern: ["^[a-z0-9]+(-[a-z0-9]+)*$", "En minuscules, chiffres et tirets, sans accents ni espaces : « rapport-annuel-2026 »."]
+                hint: "Nom court et unique (ancre de la page) : à choisir à l'ajout du document, puis ne plus le changer."
+              - name: type
+                label: Type
+                widget: select
+                options:
+                  - { label: Rapport annuel, value: annuel }
+                  - { label: Rapport financier, value: financier }
+                  - { label: Étude scientifique, value: etude }
+                  - { label: Présentation de site, value: site }
+              - { name: year, label: Année couverte, widget: string, required: false, hint: "« 2026 ». Vide : « [année à fournir] »." }
+              - name: file
+                label: Fichier PDF
+                widget: file
+                required: false
+                accept: application/pdf,.pdf
+                media_folder: /public/documents
+                public_folder: /documents
+                hint: "Nom de fichier sans espace ni accent : « rapport-annuel-2026.pdf ». 15 Mo au plus ; au-delà de 5 Mo, pensez à le compresser (export « taille réduite » ou « pour le web »). Vide : « [PDF à fournir] »."
+              - name: language
+                label: Langue du PDF
+                widget: select
+                default: fr
+                options:
+                  - { label: En français, value: fr }
+                  - { label: En français et en anglais, value: fr-en }
+                hint: "Sur la page anglaise, un PDF en français est signalé « PDF in French »."
+              - { name: pages, label: Nombre de pages, widget: number, value_type: int, min: 1, required: false, hint: "Affiché seulement pour le document à la une." }
+              - name: featured
+                label: À la une
+                widget: boolean
+                default: false
+                required: false
+                hint: "Grande carte en haut de la page, avec la liseuse « Lire en ligne ». Un seul document à la une : décochez l'ancien."
+              - name: summary
+                label: Résumé (document à la une)
+                widget: object
+                required: false
+                fields:
+                  - { name: fr, label: En français, widget: text }
+                  - { name: en, label: En anglais, widget: text }
+              - name: published
+                label: Date de publication (document à la une)
+                widget: object
+                required: false
+                hint: "« juin 2026 » / « June 2026 ». Vide : « [date à fournir] »."
+                fields:
+                  - { name: fr, label: En français, widget: string }
+                  - { name: en, label: En anglais, widget: string }
+              - name: cover
+                label: Couverture (document à la une)
+                widget: image
+                required: false
+                media_folder: /src/assets/photos/rapports
+                public_folder: /src/assets/photos/rapports
+                hint: "Image de la première page, en paysage (format 7:5). Vide : une couverture provisoire dessinée par le site."
+              - name: site
+                label: Site présenté (présentation de site)
+                widget: relation
+                collection: sites
+                value_field: "{{slug}}"
+                search_fields: [name]
+                display_fields: [name]
+                required: false
+                hint: "Le PDF est alors aussi proposé sur la fiche du site, sous son histoire."
+              - { name: pending, label: "Existence à confirmer (« [à fournir] » après le titre)", widget: boolean, default: false, required: false }
 
   # =============================================================================================
   # Liens HelloAsso (issue #87) : src/content/helloasso.json, lu par src/data/don.ts. Tout lien

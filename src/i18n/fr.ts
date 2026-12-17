@@ -387,6 +387,8 @@ const fr = {
       { key: 'beneficiaries', text: 'bénéficiaires directs.' },
     ],
     storyMissing: { titleStrong: "L'histoire", titleLight: 'du site' },
+    /** Lien vers la présentation PDF du site (src/content/rapports.json, champ `site`), suivi du format et du poids. */
+    presentation: 'Télécharger la présentation du site',
     location: 'Localisation',
     habitat: 'Milieu',
     status: 'Statut',
@@ -1605,7 +1607,7 @@ const fr = {
       titleLight: 'en toute transparence',
       lead: "Rapports d'activité, comptes, études scientifiques et présentations de nos sites : les documents qui rendent compte de notre action à Madagascar et au Burkina Faso, en libre téléchargement.",
     },
-    /** Libellés des types de document (src/data/rapports.ts) : pastille d'un document… */
+    /** Libellés des types de document (src/content/rapports.json) : pastille d'un document… */
     types: {
       annuel: 'Rapport annuel',
       financier: 'Rapport financier',
@@ -1618,6 +1620,11 @@ const fr = {
       financier: 'Rapports financiers',
       etude: 'Études scientifiques',
       site: 'Présentations de sites',
+    },
+    /** Format et langue du PDF (champ `language` de src/content/rapports.json). */
+    formats: {
+      fr: 'PDF',
+      'fr-en': 'PDF français-anglais',
     },
     featured: {
       badge: 'À la une',
@@ -1632,6 +1639,8 @@ const fr = {
       pages: '{count} pages',
       read: 'Lire en ligne',
       download: 'Télécharger le PDF',
+      /** Complément lu par les lecteurs d'écran après « Télécharger le PDF ». {title}, {format}. */
+      downloadHidden: ' : {title} ({format})',
     },
     todo: {
       size: '[poids à fournir]',
@@ -1651,10 +1660,10 @@ const fr = {
       filtersLabel: 'Filtrer par type de document',
       all: 'Tous',
       download: 'Télécharger',
-      /** {title} : titre du document. */
-      downloadLabel: 'Télécharger : {title} (PDF)',
-      /** {size} : poids du fichier. */
-      format: 'PDF, {size}',
+      /** {title} : titre du document, {format} : format et poids (« PDF, 2,1 Mo »). */
+      downloadLabel: 'Télécharger : {title} ({format})',
+      /** {format} : format et langue (formats ci-dessous), {size} : poids du fichier. */
+      format: '{format}, {size}',
       empty: 'Aucun document pour ce filtre.',
     },
     reader: {
