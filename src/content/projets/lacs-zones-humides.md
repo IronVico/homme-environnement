@@ -29,7 +29,9 @@ where:
   - { site: mont-passot, text: "8 lacs de cratère sacrés et leurs versants." }
   - { site: fohisokina, text: "Zones humides de la grenouille arlequin." }
 # Pas de partenaires (ONG, décembre 2026).
-partners: []
+partners:
+  - humy
+  - pure-trade
 related: [reboisement, suivi-scientifique, huiles-essentielles]
 ---
 

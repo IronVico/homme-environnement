@@ -4,8 +4,8 @@
 # Le CMS lit et écrit directement les fichiers du dépôt GitHub (un commit par publication sur
 # main). Chaque champ ci-dessous correspond au schéma de src/content.config.ts : un champ ajouté
 # au schéma doit être ajouté ici. Les champs absents de cette configuration sont conservés tels
-# quels à l'enregistrement (ex. `partners` des projets) ; les commentaires YAML à l'intérieur
-# du frontmatter, eux, sont perdus dès que l'ONG enregistre la fiche.
+# quels à l'enregistrement ; les commentaires YAML à l'intérieur du frontmatter, eux, sont
+# perdus dès que l'ONG enregistre la fiche.
 #
 # Anglais : src/content/sites-en et projets-en ne contiennent que les textes, fusionnés avec le
 # fichier français (src/lib/content.ts) : objets champ par champ, listes élément par élément,
@@ -647,8 +647,19 @@ collections:
             search_fields: [name]
             display_fields: [name]
           - { name: text, label: Texte, widget: text }
-      # `partners` (identifiants de src/data/partenaires.ts ou { name, url }) n'est pas éditable
-      # ici : le CMS ne sait pas mêler les deux formes. Conservé tel quel à l'enregistrement.
+      # Partenaires du projet : identifiants de src/content/partenaires.json (rubrique « Partenaires »),
+      # qui donnent le nom (français et anglais) et le lien. Champ vidé : pas de bloc partenaires.
+      - name: partners
+        label: Partenaires du projet
+        widget: relation
+        collection: partenaires
+        file: partenaires
+        value_field: "partners.*.id"
+        search_fields: ["partners.*.name"]
+        display_fields: ["partners.*.name"]
+        multiple: true
+        required: false
+        hint: "À choisir dans la rubrique « Partenaires », dans l'ordre d'affichage. Un partenaire absent de la liste : l'ajouter d'abord dans « Partenaires » (décocher « Sur la page Partenaires » s'il ne doit apparaître que sur les fiches Projet)."
       - name: related
         label: Projets liés, en bas de fiche (facultatif)
         widget: relation
@@ -753,16 +764,6 @@ collections:
         summary: "{{text}}"
         fields:
           - { name: text, label: Texte, widget: text, required: false }
-      - name: partners
-        label: Partenaires (dans l'ordre du projet français)
-        label_singular: Partenaire
-        widget: list
-        required: false
-        collapsed: true
-        hint: "Seulement les partenaires écrits en toutes lettres dans le projet français ; laisser vide la place d'un partenaire de la liste générale (son nom vient de la rubrique « Partenaires »)."
-        summary: "{{name}}"
-        fields:
-          - { name: name, label: Nom, widget: string, required: false }
       - name: cta
         label: Bandeau d'appel au don
         widget: object
@@ -923,6 +924,12 @@ collections:
             hint: "Dans l'ordre d'affichage de la page (le filtre par type garde cet ordre) : faites glisser un partenaire pour le déplacer."
             fields:
               - { name: name, label: Nom, widget: string }
+              - { name: nameEn, label: Nom en anglais (facultatif), widget: string, required: false, hint: "Seulement si le nom ne se lit pas tel quel en anglais : « Malagasy forestry administration »." }
+              - name: listed
+                label: Sur la page Partenaires
+                widget: boolean
+                default: true
+                hint: "Décoché : le partenaire n'apparaît que sur les fiches Projet qui le citent (par exemple en attendant sa description et son logo)."
               - name: id
                 label: Identifiant
                 widget: string

@@ -38,7 +38,7 @@ import Waypoints from '@lucide/astro/icons/waypoints';
 import { Picture } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import { donatePath, fieldPath, pagePath, projectPath, sitePath } from '../data/navigation';
-import { PARTNERS } from '../data/partenaires';
+import { PARTNERS, partnerName } from '../data/partenaires';
 import type { PROJECT_DETAIL_ICONS } from '../data/projets';
 import { getLang, localeUrl, t } from '../i18n';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -175,12 +175,12 @@ const figures = data.figures ?? [
   { icon: 'calendar' as const, value: missing, text: page.defaultFigures.start },
 ];
 
-// Partenaires : un identifiant de src/content/partenaires.json, ou un nom (et un lien) propre au projet.
-const partners = (data.partners ?? []).map((partner) => {
-  if (typeof partner !== 'string') return partner;
-  const known = PARTNERS.find((candidate) => candidate.id === partner);
-  if (!known) throw new Error(`Projet ${project.id} : partenaire « ${partner} » absent de src/content/partenaires.json (rubrique « Partenaires » du backoffice)`);
-  return { name: known.name, url: known.url };
+// Partenaires : identifiants de src/content/partenaires.json (rubrique « Partenaires » du
+// backoffice), d'où viennent le nom et le lien.
+const partners = (data.partners ?? []).map((id) => {
+  const known = PARTNERS.find((candidate) => candidate.id === id);
+  if (!known) throw new Error(`Projet ${project.id} : partenaire « ${id} » absent de src/content/partenaires.json (rubrique « Partenaires » du backoffice)`);
+  return { name: partnerName(known, lang), url: known.url };
 });
 
 // Projets liés (`related`), sinon les trois suivants dans l'ordre de la page « Nos projets ».
@@ -193,8 +193,6 @@ const others = data.related
     })
   : [1, 2, 3].map((step) => projects[(index + step) % projects.length]!).filter((other) => other.id !== project.id);
 
-// Pas de bloc partenaires quand l'ONG n'en annonce aucun (`partners: []`).
-const showPartners = data.partners === undefined || data.partners.length > 0;
 
 // Fiche complète : tous les contenus propres au projet sont fournis (la photo de « Le projet » est facultative).
 const complete = Boolean(
@@ -205,8 +203,7 @@ const complete = Boolean(
     data.story &&
     (!data.story.photo || data.story.photoAlt) &&
     hasBody &&
-    data.steps?.length &&
-    data.partners !== undefined,
+    data.steps?.length,
 );
 
 const cta = data.cta ?? page.cta;
@@ -364,29 +361,24 @@ const breadcrumb = [
           ))
         }
 
-        {showPartners && (
+        {/* Pas de bloc partenaires quand la fiche n'en cite aucun (champ vidé dans le backoffice). */}
+        {partners.length > 0 && (
         <div class="partners">
           <h3 class="partners__title">{page.partners.title}</h3>
-          {
-            partners.length ? (
-              <ul class="partners__list">
-                {partners.map((partner) => (
-                  <li>
-                    {partner.url ? (
-                      <a class="partner partner--link" href={partner.url}>
-                        {partner.name}
-                        <ExternalLink class="partner__icon" size={14} />
-                      </a>
-                    ) : (
-                      <span class="partner">{partner.name}</span>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p>{missing}</p>
-            )
-          }
+          <ul class="partners__list">
+            {partners.map((partner) => (
+              <li>
+                {partner.url ? (
+                  <a class="partner partner--link" href={partner.url}>
+                    {partner.name}
+                    <ExternalLink class="partner__icon" size={14} />
+                  </a>
+                ) : (
+                  <span class="partner">{partner.name}</span>
+                )}
+              </li>
+            ))}
+          </ul>
         </div>
         )}
       </div>

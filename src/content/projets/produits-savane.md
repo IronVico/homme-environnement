@@ -31,7 +31,11 @@ whereLead: "Le projet est mené dans trois villages de la commune de Guiaro, au 
 where:
   - { site: kollo-guiaro, text: "Kollo : 25 femmes, savon de karité, Maison des femmes. Torem : 20 femmes, soumbala (environ 100 € expédiés chaque mois). Koro : huile, savon et jus de balanites, avec leur moulin." }
 partners:
-  - { name: Ga Mo Wigna }
+  - fondation-lea-nature
+  - technicoflor
+  - as-he
+  - pure-trade
+  - ga-mo-wigna
 related: [corridors-ecologiques, apiculture-elevage, agroforesterie]
 ---
 

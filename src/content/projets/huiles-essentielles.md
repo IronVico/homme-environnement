@@ -34,8 +34,15 @@ where:
   - { site: mont-passot, text: "Ylang-ylang, accompagnement des producteurs." }
   - { site: kollo-guiaro, text: "Kollo : l'équipe locale maîtrise la distillation de la citronnelle ; les plantations sont à relancer." }
 partners:
-  - { name: Aroma Forest }
-  - { name: Ga Mo Wigna (Burkina Faso) }
+  - perfumista
+  - bougies-denis-fils
+  - serena-capital
+  - technicoflor
+  - as-he
+  - humy
+  - pure-trade
+  - ga-mo-wigna
+  - aroma-forest
 related: [plantes-medicinales, lacs-zones-humides, produits-savane]
 ---
 

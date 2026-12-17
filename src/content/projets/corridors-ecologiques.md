@@ -30,7 +30,12 @@ where:
   - { site: ambalakalanoro, text: "Corridors pour le Sifaka de Coquerel et le lémur mongoz." }
   - { site: kollo-guiaro, text: "Corridor des éléphants entre Kaboré Tambi et Nazinga." }
 partners:
-  - { name: Ga Mo Wigna (Burkina Faso) }
+  - fondation-lea-nature
+  - technicoflor
+  - as-he
+  - humy
+  - pure-trade
+  - ga-mo-wigna
 related: [reboisement, produits-savane, surveillance-forestiere]
 ---
 

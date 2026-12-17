@@ -33,6 +33,8 @@ where:
   - { site: vohimana, text: "Laboratoire de la Forêt, association des tradipraticiens Vohimana Salama, appui au centre de santé d'Ambavaniasy." }
   - { site: ambalakalanoro, text: "Conservatoire de plantes rares (caféiers et vanilles sauvages, ignames, plantes médicinales) et inventaire des savoirs traditionnels." }
 partners:
+  - humy
+  - pure-trade
   - cnarp
   - rewild
   - universite-mahajanga

@@ -15,7 +15,7 @@ import Sprout from '@lucide/astro/icons/sprout';
 import { Picture } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import { contactPath, donatePath, pagePath, sitePath } from '../data/navigation';
-import { PARTNER_TYPES, PARTNERS } from '../data/partenaires';
+import { PARTNER_TYPES, PARTNERS, partnerName } from '../data/partenaires';
 import { getLang, localeUrl, t } from '../i18n';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumb from './Breadcrumb.astro';
@@ -42,8 +42,10 @@ const CONTACT_ID = 'partenariat';
 const siteNames = new Map((await getCollection('sites')).map((site) => [site.id, site.data.name]));
 
 // Lieux d'une fiche : ses sites, puis les pays cités sans site précis (« Burkina Faso »).
-const partners = PARTNERS.map((partner) => ({
+// Sans les partenaires cités seulement sur les fiches Projet (« Sur la page Partenaires » décoché).
+const partners = PARTNERS.filter((partner) => partner.listed).map((partner) => ({
   ...partner,
+  name: partnerName(partner, lang),
   typeLabel: page.types[partner.type],
   roleText: partner.role?.[lang],
   siteNames: [

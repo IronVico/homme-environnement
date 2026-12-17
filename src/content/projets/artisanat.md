@@ -28,7 +28,9 @@ where:
   - { site: vohimana, text: "Association Kanto (artisanat)." }
   - { site: ambalakalanoro, text: "Filière raphia avec les femmes de Besatra et des villages voisins." }
 # Pas de partenaires (ONG, décembre 2026).
-partners: []
+partners:
+  - humy
+  - pure-trade
 related: [huiles-essentielles, produits-savane, ecotourisme]
 ---
 
