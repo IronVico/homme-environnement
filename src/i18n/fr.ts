@@ -699,7 +699,8 @@ const fr = {
       titleStrong: 'Candidater,',
       titleLight: "à tout moment de l'année",
       text: "Que vous viviez à Madagascar ou à l'étranger, nous étudions chaque candidature pour vous proposer des modalités adaptées. Vous êtes chercheur ? Écrivez-nous directement pour présenter votre projet.",
-      button: 'Envoyer ma candidature',
+      /** Lien mailto : le dossier (CV, lettre) se joint au message, impossible par le formulaire. */
+      button: 'Envoyer mon dossier par e-mail',
       steps: [
         {
           title: 'Envoyez votre dossier',
@@ -797,7 +798,6 @@ const fr = {
       titleLight: 'sur le terrain ?',
       text: "Envoyez votre candidature à tout moment de l'année, ou posez-nous d'abord vos questions.",
       apply: 'Envoyer ma candidature',
-      ask: 'Poser une question',
     },
   },
   // Page « Entreprises » (S'engager, maquettes Entreprises / EntreprisesMobile). « [à …] » : à fournir par l'ONG.

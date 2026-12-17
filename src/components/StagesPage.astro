@@ -280,10 +280,9 @@ const breadcrumb = [
       image={ctaPhoto}
       imagePosition="50% 50%"
     >
-      <div class="cta__buttons">
-        <Button href={mailto} variant="on-dark-primary" icon="mail">{page.cta.apply}</Button>
-        <Button href={contactPath(lang, 'stage')} variant="on-dark">{page.cta.ask}</Button>
-      </div>
+      <!-- Un seul bouton (issue #88) : la candidature passe par le formulaire de contact,
+           sujet « Stage et volontariat » présélectionné. -->
+      <Button href={contactPath(lang, 'stage')} variant="on-dark-primary">{page.cta.apply}</Button>
     </PhotoBanner>
   </main>
 
@@ -547,11 +546,5 @@ const breadcrumb = [
 
   .fees-card :global(.fees-card__icon--out) {
     color: var(--texte-doux);
-  }
-
-  .cta__buttons {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-3);
   }
 </style>

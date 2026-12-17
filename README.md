@@ -188,7 +188,7 @@ Sending settings: a `contact-config.php` file, **never in the repository**, uplo
 
 | Key | Purpose |
 | --- | ------- |
-| `to` | Recipient of the messages (one address or a list) |
+| `to` | Recipient of the messages (one address or a list). Exception: messages with the « Stage et volontariat » subject go to `STAGES_EMAIL` (`src/data/navigation.ts`), set in `recipients` of `contact-fields.json` |
 | `from` | Displayed sender, optional (`user` by default); an address on the domain |
 | `host` | `ssl0.ovh.net` (OVH email SMTP server) |
 | `port` / `encryption` | `465` / `ssl` (default) or `587` / `starttls` |

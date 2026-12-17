@@ -12,7 +12,8 @@
  * dans l'espace client OVH (Web Cloud → E-mails). TODO ONG : adresse d'envoi et destinataire.
  */
 return [
-    // Destinataire des messages (une adresse, ou une liste : ['a@…', 'b@…']).
+    // Destinataire des messages (une adresse, ou une liste : ['a@…', 'b@…']). Sauf le sujet « Stage
+    // et volontariat », envoyé à l'adresse des stages (recipients dans api/contact-fields.json).
     'to' => 'contact@homme-environnement.org',
     // Expéditeur affiché ; facultatif, `user` par défaut. Doit être une adresse du domaine.
     'from' => '',
