@@ -2,14 +2,14 @@
 /**
  * Page « Rapports et études » (maquettes Rapports / RapportsMobile / RapportsLiseuse), commune
  * aux deux langues (/ressources/rapports et /en/ressources/rapports). Textes dans src/i18n
- * (clé `rapports`), documents dans src/data/rapports.ts.
+ * (clé `rapports`), documents dans src/content/rapports.json (backoffice), lus par src/data/rapports.ts.
  * Un petit script filtre les documents par type. « Lire en ligne » ouvre la liseuse PDF
  * (PdfReader) ; en mobile (< 700px) et sans JS, c'est un lien qui ouvre le PDF dans un nouvel
  * onglet, avec le lecteur du téléphone.
  */
 import Download from '@lucide/astro/icons/download';
 import FileText from '@lucide/astro/icons/file-text';
-import { FEATURED_REPORT_ID, REPORT_TYPES, REPORTS, type Report } from '../data/rapports';
+import { featuredReport, getReports, REPORT_TYPES, reportHreflang, type Report } from '../data/rapports';
 import { pagePath } from '../data/navigation';
 import { getLang, localeUrl, t } from '../i18n';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -31,8 +31,11 @@ const lang = getLang(Astro.currentLocale);
 const dict = t(lang);
 const page = dict.rapports;
 
-const featured = REPORTS.find((report) => report.id === FEATURED_REPORT_ID);
-if (!featured) throw new Error(`Document à la une « ${FEATURED_REPORT_ID} » absent de src/data/rapports.ts.`);
+const REPORTS = getReports(lang);
+const featured = featuredReport(REPORTS);
+// Format affiché : « PDF, 2,1 Mo » (« PDF in French, 2.1 MB » sur la page anglaise).
+const formatLabel = (report: Report) =>
+  fill(page.list.format, { format: page.formats[report.language], size: report.size ?? page.todo.size });
 
 // Pastilles de filtre : « Tous », puis chaque type qui a au moins un document, avec son nombre.
 const filters = [
@@ -66,8 +69,7 @@ const breadcrumb = [
   <Header current="ressources" />
   <Breadcrumb items={breadcrumb} current={page.title} />
 
-  <!-- TODO traduction : sur la page anglaise, le contenu est encore en français. -->
-  <main id="contenu" lang={lang === 'en' ? 'fr' : undefined}>
+  <main id="contenu">
     <div class="reports-hero-wrap">
       <ContourPattern variant="hero" class="reports-hero__contours" />
       <section class="reports-hero container" aria-labelledby="rapports-h1">
@@ -100,7 +102,7 @@ const breadcrumb = [
             </h2>
             {featured.summary && <p class="featured__summary">{featured.summary}</p>}
             <ul class="featured__meta">
-              <li class="featured__meta-format"><FileText size={18} />PDF</li>
+              <li class="featured__meta-format"><FileText size={18} />{page.formats[featured.language]}</li>
               <li>{featured.size ?? <TodoPill>{page.todo.size}</TodoPill>}</li>
               <li>{featured.pages ? fill(page.featured.pages, { count: String(featured.pages) }) : <TodoPill>{page.todo.pages}</TodoPill>}</li>
               <li>
@@ -134,6 +136,7 @@ const breadcrumb = [
                   <Button
                     class="featured__read featured__read--link"
                     href={featured.file}
+                    hreflang={reportHreflang(featured, lang)}
                     variant="primary"
                     icon="book"
                     target="_blank"
@@ -142,8 +145,11 @@ const breadcrumb = [
                     {page.featured.read}
                     <span class="visually-hidden">{` ${page.reader.newTab}`}</span>
                   </Button>
-                  <Button href={featured.file} variant="secondary" icon="download" download>
+                  <Button href={featured.file} hreflang={reportHreflang(featured, lang)} variant="secondary" icon="download" download>
                     {page.featured.download}
+                    <span class="visually-hidden">
+                      {fill(page.featured.downloadHidden, { title: featured.title, format: formatLabel(featured) })}
+                    </span>
                   </Button>
                 </div>
               ) : (
@@ -205,11 +211,17 @@ const breadcrumb = [
                     <span class="doc__type">{page.types[report.type]}</span>
                     <span>{report.year ?? <TodoPill>{page.todo.year}</TodoPill>}</span>
                     <span aria-hidden="true">·</span>
-                    <span>{fill(page.list.format, { size: report.size ?? page.todo.size })}</span>
+                    <span>{formatLabel(report)}</span>
                   </span>
                 </span>
                 {report.file ? (
-                  <a class="doc__download" href={report.file} download aria-label={fill(page.list.downloadLabel, { title: report.title })}>
+                  <a
+                    class="doc__download"
+                    href={report.file}
+                    hreflang={reportHreflang(report, lang)}
+                    download
+                    aria-label={fill(page.list.downloadLabel, { title: report.title, format: formatLabel(report) })}
+                  >
                     <Download size={18} />
                     {page.list.download}
                   </a>

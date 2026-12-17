@@ -5,7 +5,7 @@
  * (un <button> n'existe qu'en variante primary : voir la PR du lab).
  */
 import { donatePath, fieldPath, pagePath, STAGES_EMAIL } from '../../data/navigation';
-import { FEATURED_REPORT_ID, REPORTS } from '../../data/rapports';
+import { featuredReport as getFeaturedReport, getReports } from '../../data/rapports';
 import { localeUrl, t } from '../../i18n';
 import Button from '../Button.astro';
 import LabExample from './LabExample.astro';
@@ -13,7 +13,7 @@ import LabExample from './LabExample.astro';
 const lang = 'fr';
 const dict = t(lang);
 const { home, ui } = dict;
-const featuredReport = REPORTS.find((report) => report.id === FEATURED_REPORT_ID);
+const featuredReport = getFeaturedReport(getReports(lang));
 const sitesCount = 6;
 ---
 

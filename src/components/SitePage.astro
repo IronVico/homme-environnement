@@ -33,6 +33,7 @@ import Users from '@lucide/astro/icons/users';
 import type { CollectionEntry } from 'astro:content';
 import { SITE_FIGURES, type SiteFigures } from '../data/chiffres';
 import { donatePath, fieldPath, pagePath, projectPath, sitePath } from '../data/navigation';
+import { reportHreflang, siteReport } from '../data/rapports';
 import { getLang, localeUrl, t } from '../i18n';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getProjects, getSites, projectPlaces } from '../lib/content';
@@ -184,6 +185,11 @@ const speciesStatus = (status: (typeof data.species)[number]['status']) =>
   status && { label: page.species.status[status], threatened: ['CR', 'EN', 'VU'].includes(status) };
 
 const story = data.story ?? { ...page.storyMissing, paragraphs: [page.missing] };
+// Présentation PDF du site, si l'ONG en a fourni une (page Rapports, src/content/rapports.json).
+const presentation = siteReport(lang, site.id);
+const presentationFormat =
+  presentation &&
+  fill(dict.rapports.list.format, { format: dict.rapports.formats[presentation.language], size: presentation.size ?? '' });
 const speciesTitle = data.speciesTitle ?? { strong: page.species.titleStrong, light: page.species.titleLight };
 const actionsTitle = data.actionsTitle ?? { strong: page.actions.titleStrong, light: withName(page.actions.titleLight) };
 const peopleTitle = data.groups?.title ?? { strong: page.people.titleStrong, light: withName(page.people.titleLight) };
@@ -293,6 +299,23 @@ const breadcrumb = [
             <span class="title-h2__light">{story.titleLight}</span>
           </h2>
           {story.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+          {
+            presentation && (
+              <p class="story__document">
+                <Button
+                  href={presentation.file}
+                  hreflang={reportHreflang(presentation, lang)}
+                  variant="secondary"
+                  icon="download"
+                  download
+                >
+                  <span>
+                    {page.presentation} <span class="story__document-format">({presentationFormat})</span>
+                  </span>
+                </Button>
+              </p>
+            )
+          }
         </div>
 
         <div class="locator" data-reveal>
@@ -704,6 +727,14 @@ const breadcrumb = [
     gap: var(--space-5);
     font-size: var(--fs-body);
     line-height: 1.6;
+  }
+
+  .story__document {
+    padding-top: var(--space-2);
+  }
+
+  .story__document-format {
+    font-weight: 400;
   }
 
   /* Carte de localisation sur fond vert clair. */
