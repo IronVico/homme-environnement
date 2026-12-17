@@ -307,7 +307,7 @@ const projets = defineCollection({
        * Partenaires du projet : identifiants de src/content/partenaires.json (nom et lien en
        * viennent), choisis dans le backoffice sur la fiche Projet. Un partenaire qui n'a pas sa
        * place sur la page Partenaires y est ajouté avec « Sur la page Partenaires » décoché.
-       * Absent : « [à fournir] » ; liste vide (`[]`) : pas de bloc partenaires.
+       * Absent ou vide : pas de bloc partenaires (le backoffice retire le champ vidé).
        */
       partners: z.array(z.string()).optional(),
       /** Bandeau de don final (sinon, texte générique du gabarit). */

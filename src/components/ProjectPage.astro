@@ -193,8 +193,6 @@ const others = data.related
     })
   : [1, 2, 3].map((step) => projects[(index + step) % projects.length]!).filter((other) => other.id !== project.id);
 
-// Pas de bloc partenaires quand l'ONG n'en annonce aucun (`partners: []`).
-const showPartners = data.partners === undefined || data.partners.length > 0;
 
 // Fiche complète : tous les contenus propres au projet sont fournis (la photo de « Le projet » est facultative).
 const complete = Boolean(
@@ -205,8 +203,7 @@ const complete = Boolean(
     data.story &&
     (!data.story.photo || data.story.photoAlt) &&
     hasBody &&
-    data.steps?.length &&
-    data.partners !== undefined,
+    data.steps?.length,
 );
 
 const cta = data.cta ?? page.cta;
@@ -364,30 +361,25 @@ const breadcrumb = [
           ))
         }
 
-        {showPartners && (
+        {/* Pas de bloc partenaires quand la fiche n'en cite aucun (champ vidé dans le backoffice). */}
+        {partners.length > 0 && (
         <div class="partners">
           <h3 class="partners__title">{page.partners.title}</h3>
-          {
-            partners.length ? (
-              <ul class="partners__list">
-                {partners.map((partner) => (
-                  <li>
-                    {partner.url ? (
-                      <a class="partner partner--link" href={partner.url} rel="noopener" target="_blank">
-                        {partner.name}
-                        <ExternalLink class="partner__icon" size={14} />
-                        <span class="visually-hidden"> {page.partners.newTab}</span>
-                      </a>
-                    ) : (
-                      <span class="partner">{partner.name}</span>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p>{missing}</p>
-            )
-          }
+          <ul class="partners__list">
+            {partners.map((partner) => (
+              <li>
+                {partner.url ? (
+                  <a class="partner partner--link" href={partner.url} rel="noopener" target="_blank">
+                    {partner.name}
+                    <ExternalLink class="partner__icon" size={14} />
+                    <span class="visually-hidden"> {page.partners.newTab}</span>
+                  </a>
+                ) : (
+                  <span class="partner">{partner.name}</span>
+                )}
+              </li>
+            ))}
+          </ul>
         </div>
         )}
       </div>

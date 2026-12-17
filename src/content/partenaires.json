@@ -2,6 +2,7 @@
   "partners": [
     {
       "name": "Rainforest Trust",
+      "listed": true,
       "id": "rainforest-trust",
       "type": "bailleurs",
       "role": {
@@ -16,6 +17,7 @@
     },
     {
       "name": "Re:wild",
+      "listed": true,
       "id": "rewild",
       "type": "bailleurs",
       "role": {
@@ -30,6 +32,7 @@
     },
     {
       "name": "La Guilde",
+      "listed": true,
       "id": "la-guilde",
       "type": "bailleurs",
       "role": {
@@ -44,6 +47,7 @@
     },
     {
       "name": "SOS Lemurs – UICN Save Our Species",
+      "listed": true,
       "id": "sos-lemurs",
       "type": "bailleurs",
       "role": {
@@ -55,6 +59,7 @@
     },
     {
       "name": "Fondation Franklinia",
+      "listed": true,
       "id": "franklinia",
       "type": "bailleurs",
       "role": {
@@ -66,6 +71,7 @@
     },
     {
       "name": "Organisation internationale de la Francophonie (OIF)",
+      "listed": true,
       "id": "oif",
       "type": "bailleurs",
       "role": {
@@ -77,6 +83,7 @@
     },
     {
       "name": "Catholic Relief Services (CRS)",
+      "listed": true,
       "id": "catholic-relief-services",
       "type": "bailleurs",
       "role": {
@@ -88,6 +95,7 @@
     },
     {
       "name": "Univet Nature",
+      "listed": true,
       "id": "univet-nature",
       "type": "bailleurs",
       "role": {
@@ -102,6 +110,7 @@
     },
     {
       "name": "Fondation Léa Nature",
+      "listed": true,
       "id": "fondation-lea-nature",
       "type": "bailleurs",
       "role": {
@@ -116,6 +125,7 @@
     },
     {
       "name": "Pure Trade",
+      "listed": true,
       "id": "pure-trade",
       "type": "entreprises",
       "role": {
@@ -134,6 +144,7 @@
     },
     {
       "name": "Tam Tam Phyto Aroma",
+      "listed": true,
       "id": "tam-tam-phyto-aroma",
       "type": "entreprises",
       "role": {
@@ -147,6 +158,7 @@
     },
     {
       "name": "Bourrelier Group",
+      "listed": true,
       "id": "bourrelier-group",
       "type": "entreprises",
       "role": {
@@ -161,6 +173,7 @@
     },
     {
       "name": "Amare Global",
+      "listed": true,
       "id": "amare-global",
       "type": "entreprises",
       "role": {
@@ -172,6 +185,7 @@
     },
     {
       "name": "Bougies Denis & Fils",
+      "listed": true,
       "id": "bougies-denis-fils",
       "type": "entreprises",
       "role": {
@@ -185,6 +199,7 @@
     },
     {
       "name": "Floribis",
+      "listed": true,
       "id": "floribis",
       "type": "entreprises",
       "role": {
@@ -196,6 +211,7 @@
     },
     {
       "name": "Laboratoires Téane",
+      "listed": true,
       "id": "laboratoires-teane",
       "type": "entreprises",
       "role": {
@@ -207,6 +223,7 @@
     },
     {
       "name": "Mahay Expédition",
+      "listed": true,
       "id": "mahay-expedition",
       "type": "entreprises",
       "role": {
@@ -218,6 +235,7 @@
     },
     {
       "name": "Marmalade Fish",
+      "listed": true,
       "id": "marmalade-fish",
       "type": "entreprises",
       "role": {
@@ -229,6 +247,7 @@
     },
     {
       "name": "Perfumista",
+      "listed": true,
       "id": "perfumista",
       "type": "entreprises",
       "role": {
@@ -243,6 +262,7 @@
     },
     {
       "name": "Les Films de Pierre",
+      "listed": true,
       "id": "films-de-pierre",
       "type": "entreprises",
       "role": {
@@ -254,6 +274,7 @@
     },
     {
       "name": "Behave",
+      "listed": true,
       "id": "behave",
       "type": "entreprises",
       "role": {
@@ -265,6 +286,7 @@
     },
     {
       "name": "MISA",
+      "listed": true,
       "id": "misa",
       "type": "entreprises",
       "role": {
@@ -276,6 +298,7 @@
     },
     {
       "name": "Atelier des Ors",
+      "listed": true,
       "id": "atelier-des-ors",
       "type": "entreprises",
       "role": {
@@ -290,6 +313,7 @@
     },
     {
       "name": "TechnicoFlor",
+      "listed": true,
       "id": "technicoflor",
       "type": "entreprises",
       "countries": [
@@ -300,6 +324,7 @@
     },
     {
       "name": "CIRAD",
+      "listed": true,
       "id": "cirad",
       "type": "recherche",
       "role": {
@@ -314,6 +339,7 @@
     },
     {
       "name": "CNRS",
+      "listed": true,
       "id": "cnrs",
       "type": "recherche",
       "role": {
@@ -328,6 +354,7 @@
     },
     {
       "name": "Muséum national d'Histoire naturelle (MNHN)",
+      "listed": true,
       "id": "mnhn",
       "type": "recherche",
       "role": {
@@ -342,6 +369,7 @@
     },
     {
       "name": "Parc zoologique de Paris (MNHN)",
+      "listed": true,
       "id": "parc-zoologique-paris",
       "type": "recherche",
       "role": {
@@ -353,6 +381,7 @@
     },
     {
       "name": "Université d'Antananarivo",
+      "listed": true,
       "id": "universite-antananarivo",
       "type": "recherche",
       "role": {
@@ -364,6 +393,7 @@
     },
     {
       "name": "Université de Mahajanga",
+      "listed": true,
       "id": "universite-mahajanga",
       "type": "recherche",
       "role": {
@@ -378,6 +408,7 @@
     },
     {
       "name": "CNARP",
+      "listed": true,
       "id": "cnarp",
       "type": "recherche",
       "role": {
@@ -392,6 +423,7 @@
     },
     {
       "name": "Faculté de pharmacie de Montpellier",
+      "listed": true,
       "id": "pharmacie-montpellier",
       "type": "recherche",
       "role": {
@@ -403,6 +435,7 @@
     },
     {
       "name": "AEFE",
+      "listed": true,
       "id": "aefe",
       "type": "institutions",
       "role": {
@@ -417,6 +450,7 @@
     },
     {
       "name": "Ministère de l'Environnement et du Développement durable (Madagascar)",
+      "listed": true,
       "id": "ministere-environnement",
       "type": "institutions",
       "role": {
@@ -431,6 +465,7 @@
     },
     {
       "name": "Ministère du Tourisme et de l'Artisanat (Madagascar)",
+      "listed": true,
       "id": "ministere-tourisme",
       "type": "institutions",
       "role": {
@@ -442,6 +477,7 @@
     },
     {
       "name": "Office régional du tourisme Alaotra-Mangoro",
+      "listed": true,
       "id": "office-tourisme-alaotra-mangoro",
       "type": "institutions",
       "role": {
@@ -456,6 +492,7 @@
     },
     {
       "name": "Ga Mo Wigna",
+      "listed": true,
       "id": "ga-mo-wigna",
       "type": "associations",
       "role": {
@@ -470,6 +507,7 @@
     },
     {
       "name": "Caméléon Center Conservation",
+      "listed": true,
       "id": "cameleon-center",
       "type": "associations",
       "role": {
@@ -484,6 +522,7 @@
     },
     {
       "name": "Sages-femmes sans frontières",
+      "listed": true,
       "id": "sages-femmes-sans-frontieres",
       "type": "associations",
       "role": {
@@ -495,6 +534,7 @@
     },
     {
       "name": "Les Amis de Coralie",
+      "listed": true,
       "id": "amis-de-coralie",
       "type": "associations",
       "role": {
@@ -506,6 +546,7 @@
     },
     {
       "name": "Madagasikara Voakajy",
+      "listed": true,
       "id": "madagascar-voakajy",
       "type": "associations",
       "role": {
@@ -517,6 +558,7 @@
     },
     {
       "name": "Maison familiale rurale (MFR) de Vohimana",
+      "listed": true,
       "id": "maison-familiale-rurale",
       "type": "associations",
       "role": {
@@ -530,6 +572,7 @@
     },
     {
       "name": "Humy",
+      "listed": true,
       "id": "humy",
       "type": "associations",
       "role": {
@@ -544,6 +587,7 @@
     },
     {
       "name": "Rugby French Flair",
+      "listed": true,
       "id": "rugby-french-flair",
       "type": "associations",
       "role": {
@@ -555,6 +599,7 @@
     },
     {
       "name": "Imag'in",
+      "listed": true,
       "id": "imagin",
       "type": "associations",
       "role": {
@@ -566,6 +611,7 @@
     },
     {
       "name": "Impact Madagascar",
+      "listed": true,
       "id": "impact-madagascar",
       "type": "associations",
       "role": {
@@ -580,40 +626,40 @@
     },
     {
       "name": "Histoires de Parfums",
+      "listed": false,
       "id": "histoires-de-parfums",
-      "type": "entreprises",
-      "listed": false
+      "type": "entreprises"
     },
     {
       "name": "Administration forestière malgache",
       "nameEn": "Malagasy forestry administration",
+      "listed": false,
       "id": "administration-forestiere",
-      "type": "institutions",
-      "listed": false
+      "type": "institutions"
     },
     {
       "name": "Serena Capital",
+      "listed": false,
       "id": "serena-capital",
-      "type": "entreprises",
-      "listed": false
+      "type": "entreprises"
     },
     {
       "name": "Aroma Forest",
+      "listed": false,
       "id": "aroma-forest",
-      "type": "entreprises",
-      "listed": false
+      "type": "entreprises"
     },
     {
       "name": "AS HE",
+      "listed": false,
       "id": "as-he",
-      "type": "associations",
-      "listed": false
+      "type": "associations"
     },
     {
       "name": "EffiCité",
+      "listed": false,
       "id": "efficite",
-      "type": "entreprises",
-      "listed": false
+      "type": "entreprises"
     }
   ]
 }
