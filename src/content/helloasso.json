@@ -1,4 +1,14 @@
 {
-  "don": "https://www.helloasso.com/associations/association-l-homme-et-l-environnement",
-  "association": "https://www.helloasso.com/associations/association-l-homme-et-l-environnement"
+  "don": "https://www.helloasso.com/associations/association-l-homme-et-l-environnement/formulaires/5",
+  "adhesion": "https://www.helloasso.com/associations/association-l-homme-et-l-environnement/adhesions/soutenir-l-homme-et-l-environnement",
+  "boutique": "https://www.helloasso.com/associations/association-l-homme-et-l-environnement/boutiques/aroma-forest",
+  "association": "https://www.helloasso.com/associations/association-l-homme-et-l-environnement",
+  "sites": {
+    "vohimana": "https://www.helloasso.com/associations/association-l-homme-et-l-environnement/formulaires/11",
+    "ambalakalanoro": "https://www.helloasso.com/associations/association-l-homme-et-l-environnement/formulaires/8",
+    "montPassot": "https://www.helloasso.com/associations/association-l-homme-et-l-environnement/formulaires/12",
+    "fohisokina": "https://www.helloasso.com/associations/association-l-homme-et-l-environnement/formulaires/13",
+    "ambohidravy": "https://www.helloasso.com/associations/association-l-homme-et-l-environnement/formulaires/14",
+    "burkina": "https://www.helloasso.com/associations/association-l-homme-et-l-environnement/formulaires/10"
+  }
 }

@@ -32,6 +32,7 @@ import Trees from '@lucide/astro/icons/trees';
 import Users from '@lucide/astro/icons/users';
 import type { CollectionEntry } from 'astro:content';
 import { SITE_FIGURES, type SiteFigures } from '../data/chiffres';
+import { ownSiteDonationUrl } from '../data/don';
 import { donatePath, fieldPath, pagePath, projectPath, sitePath } from '../data/navigation';
 import { reportHreflang, siteReport } from '../data/rapports';
 import { getLang, localeUrl, t } from '../i18n';
@@ -62,6 +63,8 @@ const lang = getLang(Astro.currentLocale);
 const allSites = await getSites(lang);
 const site = allSites.find((entry) => entry.id === Astro.props.site.id)!;
 const { data } = site;
+// Boutons « Donner » : formulaire HelloAsso du site (backoffice, « Liens HelloAsso »), sinon la page Faire un don.
+const donateHref = ownSiteDonationUrl(site.id) ?? donatePath(lang);
 const dict = t(lang);
 // Burkina Faso : ses textes propres remplacent ceux des fiches de Madagascar.
 const burkina = data.country === 'burkina-faso';
@@ -256,7 +259,7 @@ const breadcrumb = [
       image={data.photo}
       imageAlt={data.photoAlt ?? ''}
       imagePosition={data.photoPosition}
-      donate={{ label: withName(page.donate), href: donatePath(lang) }}
+      donate={{ label: withName(page.donate), href: donateHref }}
       cta={heroCta}
     />
 
@@ -560,7 +563,7 @@ const breadcrumb = [
       spaced
     >
       <div class="cta__buttons">
-        <Button href={donatePath(lang)} variant="don">{dict.ui.donate}</Button>
+        <Button href={donateHref} variant="don">{dict.ui.donate}</Button>
         {ctaSecondary && <Button href={ctaSecondary.href} variant="on-dark">{ctaSecondary.label}</Button>}
       </div>
     </PhotoBanner>

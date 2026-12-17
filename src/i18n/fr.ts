@@ -1155,12 +1155,8 @@ const fr = {
   },
   // Textes de la page « Faire un don » : src/content/don.json (backoffice, rubrique « Textes des pages »).
   don: donTexts('fr', {
-    impactTodo: "[À confirmer avec l'ONG]",
     spendingPlaceholder: '[X] %',
     spendingNote: 'Répartition indicative, à remplacer par les chiffres du dernier rapport financier.',
-    campaignProgress: '{collected} collectés sur {goal}',
-    // TODO ONG : objectif et montant collecté de la campagne (src/data/don.ts).
-    campaignProgressTodo: '[X] € collectés sur [objectif] €',
   }),
   mentionsLegales: {
     title: 'Mentions légales',

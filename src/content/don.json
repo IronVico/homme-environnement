@@ -53,9 +53,6 @@
     "perMonth": {
       "fr": "par mois"
     },
-    "impactLead": {
-      "fr": "Avec {amount} :"
-    },
     "customLabel": {
       "fr": "Montant libre en euros"
     },
@@ -78,70 +75,118 @@
       "fr": "Paiement par HelloAsso. Reçu envoyé par email."
     }
   },
-  "impact": {
+  "sites": {
     "titleStrong": {
-      "fr": "Ce que permet"
+      "fr": "Choisissez le site"
     },
     "titleLight": {
-      "fr": "votre don"
+      "fr": "que vous soutenez"
     },
-    "text": {
-      "fr": "Choisissez un montant : la carte correspondante s'allume. Les équivalences sont données à titre d'exemple."
+    "cta": {
+      "fr": "Soutenir ce site"
     },
-    "reforestation": {
-      "theme": {
-        "fr": "Reboisement"
+    "general": {
+      "name": {
+        "fr": "Tous nos sites"
       },
       "title": {
-        "fr": "Des plants pour reboiser une parcelle"
+        "fr": "Là où les besoins sont les plus grands"
+      },
+      "audience": {
+        "fr": "Pour celles et ceux qui nous laissent choisir."
       },
       "text": {
-        "fr": "Environ 30 jeunes arbres produits en pépinière et plantés avec les villages d'Ambalakalanoro."
+        "fr": "Votre don va au site qui en a le plus besoin au moment où il arrive : une urgence, une saison de plantation, une équipe à renforcer."
+      },
+      "cta": {
+        "fr": "Faire un don"
       },
       "imageAlt": {
         "fr": "Villageoises portant des brassées de jeunes plants"
       }
     },
-    "patrol": {
-      "theme": {
-        "fr": "Conservation"
+    "vohimana": {
+      "name": {
+        "fr": "Vohimana"
       },
       "title": {
-        "fr": "Une journée de patrouille en forêt"
+        "fr": "Là où tout a commencé"
+      },
+      "audience": {
+        "fr": "Pour celles et ceux qui veulent soutenir un modèle qui a fait ses preuves."
       },
       "text": {
-        "fr": "Un garde forestier recruté au village surveille la forêt de Vohimana et suit la faune."
-      },
-      "imageAlt": {
-        "fr": "Indri dans la forêt de Vohimana"
+        "fr": "C'est le laboratoire des projets de L'Homme et l'Environnement. Au début des années 2000, des scientifiques donnaient deux ans à cette forêt. Les habitants ont choisi de la faire vivre debout : huiles essentielles, écotourisme, artisanat. Depuis 2017, elle ne recule plus, et elle est officiellement aire protégée depuis 2026. Vous protégez 12 espèces de lémuriens, dont l'indri, sur un site que vous pouvez visiter."
       }
     },
-    "supplyChain": {
-      "theme": {
-        "fr": "Filières durables"
+    "ambalakalanoro": {
+      "name": {
+        "fr": "Ambalakalanoro"
       },
       "title": {
-        "fr": "Une filière qui remplace le brûlis"
+        "fr": "Une forêt qui renaît"
+      },
+      "audience": {
+        "fr": "Pour celles et ceux qui aiment les histoires de reconstruction."
       },
       "text": {
-        "fr": "Formation et matériel pour une famille qui cultive l'ylang-ylang sans entamer la forêt, à Mont-Passot."
-      },
-      "imageAlt": {
-        "fr": "Cueillette des fleurs d'ylang-ylang"
+        "fr": "En 2008, un incendie a détruit une centaine d'hectares de cette forêt côtière, entre falaises et plages. Les villages et leurs sages ont décidé de la replanter, et le sifaka de Coquerel, le « lémurien danseur », est revenu. Ici, vous pouvez parrainer votre propre parcelle de forêt."
       }
     },
-    "education": {
-      "theme": {
-        "fr": "Éducation"
+    "montPassot": {
+      "name": {
+        "fr": "Mont Passot"
       },
       "title": {
-        "fr": "Une classe sensibilisée à la forêt"
+        "fr": "Protéger l'eau"
+      },
+      "audience": {
+        "fr": "Pour celles et ceux qui sont sensibles aux lacs et aux lieux sacrés."
       },
       "text": {
-        "fr": "Des animations et des fournitures pour une classe d'un village voisin de Vohimana."
+        "fr": "Sur les hauteurs de Nosy Be, huit lacs de cratère sacrés sont entourés de forêt. Les habitants reboisent les pentes pour garder l'eau claire et cultivent l'ylang-ylang sans abattre les arbres. Vous protégez un lémurien qui ne vit nulle part ailleurs qu'à Nosy Be."
+      }
+    },
+    "fohisokina": {
+      "name": {
+        "fr": "Fohisokina"
       },
-      "imageAlt": {
-        "fr": "Élèves d'une classe pendant une animation"
+      "title": {
+        "fr": "Sauver une espèce"
+      },
+      "audience": {
+        "fr": "Pour celles et ceux qui veulent une action très ciblée."
+      },
+      "text": {
+        "fr": "Sur les Hautes Terres, ce village protège l'un des derniers refuges de la grenouille arlequin, une espèce menacée dont l'aire tient sur quelques terrains de football. Seules 32 y ont été recensées. Les habitants ont nommé leur groupement « Fohisokina protège la grenouille rouge »."
+      }
+    },
+    "ambohidravy": {
+      "name": {
+        "fr": "Ambohidravy"
+      },
+      "title": {
+        "fr": "Agir dans l'urgence"
+      },
+      "audience": {
+        "fr": "Pour celles et ceux qui veulent répondre à une menace immédiate."
+      },
+      "text": {
+        "fr": "Cette forêt sacrée descend de la colline jusqu'à la mangrove. C'est l'un des derniers vestiges de la forêt qui couvrait la vallée du Sambirano. Les villageois ont eux-mêmes demandé sa protection, mais en 2025 trafics de bois précieux et défrichements l'ont menacée. Elle abrite l'aye-aye et le pygargue de Madagascar."
+      }
+    },
+    "burkina": {
+      "name": {
+        "fr": "Burkina Faso"
+      },
+      "title": {
+        "fr": "Les femmes de la savane, sur la route des éléphants"
+      },
+      "audience": {
+        "fr": "Pour celles et ceux qui veulent soutenir l'autonomie des femmes."
+      },
+      "text": {
+        "fr": "Dans le sud du pays, les villages de Kollo, Torem et Koro se trouvent sur un corridor que les éléphants empruntent entre deux parcs nationaux. Des groupements de femmes y transforment le karité, le soumbala, les fruits de balanites et le miel. Protéger ces arbres et ces revenus préserve un corridor écologique capital."
       }
     }
   },
@@ -168,19 +213,16 @@
       "fr": "Consulter nos rapports"
     }
   },
-  "further": {
+  "engage": {
     "titleStrong": {
-      "fr": "Deux façons"
+      "fr": "S'engager"
     },
     "titleLight": {
-      "fr": "d'aller plus loin"
+      "fr": "avec nous"
     },
     "member": {
-      "eyebrow": {
-        "fr": "Soutien régulier"
-      },
       "title": {
-        "fr": "Soutenir chaque mois"
+        "fr": "Soutien régulier"
       },
       "text": {
         "fr": "Devenez membre de l'association (de 18 à 25 € par an) et ajoutez la contribution mensuelle de votre choix. Un soutien régulier permet de planifier les actions sur plusieurs années."
@@ -188,37 +230,6 @@
       "cta": {
         "fr": "Devenir membre"
       }
-    },
-    "campaign": {
-      "badge": {
-        "fr": "Campagne en cours"
-      },
-      "title": {
-        "fr": "Sauvegarder la forêt d'Ambalakalanoro"
-      },
-      "imageAlt": {
-        "fr": "Le cirque d'Ambalakalanoro et sa forêt"
-      },
-      "progressLabel": {
-        "fr": "Avancement de la collecte"
-      },
-      "cta": {
-        "fr": "Soutenir la campagne"
-      },
-      "share": {
-        "fr": "Partager la collecte"
-      },
-      "shareText": {
-        "fr": "Aidez L'Homme & l'Environnement à sauvegarder la forêt d'Ambalakalanoro, à Madagascar :"
-      }
-    }
-  },
-  "other": {
-    "titleStrong": {
-      "fr": "Aider"
-    },
-    "titleLight": {
-      "fr": "autrement"
     },
     "shop": {
       "title": {
@@ -231,9 +242,9 @@
         "fr": "Voir la boutique"
       }
     },
-    "civicService": {
+    "field": {
       "title": {
-        "fr": "Partir en service civique"
+        "fr": "Nous rejoindre sur le terrain"
       },
       "text": {
         "fr": "Donnez de votre temps sur nos sites, à Madagascar ou au Burkina Faso."
@@ -244,7 +255,7 @@
     },
     "company": {
       "title": {
-        "fr": "Engager son entreprise"
+        "fr": "Engager mon entreprise"
       },
       "text": {
         "fr": "Mécénat financier ou de compétences, programme Net Positive Impact."

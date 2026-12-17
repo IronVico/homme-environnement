@@ -780,11 +780,8 @@ const en: Dictionary = {
   // English text shows the French one. TODO traduction : textes anglais à saisir par l'ONG.
   // The provisional notes below stay in French until the figures are known (src/data/don.ts).
   don: donTexts('en', {
-    impactTodo: fr.don.impact.todo,
     spendingPlaceholder: fr.don.spending.placeholder,
     spendingNote: fr.don.spending.note,
-    campaignProgress: fr.don.further.campaign.progress,
-    campaignProgressTodo: fr.don.further.campaign.progressTodo,
   }),
 
   // TODO traduction : page « Mentions légales » encore en français (copie de fr.ts).

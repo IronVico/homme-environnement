@@ -14,7 +14,8 @@
 # Équipe, partenaires et chiffres de l'accueil : fichiers JSON de src/content, en fin de fichier.
 # Coordonnées (page Contact, mentions légales, footer) : src/content/coordonnees.json, lu par
 # src/data/coordonnees.ts, qui tolère tout champ vide ou absent.
-# Liens HelloAsso (dons, adhésion, boutique) : src/content/helloasso.json, lu par src/data/don.ts.
+# Liens HelloAsso (dons, formulaire de chaque site, adhésion, boutique) : src/content/helloasso.json,
+# lu par src/data/don.ts.
 # Rapports et études (page Rapports, PDF des fiches de site) : src/content/rapports.json, lu par
 # src/data/rapports.ts.
 # Textes de l'accueil et de la page Don : src/content/accueil.json et don.json, lus par
@@ -1178,9 +1179,9 @@ collections:
   - name: helloasso
     label: Liens HelloAsso
     description: >-
-      Adresses des pages HelloAsso de l'ONG : formulaire de don, adhésion, boutique, campagne. Un
-      lien laissé vide renvoie vers la page de l'association sur HelloAsso, qui liste tous ses
-      formulaires.
+      Adresses des pages HelloAsso de l'ONG : formulaire de don général, formulaire de chaque site,
+      adhésion, boutique. Un lien laissé vide renvoie vers la page de l'association sur HelloAsso,
+      qui liste tous ses formulaires (pour un site : vers le formulaire de don général).
     format: json
     files:
       - name: helloasso
@@ -1191,7 +1192,7 @@ collections:
             label: Formulaire de don
             widget: string
             required: false
-            hint: "Bouton « Donner » de la page Faire un don. Adresse complète du formulaire, par exemple `https://www.helloasso.com/associations/association-l-homme-et-l-environnement/formulaires/1`. Vide : page de l'association."
+            hint: "Bouton « Donner » du formulaire de la page Faire un don et carte « Là où les besoins sont les plus grands ». Adresse complète du formulaire, par exemple `https://www.helloasso.com/associations/association-l-homme-et-l-environnement/formulaires/5`. Vide : page de l'association."
             pattern: ['^https://\S+$', "L'adresse doit commencer par https://."]
           - name: donMensuel
             label: Formulaire de don mensuel
@@ -1203,19 +1204,13 @@ collections:
             label: Adhésion
             widget: string
             required: false
-            hint: "Boutons « Devenir membre » des pages Faire un don et Particuliers, par exemple `https://www.helloasso.com/associations/association-l-homme-et-l-environnement/adhesions/adhesion-2027`. Vide : page de l'association."
+            hint: "Carte « Soutien régulier » de la page Faire un don et bouton « Devenir membre » de la page Particuliers, par exemple `https://www.helloasso.com/associations/association-l-homme-et-l-environnement/adhesions/adhesion-2027`. Vide : page de l'association."
             pattern: ['^https://\S+$', "L'adresse doit commencer par https://."]
           - name: boutique
             label: Boutique
             widget: string
             required: false
-            hint: "Carte « Boutique » de la page Particuliers, par exemple `https://www.helloasso.com/associations/association-l-homme-et-l-environnement/boutiques/aroma-forest`. Vide : page de l'association."
-            pattern: ['^https://\S+$', "L'adresse doit commencer par https://."]
-          - name: campagne
-            label: Campagne
-            widget: string
-            required: false
-            hint: "Lien de la carte « Campagne » de la page Faire un don, par exemple `https://www.helloasso.com/associations/association-l-homme-et-l-environnement/collectes/ambalakalanoro`. Vide : page de l'association."
+            hint: "Carte « Boutique solidaire » des pages Faire un don et Particuliers, par exemple `https://www.helloasso.com/associations/association-l-homme-et-l-environnement/boutiques/aroma-forest`. Vide : page de l'association."
             pattern: ['^https://\S+$', "L'adresse doit commencer par https://."]
           - name: association
             label: Page de l'association
@@ -1223,6 +1218,48 @@ collections:
             required: false
             hint: "Page HelloAsso de l'ONG, qui liste tous ses formulaires : `https://www.helloasso.com/associations/association-l-homme-et-l-environnement`. Sert de repli pour chaque lien laissé vide."
             pattern: ['^https://\S+$', "L'adresse doit commencer par https://."]
+          # Un formulaire par site (issue #91) : clés lues par src/data/don.ts (DONATION_SITES).
+          - name: sites
+            label: Formulaire de don de chaque site
+            widget: object
+            hint: "Bouton « Soutenir ce site » de la page Faire un don et boutons « Donner » de la fiche du site (page Burkina Faso pour Kollo, Torem et Koro). Vide : la carte de la page Faire un don mène au formulaire de don général, et les boutons de la fiche à la page Faire un don."
+            fields:
+              - name: vohimana
+                label: Vohimana
+                widget: string
+                required: false
+                hint: "Par exemple `https://www.helloasso.com/associations/association-l-homme-et-l-environnement/formulaires/11`."
+                pattern: ['^https://\S+$', "L'adresse doit commencer par https://."]
+              - name: ambalakalanoro
+                label: Ambalakalanoro
+                widget: string
+                required: false
+                hint: "Par exemple `https://www.helloasso.com/associations/association-l-homme-et-l-environnement/formulaires/8`."
+                pattern: ['^https://\S+$', "L'adresse doit commencer par https://."]
+              - name: montPassot
+                label: Mont Passot
+                widget: string
+                required: false
+                hint: "Par exemple `https://www.helloasso.com/associations/association-l-homme-et-l-environnement/formulaires/12`."
+                pattern: ['^https://\S+$', "L'adresse doit commencer par https://."]
+              - name: fohisokina
+                label: Fohisokina
+                widget: string
+                required: false
+                hint: "Par exemple `https://www.helloasso.com/associations/association-l-homme-et-l-environnement/formulaires/13`."
+                pattern: ['^https://\S+$', "L'adresse doit commencer par https://."]
+              - name: ambohidravy
+                label: Ambohidravy
+                widget: string
+                required: false
+                hint: "Par exemple `https://www.helloasso.com/associations/association-l-homme-et-l-environnement/formulaires/14`."
+                pattern: ['^https://\S+$', "L'adresse doit commencer par https://."]
+              - name: burkina
+                label: "Burkina Faso (Kollo, Torem et Koro)"
+                widget: string
+                required: false
+                hint: "Par exemple `https://www.helloasso.com/associations/association-l-homme-et-l-environnement/formulaires/10`."
+                pattern: ['^https://\S+$', "L'adresse doit commencer par https://."]
 
   # =============================================================================================
   # Textes des pages (issue #86) : textes de l'accueil et de la page « Faire un don », en
@@ -1352,8 +1389,9 @@ collections:
         label: Page Faire un don
         file: src/content/don.json
         description: >-
-          Les montants proposés, les parts des dépenses et l'avancement de la campagne se changent
-          dans le code (demandez à Victor) ; les liens HelloAsso dans « Liens HelloAsso ».
+          Les montants proposés et les parts des dépenses se changent dans le code (demandez à
+          Victor) ; les liens HelloAsso (dont le formulaire de chaque site) dans « Liens HelloAsso ».
+          Les photos des sites sont celles de leur fiche (rubrique « Sites »).
         fields:
           - name: hero
             label: En-tête (grande photo)
@@ -1388,7 +1426,6 @@ collections:
               - { name: monthly, label: "Bouton « Chaque mois »", widget: object, fields: *frEnCourt }
               - { name: amountLabel, label: "Nom du choix du montant (invisible, lu par les lecteurs d'écran)", widget: object, fields: *frEnCourt }
               - { name: perMonth, label: "Après un montant mensuel (« 20 € par mois »)", widget: object, hint: "Sans espace au début : la page l'ajoute.", fields: *frEnCourt }
-              - { name: impactLead, label: "Début de l'équivalence sous les montants", widget: object, hint: "Gardez `{amount}` : le montant choisi.", fields: *frEnCourt }
               - { name: customLabel, label: "Nom du champ de montant libre (invisible, lu par les lecteurs d'écran)", widget: object, fields: *frEnCourt }
               - { name: customPlaceholder, label: "Texte grisé dans le champ de montant libre", widget: object, fields: *frEnCourt }
               - { name: customError, label: Message d'erreur du montant libre, widget: object, hint: "Gardez `{min}` : le montant minimum.", fields: *frEnLong }
@@ -1396,26 +1433,40 @@ collections:
               - { name: taxText, label: "Réduction d'impôt (précision)", widget: object, fields: *frEnLong }
               - { name: submit, label: Bouton pour donner, widget: object, hint: "Gardez `{amount}` : le montant choisi.", fields: *frEnCourt }
               - { name: footnote, label: Mention sous le bouton, widget: object, fields: *frEnCourt }
-          - name: impact
-            label: Ce que permet votre don (quatre cartes, une par montant)
+          - name: sites
+            label: Choisissez le site que vous soutenez (une carte par site)
             widget: object
             collapsed: true
+            hint: "Photo de chaque carte : celle de la fiche du site. Lien du bouton : « Liens HelloAsso »."
             fields:
               - { name: titleStrong, label: Titre (début en gras), widget: object, fields: *frEnCourt }
               - { name: titleLight, label: Titre (suite en léger), widget: object, fields: *frEnCourt }
-              - { name: text, label: Texte sous le titre, widget: object, fields: *frEnLong }
-              - name: reforestation
-                label: "1re carte, plus petit montant (photo des plants)"
+              - { name: cta, label: "Bouton des cartes des sites (« Soutenir ce site »)", widget: object, fields: *frEnCourt }
+              - name: general
+                label: "1re carte, mise en avant : là où les besoins sont les plus grands (formulaire général)"
                 widget: object
                 collapsed: true
-                fields: &carteImpact
-                  - { name: theme, label: "Thème (à côté du montant)", widget: object, fields: *frEnCourt }
+                fields:
+                  - { name: name, label: "Petit texte au-dessus du titre (« Tous nos sites »)", widget: object, fields: *frEnCourt }
                   - { name: title, label: Titre, widget: object, fields: *frEnCourt }
+                  - { name: audience, label: "Pour qui (en italique)", widget: object, fields: *frEnCourt }
                   - { name: text, label: Texte, widget: object, fields: *frEnLong }
+                  - { name: cta, label: Bouton, widget: object, fields: *frEnCourt }
                   - *photoAlt
-              - { name: patrol, label: "2e carte (photo de l'indri)", widget: object, collapsed: true, fields: *carteImpact }
-              - { name: supplyChain, label: "3e carte (photo de l'ylang-ylang)", widget: object, collapsed: true, fields: *carteImpact }
-              - { name: education, label: "4e carte, plus gros montant (photo de la classe)", widget: object, collapsed: true, fields: *carteImpact }
+              - name: vohimana
+                label: Vohimana
+                widget: object
+                collapsed: true
+                fields: &carteSite
+                  - { name: name, label: "Nom du site (petit texte au-dessus du titre)", widget: object, fields: *frEnCourt }
+                  - { name: title, label: Titre, widget: object, fields: *frEnCourt }
+                  - { name: audience, label: "Pour qui (en italique)", widget: object, fields: *frEnCourt }
+                  - { name: text, label: Texte, widget: object, fields: *frEnLong }
+              - { name: ambalakalanoro, label: Ambalakalanoro, widget: object, collapsed: true, fields: *carteSite }
+              - { name: montPassot, label: Mont Passot, widget: object, collapsed: true, fields: *carteSite }
+              - { name: fohisokina, label: Fohisokina, widget: object, collapsed: true, fields: *carteSite }
+              - { name: ambohidravy, label: Ambohidravy, widget: object, collapsed: true, fields: *carteSite }
+              - { name: burkina, label: "Burkina Faso (Kollo, Torem et Koro)", widget: object, collapsed: true, fields: *carteSite }
           - name: spending
             label: Où va votre argent
             widget: object
@@ -1428,44 +1479,17 @@ collections:
               - { name: training, label: 2e barre, widget: object, fields: *frEnCourt }
               - { name: operating, label: 3e barre, widget: object, fields: *frEnCourt }
               - { name: reports, label: Lien vers les rapports, widget: object, fields: *frEnCourt }
-          - name: further
-            label: Deux façons d'aller plus loin (adhésion et campagne)
+          - name: engage
+            label: S'engager avec nous (quatre cartes)
             widget: object
             collapsed: true
             fields:
               - { name: titleStrong, label: Titre (début en gras), widget: object, fields: *frEnCourt }
               - { name: titleLight, label: Titre (suite en léger), widget: object, fields: *frEnCourt }
-              - name: member
-                label: Carte Devenir membre
-                widget: object
-                collapsed: true
-                fields:
-                  - { name: eyebrow, label: Sur-titre, widget: object, fields: *frEnCourt }
-                  - { name: title, label: Titre, widget: object, fields: *frEnCourt }
-                  - { name: text, label: Texte, widget: object, fields: *frEnLong }
-                  - { name: cta, label: Bouton, widget: object, fields: *frEnCourt }
-              - name: campaign
-                label: Carte Campagne
-                widget: object
-                collapsed: true
-                fields:
-                  - { name: badge, label: "Étiquette (« Campagne en cours »)", widget: object, fields: *frEnCourt }
-                  - { name: title, label: Titre, widget: object, fields: *frEnCourt }
-                  - *photoAlt
-                  - { name: progressLabel, label: "Nom de la barre d'avancement (invisible, lu par les lecteurs d'écran)", widget: object, fields: *frEnCourt }
-                  - { name: cta, label: Lien vers la collecte, widget: object, fields: *frEnCourt }
-                  - { name: share, label: "Nom des boutons de partage (lu par les lecteurs d'écran, et en infobulle)", widget: object, fields: *frEnCourt }
-                  - { name: shareText, label: Message proposé au partage, widget: object, hint: "Le lien de la page est ajouté à la suite.", fields: *frEnLong }
-          - name: other
-            label: Aider autrement (trois cartes)
-            widget: object
-            collapsed: true
-            fields:
-              - { name: titleStrong, label: Titre (début en gras), widget: object, fields: *frEnCourt }
-              - { name: titleLight, label: Titre (suite en léger), widget: object, fields: *frEnCourt }
-              - { name: shop, label: "1re carte : boutique", widget: object, collapsed: true, fields: *carteBouton }
-              - { name: civicService, label: "2e carte : service civique (mène à la page Stages et volontariat)", widget: object, collapsed: true, fields: *carteBouton }
-              - { name: company, label: "3e carte : entreprises (mène à la page Entreprises)", widget: object, collapsed: true, fields: *carteBouton }
+              - { name: member, label: "1re carte : soutien régulier (mène à l'adhésion HelloAsso)", widget: object, collapsed: true, fields: *carteBouton }
+              - { name: shop, label: "2e carte : boutique solidaire (mène à la boutique HelloAsso)", widget: object, collapsed: true, fields: *carteBouton }
+              - { name: field, label: "3e carte : sur le terrain (mène à la page Stages et volontariat)", widget: object, collapsed: true, fields: *carteBouton }
+              - { name: company, label: "4e carte : entreprises (mène à la page Entreprises)", widget: object, collapsed: true, fields: *carteBouton }
           - name: faq
             label: Questions fréquentes
             widget: object
