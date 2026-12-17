@@ -885,12 +885,12 @@ const fr = {
         {
           question: 'Quelle déduction fiscale pour mon entreprise ?',
           answer:
-            "Les dons des entreprises à notre association ouvrent droit à une réduction de 60 % de leur montant sur l'impôt sur les sociétés, dans la limite de 20 000 € ou de 5 ‰ du chiffre d'affaires annuel hors taxes. En cas de dépassement, l'excédent est reportable sur les cinq exercices suivants. Un reçu fiscal est émis pour chaque versement.",
+            "Les dons des entreprises à notre association ouvrent droit à une réduction de 60 % de leur montant sur l'impôt sur les sociétés, dans la limite de 20 000 € ou de 5 pour mille (0,5 %) du chiffre d'affaires annuel hors taxes. En cas de dépassement, l'excédent est reportable sur les cinq exercices suivants. Un reçu fiscal est émis pour chaque versement.",
         },
         {
           question: 'Existe-t-il un montant minimum ?',
           answer:
-            "Il n'y a pas de format unique : chaque partenariat est dimensionné selon le projet choisi et vos moyens. Les montants indicatifs par type de projet seront précisés ici [à fournir].",
+            "Il n'y a pas de format unique : chaque partenariat est dimensionné selon le projet choisi et vos moyens. Les montants indicatifs par type de projet seront précisés.",
         },
         {
           question: 'Pouvons-nous communiquer sur notre engagement ?',
@@ -900,7 +900,7 @@ const fr = {
         {
           question: "Nos collaborateurs peuvent-ils s'impliquer ?",
           answer:
-            'Oui, par le mécénat de compétences ou, selon les projets, par des visites sur le terrain. Les formats possibles sont étudiés au cas par cas [à confirmer].',
+            'Oui, par le mécénat de compétences ou, selon les projets, par des visites sur le terrain. Les formats possibles sont étudiés au cas par cas.',
         },
       ],
     },
@@ -909,7 +909,7 @@ const fr = {
       titleLight: 'de votre projet',
       text: 'Écrivez-nous pour un premier échange.',
       write: 'Nous écrire',
-      partners: 'Voir nos partenaires',
+      partners: 'Découvrir nos partenaires',
     },
   },
   // Page « Équipe » (maquette PageEquipe, membres revus par l'ONG en décembre 2026). Les membres sont dans src/content/equipe.json (backoffice).
@@ -1087,7 +1087,7 @@ const fr = {
       titleLight: 'à nos côtés',
       lead: 'Bailleurs, chercheurs, entreprises et associations : nos programmes avancent grâce à des partenaires qui partagent une même conviction, protéger la nature avec ceux qui en vivent.',
       become: 'Devenir partenaire',
-      list: 'Voir nos partenaires',
+      list: 'Découvrir nos partenaires',
       imageAlt: 'Un vari noir et blanc dans la canopée',
     },
     ways: {
