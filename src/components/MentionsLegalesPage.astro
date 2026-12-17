@@ -38,11 +38,16 @@ const SECTIONS = [
 const publisherRows = [
   { label: page.publisher.legalForm, value: page.publisher.legalFormValue },
   { label: page.publisher.headOffice, value: PUBLISHER.headOffice },
-  { label: page.publisher.rna, value: PUBLISHER.rna },
+  { label: page.publisher.siren, value: PUBLISHER.siren },
   { label: page.publisher.siret, value: PUBLISHER.siret },
   { label: page.publisher.director, value: PUBLISHER.director },
-  { label: page.publisher.phone, value: PUBLISHER.phone },
 ];
+
+/** Numéro affiché (« 06 07 69 73 38 ») → lien international (« +33607697338 »). */
+function telHref(phone: string): string {
+  const digits = phone.replace(/[^\d+]/g, '');
+  return digits.startsWith('0') ? `+33${digits.slice(1)}` : digits;
+}
 
 // Page encore incomplète : pas d'indexation (comme les fiches site).
 const complete = [...Object.values(PUBLISHER), LEGAL_UPDATED, SITE_DESIGNER].every((value) => value !== null);
@@ -82,6 +87,18 @@ const hero = { ...page.hero, updated: fill(page.hero.updated, { date: LEGAL_UPDA
         ))
       }
       <div class="legal-table__row">
+        <dt>{page.publisher.phone}</dt>
+        <dd>
+          {
+            PUBLISHER.phone ? (
+              <a href={`tel:${telHref(PUBLISHER.phone)}`}>{PUBLISHER.phone}</a>
+            ) : (
+              <TodoPill>{page.missing}</TodoPill>
+            )
+          }
+        </dd>
+      </div>
+      <div class="legal-table__row">
         <dt>{page.publisher.contact}</dt>
         <dd>
           <a href={`mailto:${LEGAL_CONTACT_EMAIL}`}>{LEGAL_CONTACT_EMAIL}</a>
@@ -108,7 +125,17 @@ const hero = { ...page.hero, updated: fill(page.hero.updated, { date: LEGAL_UPDA
     <p>{page.design.text}</p>
     <p>
       {page.design.credit}{' '}
-      {SITE_DESIGNER ?? <TodoPill>{page.missing}</TodoPill>}
+      {
+        SITE_DESIGNER ? (
+          SITE_DESIGNER.url ? (
+            <a href={SITE_DESIGNER.url}>{SITE_DESIGNER.name}</a>
+          ) : (
+            SITE_DESIGNER.name
+          )
+        ) : (
+          <TodoPill>{page.missing}</TodoPill>
+        )
+      }
     </p>
   </section>
 

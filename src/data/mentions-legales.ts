@@ -1,6 +1,6 @@
 /**
- * Informations légales de la page « Mentions légales » (siège, SIRET et directeur de la publication
- * donnés par l'ONG dans la recette de décembre 2026). `null` : valeur pas encore fournie par l'ONG,
+ * Informations légales de la page « Mentions légales » (siège, SIREN, SIRET, téléphone et directeur
+ * de la publication donnés par l'ONG : recette de décembre 2026 et issue #90). `null` : valeur pas encore fournie par l'ONG,
  * affichée « [à fournir] » (et la page n'est pas indexée tant qu'il en manque une).
  * Siège, téléphone et e-mail : src/data/coordonnees.ts (modifiables dans le backoffice).
  */
@@ -8,22 +8,24 @@ import { COORDONNEES } from './coordonnees';
 
 export const PUBLISHER = {
   headOffice: COORDONNEES.headOffice,
-  rna: null as string | null, // TODO ONG : numéro RNA (W…)
+  // Association inscrite au registre d'Alsace-Moselle (droit local) : pas de numéro RNA, le SIREN le remplace.
+  siren: '502 315 716' as string | null,
   siret: '502 315 716 00014' as string | null,
   director: 'Olivier Behra' as string | null,
-  // Le numéro fourni par l'ONG (recette de décembre 2026) est un portable : ne le publier qu'avec
-  // l'accord de Victor (une ligne fixe de préférence).
   phone: COORDONNEES.phone,
 };
 
 /** Adresse de contact affichée dans l'éditeur du site : celle de la page Contact. */
 export const LEGAL_CONTACT_EMAIL = COORDONNEES.email;
 
-/** Date de dernière mise à jour des mentions (texte affiché tel quel). TODO ONG : à fournir. */
-export const LEGAL_UPDATED: string | null = null;
+/** Date de dernière mise à jour des mentions (texte affiché tel quel). */
+export const LEGAL_UPDATED: string | null = '17 décembre 2026';
 
-/** Conception et réalisation du site. TODO ONG : nom à fournir. */
-export const SITE_DESIGNER: string | null = null;
+/** Conception et réalisation du site (nom, et lien vers son site ; `url` facultative). */
+export const SITE_DESIGNER: { name: string; url?: string } | null = {
+  name: 'Victor Roche',
+  url: 'https://www.vr-design.fr/',
+};
 
 /** Hébergeur du site (offre d'hébergement Web de l'ONG chez OVHcloud). */
 export const HOST = {
