@@ -62,7 +62,8 @@ const en: Dictionary = {
     footer: [
       { title: 'The NGO', links: ['Our approach', 'Our history', 'Team', 'Partners and funders'] },
       { title: 'Our sites', links: ['Madagascar', 'Burkina Faso'] },
-      { title: 'Our projects', links: ['Conservation', 'Restoration', 'Health', 'Aromatic plants', 'All projects'] },
+      // Links: the project themes (projets.themes), then « All projects », see navigation.ts.
+      { title: 'Our projects', links: [] },
       { title: 'Get involved', links: ['Individuals', 'Internships and volunteering', 'Companies'] },
       { title: 'Resources', links: ['Reports and studies', 'Photo gallery', 'Contact'] },
     ],
@@ -365,9 +366,9 @@ const en: Dictionary = {
       titleLight: 'many sites',
       text: 'Our methods were born in Vohimana. The communities of our other sites have adapted them to their own land, in Madagascar and in Burkina Faso.',
       label: 'Our projects in figures',
-      projects: 'projects.',
-      multiSite: 'carried out on at least two sites.',
-      shared: 'models shared between Madagascar and Burkina Faso.',
+      projects: 'projects',
+      multiSite: 'carried out on at least two sites',
+      shared: 'models shared between Madagascar and Burkina Faso',
     },
     list: {
       titleStrong: 'All our projects',
@@ -907,7 +908,7 @@ const en: Dictionary = {
     home: 'Back to the home page',
     linksTitle: 'Useful pages',
     links: {
-      projets: { title: 'Our projects', text: 'Conservation, reforestation, health, aromatic plants: our work in the field.' },
+      projets: { title: 'Our projects', text: 'Conservation, restoration, sustainable livelihoods, health, education: our work in the field.' },
       don: { title: 'Donate', text: 'Support communities and forests in Madagascar and Burkina Faso.' },
       contact: { title: 'Contact', text: 'A question, or a broken link to report? Write to us.' },
     },
