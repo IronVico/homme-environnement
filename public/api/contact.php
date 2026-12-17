@@ -5,7 +5,7 @@
  * Remplace la fonction Vercel api/contact.ts : mêmes champs, validations et réponses, attendues
  * par src/components/ContactForm.astro.
  *
- * Champs, sujets, longueurs et libellés : contact-fields.json, à côté de ce fichier, généré au
+ * Champs, sujets, longueurs, libellés et destinataire propre à un sujet : contact-fields.json, à côté de ce fichier, généré au
  * build depuis src/lib/contact.ts et src/i18n/fr.ts (src/pages/api/contact-fields.json.ts).
  *
  * Envoi en SMTP par une boîte e-mail OVH de l'ONG (aucun service tiers, aucun cookie). Si la
@@ -278,6 +278,11 @@ if ($config === null) {
     error_log('Formulaire de contact : contact-config.php absent ou incomplet (to, host, user, pass).');
     respond(503, ['ok' => false, 'reason' => 'not-configured']);
 }
+
+// Destinataire propre au sujet (contact-fields.json, « recipients ») : remplace 'to' de
+// contact-config.php. Le sujet a été validé plus haut, il fait partie de la liste.
+$recipient = $fields['recipients'][trim_text($values['sujet'])] ?? null;
+if (is_string($recipient) && filter_var($recipient, FILTER_VALIDATE_EMAIL)) $config['to'] = [$recipient];
 
 $labels = $fields['labels'];
 $subject = $fields['subjects'][trim_text($values['sujet'])];

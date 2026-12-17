@@ -45,7 +45,11 @@ export const PAGES = {
   particuliers: 's-engager/particuliers',
 } as const;
 
-/** Adresse de candidature aux stages et au volontariat (bouton mailto, jamais affichée en texte sur la page). */
+/**
+ * Adresse de candidature aux stages et au volontariat : bouton mailto « Envoyer mon dossier par
+ * e-mail », réponse de la FAQ, et destinataire des messages du formulaire au sujet « Stage et
+ * volontariat » (src/pages/api/contact-fields.json.ts).
+ */
 export const STAGES_EMAIL = 'contact.vsc@homme-environnement.org';
 
 /**
