@@ -725,4 +725,23 @@ const isCurrent = (href: string) => {
       font-size: 15px;
     }
   }
+
+  /*
+   * Petits écrans (320 à 420px) : logo, bouton Don et burger tiennent sur une ligne. Avec 28px
+   * d'écart, le burger passait à la ligne et l'en-tête (138px) recouvrait le haut de la page.
+   */
+  @media (max-width: 420px) {
+    .header {
+      column-gap: 4px;
+    }
+
+    .header :global(.header__don) {
+      gap: 6px;
+      padding: 10px 12px;
+    }
+
+    .header-bar[data-scrolled] .header {
+      padding-inline: 14px 6px;
+    }
+  }
 </style>
