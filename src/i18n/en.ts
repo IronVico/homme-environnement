@@ -643,18 +643,11 @@ const en: Dictionary = {
   entreprises: structuredClone(fr.entreprises),
 
   // TODO traduction : page « Équipe » encore en partie en français (copie de fr.ts) ;
-  // titres des équipes traduits, rôles dans src/data/equipe.ts.
+  // titres des sections et rôles dans src/content/equipe.json (backoffice).
   equipe: {
     ...structuredClone(fr.equipe),
     description:
-      'The team in France, the team in Madagascar and the strategic committee of Man & the Environment: field workers and recognised experts.',
-    teamFrance: { titleStrong: 'The team', titleLight: 'in France' },
-    teamMadagascar: { titleStrong: 'The team', titleLight: 'in Madagascar' },
-    experts: {
-      ...fr.equipe.experts,
-      titleStrong: 'The strategic',
-      titleLight: 'committee',
-    },
+      'The executive team in France and in Madagascar, and the Strategic board of Man & the Environment: field workers and recognised experts.',
   },
 
   // TODO traduction : page « L'ONG » traduite (décembre 2026), à relire par l'ONG.

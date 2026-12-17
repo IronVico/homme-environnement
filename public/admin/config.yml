@@ -813,6 +813,37 @@ collections:
                   - { name: en, label: En anglais, widget: text }
               - &portrait { name: photo, label: Portrait, widget: image, required: false, hint: "Photo de la personne, cadrée sur le visage. Sans photo : ses initiales sur fond vert." }
               - &portraitPosition { name: photoPosition, label: Cadrage du portrait, widget: string, required: false, hint: "Point de la photo gardé visible : horizontal puis vertical, en % (« 50% 25% » par défaut)." }
+          - name: titles
+            label: Titres des sections
+            widget: object
+            collapsed: true
+            hint: "Chaque titre a un début en gras et une suite en léger : « L'équipe exécutive » + « en France »."
+            fields:
+              - name: france
+                label: Équipe en France
+                widget: object
+                fields: &sectionTitle
+                  - name: titleStrong
+                    label: Titre (début en gras)
+                    widget: object
+                    fields:
+                      - { name: fr, label: En français, widget: string }
+                      - { name: en, label: En anglais, widget: string }
+                  - name: titleLight
+                    label: Titre (suite, facultatif)
+                    widget: object
+                    required: false
+                    fields:
+                      - { name: fr, label: En français, widget: string }
+                      - { name: en, label: En anglais, widget: string }
+                  - name: frInEnglish
+                    label: Titre de la page française écrit en anglais
+                    widget: boolean
+                    required: false
+                    default: false
+                    hint: "À cocher si le titre « En français » est en anglais (« Strategic board ») : les lecteurs d'écran le lisent alors avec l'accent anglais."
+              - { name: madagascar, label: Équipe à Madagascar, widget: object, fields: *sectionTitle }
+              - { name: experts, label: Comité stratégique, widget: object, fields: *sectionTitle }
           - name: france
             label: Équipe en France
             label_singular: Membre

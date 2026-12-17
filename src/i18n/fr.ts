@@ -1000,19 +1000,11 @@ const fr = {
   equipe: {
     title: 'Équipe',
     description:
-      "L'équipe en France, l'équipe à Madagascar et le comité stratégique de L'Homme & l'Environnement : des gens de terrain et des experts reconnus.",
+      "L'équipe exécutive en France et à Madagascar, et le Strategic board de L'Homme & l'Environnement : des gens de terrain et des experts reconnus.",
     hero: {
       titleStrong: 'Une équipe',
       titleLight: 'entre la France, Madagascar et le Burkina Faso',
       lead: 'Des gens de terrain et des experts reconnus, réunis depuis 1993 pour que la protection de la nature profite d\'abord à ceux qui y vivent.',
-    },
-    teamFrance: {
-      titleStrong: "L'équipe",
-      titleLight: 'en France',
-    },
-    teamMadagascar: {
-      titleStrong: "L'équipe",
-      titleLight: 'à Madagascar',
     },
     gallery: {
       label: "L'équipe sur le terrain",
@@ -1026,9 +1018,8 @@ const fr = {
         'Fête de village à Ambohidravy',
       ],
     },
+    // Titres des sections Équipe et comité : src/content/equipe.json (backoffice).
     experts: {
-      titleStrong: 'Le comité',
-      titleLight: 'stratégique',
       lead: "Chercheurs, pharmaciens, spécialistes des filières et du climat : ils conseillent l'ONG et apportent la rigueur scientifique à ses projets.",
     },
     join: {
