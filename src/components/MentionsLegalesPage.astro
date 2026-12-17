@@ -157,11 +157,11 @@ const hero = { ...page.hero, updated: fill(page.hero.updated, { date: LEGAL_UPDA
             commonsPhotos.map((photo) => (
               <li>
                 <i>{photo.name}</i> ({photo.site}) : © {photo.author},{' '}
-                <a href={photo.licenseUrl} rel="license noopener" target="_blank">
+                <a href={photo.licenseUrl} rel="license">
                   {photo.license}
                 </a>
                 ,{' '}
-                <a href={photo.source} rel="noopener" target="_blank">
+                <a href={photo.source}>
                   {page.credits.source}
                 </a>
               </li>

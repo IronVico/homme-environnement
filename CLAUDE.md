@@ -28,6 +28,7 @@ Elles viennent de l'audit WCAG 2.2 AA du site (PR #15) : la cible est AA, en mod
 ## Noms, images, structure
 
 - Bouton ou lien à icône seule : `aria-label` + infobulle `data-tooltip` avec le même texte (système de `global.css` et `src/scripts/tooltip.ts` ; `data-tooltip-align="start" | "end"` au bord de l'écran, `data-tooltip-pos="below"` en haut de page). Ne pas recréer d'infobulle.
+- Liens vers un autre site : rien à faire à la main. `src/middleware.ts` (règle dans `src/lib/external-links.ts`) leur ajoute `target="_blank"`, `rel="noopener"` et « (nouvel onglet) » / « (new tab) » (texte caché, ou `aria-label` et `data-tooltip`), plus l'icône lien externe sur un lien texte seul. Ne pas écrire `target="_blank"` ni `newTab` dans un composant, sauf pour un PDF du site (règle propre au lecteur).
 - Images : `alt` qui décrit la photo quand elle porte du sens (photo d'en-tête, espèce, portrait seul) ; `alt=""` si elle est décorative ou si le texte voisin dit déjà tout (photo d'une carte-lien titrée).
 - Un seul `h1` par page, pas de saut de niveau (h2 puis h3). Sections avec `aria-labelledby` sur leur titre.
 - États : `aria-expanded` (menus, accordéons), `aria-pressed` (filtres, choix de montant), `aria-current="page"` (lien de la page courante). Un bouton dont le libellé dit l'action (« Passer en mode clair ») ne prend pas `aria-pressed`.
