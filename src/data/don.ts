@@ -1,6 +1,6 @@
 /**
  * Données de la page « Faire un don » : montants, équivalences, taux fiscal,
- * liens HelloAsso, répartition des dépenses, campagne, derniers dons.
+ * liens HelloAsso (lus dans src/content/helloasso.json, backoffice), répartition des dépenses, campagne, derniers dons.
  * Les textes (libellés, équivalences rédigées) sont dans src/i18n (clé `don`).
  *
  * Points à confirmer par l'ONG (TODO) :
@@ -9,6 +9,10 @@
  * - répartition des dépenses (dernier rapport financier).
  */
 import type { ImageMetadata } from 'astro';
+import { z } from 'astro/zod';
+
+import helloassoRaw from '../content/helloasso.json';
+import { parseContent } from '../lib/cms';
 
 import impactClasse from '../assets/photos/pilier-responsabilisation-classe.jpg';
 import impactPatrouille from '../assets/photos/especes/indri-indri.jpg';
@@ -36,24 +40,46 @@ export const MIN_AMOUNT = 1;
  */
 export const TAX_REDUCTION_RATE = 0.66;
 
+/** Page HelloAsso de l'association, si le champ « Page de l'association » est vidé dans le backoffice. */
+const DEFAULT_ASSOCIATION_URL = 'https://www.helloasso.com/associations/association-l-homme-et-l-environnement';
+
+/** Lien facultatif : seule une adresse https:// est gardée ; vide, absent ou invalide → `null`. */
+const optionalUrl = z
+  .string()
+  .nullish()
+  .transform((value) => value?.trim() || null)
+  .transform((value) => (value && /^https:\/\/\S+$/.test(value) ? value : null));
+
+const helloassoSchema = z.object({
+  don: optionalUrl,
+  donMensuel: optionalUrl,
+  adhesion: optionalUrl,
+  boutique: optionalUrl,
+  campagne: optionalUrl,
+  association: optionalUrl,
+});
+
+const helloasso = parseContent('src/content/helloasso.json', helloassoSchema, helloassoRaw);
+const associationUrl = helloasso.association ?? DEFAULT_ASSOCIATION_URL;
+
 /**
- * Formulaires HelloAsso de l'ONG. Le bouton « Donner » envoie vers `donation`.
- * Pour l'instant, la page de l'association sur HelloAsso (lien donné par Paul, 20/10/2026).
- * TODO ONG : remplacer par l'URL du formulaire de don lui-même quand on l'aura
- * (https://www.helloasso.com/associations/<slug>/formulaires/<n>).
+ * Liens HelloAsso de l'ONG, modifiables dans le backoffice (rubrique « Liens HelloAsso », fichier
+ * src/content/helloasso.json). Un lien laissé vide renvoie vers la page de l'association sur
+ * HelloAsso, qui liste tous ses formulaires : aucun bouton ne pointe vers `#`.
  */
 export const HELLOASSO = {
-  donation: 'https://www.helloasso.com/associations/association-l-homme-et-l-environnement',
+  /** Bouton « Donner » du formulaire de don (don ponctuel, et mensuel si `donationMonthly` est vide). */
+  donation: helloasso.don ?? associationUrl,
   /** Formulaire de don mensuel s'il est distinct ; vide : même formulaire que `donation`. */
-  donationMonthly: '',
+  donationMonthly: helloasso.donMensuel ?? '',
   /** Page de l'association sur HelloAsso (liste ses formulaires et boutiques). */
-  association: 'https://www.helloasso.com/associations/association-l-homme-et-l-environnement',
-  /** TODO ONG : formulaire d'adhésion (« Devenir membre »). */
-  membership: '',
-  /** TODO ONG : boutique HelloAsso (produits Aroma Forest, page Particuliers). */
-  shop: '',
-  /** TODO ONG : formulaire de la campagne Ambalakalanoro. */
-  campaign: '',
+  association: associationUrl,
+  /** Formulaire d'adhésion (« Devenir membre », pages Don et Particuliers). */
+  membership: helloasso.adhesion ?? associationUrl,
+  /** Boutique HelloAsso (produits Aroma Forest, page Particuliers). */
+  shop: helloasso.boutique ?? associationUrl,
+  /** Formulaire de la campagne en cours (page Don, carte « Campagne »). */
+  campaign: helloasso.campagne ?? associationUrl,
   /**
    * Paramètre d'URL qui préremplit le montant sur le formulaire HelloAsso, s'il existe.
    * Aucun paramètre documenté à ce jour : vide, le lien n'emporte pas le montant
