@@ -1,7 +1,8 @@
 ---
 /**
  * Lien « Site web » d'une carte partenaire (pages Partenaires et Entreprises), ouvert dans
- * un nouvel onglet ; toujours calé à droite de la carte. Rien sans URL.
+ * un nouvel onglet (règle commune des liens externes, src/lib/external-links.ts) ; toujours
+ * calé à droite de la carte. Rien sans URL.
  * Même survol que les liens d'action des titres de section : filet sauge au repos, trait
  * tracé de gauche à droite au survol, icône qui glisse dans le sens de la flèche.
  */
@@ -20,11 +21,11 @@ const list = t(getLang(Astro.currentLocale)).partenaires.list;
 
 {
   partner.url && (
-    <a class="partner-link" href={partner.url} target="_blank" rel="noopener">
+    <a class="partner-link" href={partner.url}>
       <span class="partner-link__label">{list.website}</span>
       <span class="visually-hidden">
         {' '}
-        {fill(list.websiteOf, { name: partner.name })} {list.newTab}
+        {fill(list.websiteOf, { name: partner.name })}
       </span>
       <ExternalLink class="partner-link__icon" size={14} />
     </a>

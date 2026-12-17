@@ -244,9 +244,8 @@ const breadcrumb = [{ label: dict.ui.breadcrumbHome, href: localeUrl(lang) }];
               RESEARCH_PARTNERS.map((partner) => (
                 <li>
                   {partner.url ? (
-                    <a class="partner partner--link" href={partner.url} target="_blank" rel="noopener">
+                    <a class="partner partner--link" href={partner.url}>
                       {partner.name}
-                      <span class="visually-hidden"> {page.models.newTab}</span>
                       <ExternalLink class="partner__icon" size={14} />
                     </a>
                   ) : (

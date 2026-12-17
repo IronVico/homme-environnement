@@ -54,6 +54,7 @@ const en: Dictionary = {
     shareEmail: 'Share by email',
     shareCopy: 'Copy link',
     shareCopied: 'Link copied',
+    newTab: '(new tab)',
     newsletterPending: 'Thank you. Sign-ups open very soon: your address has not been saved yet.',
   },
 
@@ -393,7 +394,6 @@ const en: Dictionary = {
       titleStrong: 'The people',
       titleLight: 'behind {name}',
       partners: 'Site partners',
-      newTab: '(new tab)',
     },
     cta: {
       titleStrong: 'Supporting {name}',
@@ -621,7 +621,6 @@ const en: Dictionary = {
     },
     partners: {
       title: 'Project partners',
-      newTab: '(new tab)',
     },
     others: {
       titleStrong: 'Related',
@@ -769,7 +768,6 @@ const en: Dictionary = {
         'This is the purpose of the Ambalakalanoro pilot programme in western Madagascar, which we run with a growing number of scientific partners.',
       ],
       partners: 'Our research partners',
-      newTab: '(new tab)',
       allPartners: 'All our partners and funders',
     },
     cta: {
@@ -821,7 +819,6 @@ const en: Dictionary = {
       countMany: '{count} partners',
       sitesLabel: 'Location:',
       website: 'Website',
-      newTab: '(new tab)',
       websiteOf: 'of {name}',
       join: {
         title: 'And you?',

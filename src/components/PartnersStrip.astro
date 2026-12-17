@@ -13,7 +13,7 @@ import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
 import { pagePath } from '../data/navigation';
 import { getPartner } from '../data/partenaires';
-import { getLang, t } from '../i18n';
+import { getLang } from '../i18n';
 
 // Bandeau seulement : le Muséum en version texte (recadrée de son logo), illisible à 52px avec l'emblème
 // (recette de l'ONG). Les cartes de la page Partenaires gardent le logo complet.
@@ -29,7 +29,6 @@ interface Props {
 const { title, link } = Astro.props;
 const lang = getLang(Astro.currentLocale);
 const partnersPage = pagePath(lang, 'partenaires');
-const newTab = t(lang).partenaires.list.newTab;
 
 // Sélection affichée sur l'accueil (identifiants de src/content/partenaires.json, partenaires avec logo).
 const FEATURED = [
@@ -85,13 +84,11 @@ const tooltipAlign = (i: number) => (i % COLUMNS === 0 ? 'start' : i % COLUMNS =
               <a
                 class:list={['partners__link', { 'partners__link--emblem': p.emblem }]}
                 href={p.url ?? `${partnersPage}#${p.id}`}
-                target={p.url ? '_blank' : undefined}
-                rel={p.url ? 'noopener' : undefined}
                 data-tooltip={p.name}
                 data-tooltip-align={tooltipAlign(i)}
                 tabindex={p.dup ? -1 : undefined}
               >
-                {!p.dup && <span class="visually-hidden">{p.url ? `${p.name} ${newTab}` : p.name}</span>}
+                {!p.dup && <span class="visually-hidden">{p.name}</span>}
                 <Image class="partners__img" src={p.logo} alt="" height={p.emblem ? 80 : 56} densities={[1, 2]} />
                 <span
                   class="partners__mark"

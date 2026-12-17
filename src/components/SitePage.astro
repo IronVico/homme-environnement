@@ -505,10 +505,9 @@ const breadcrumb = [
                 {data.partners.map((partner) => (
                   <li>
                     {partner.url ? (
-                      <a class="partner partner--link" href={partner.url} rel="noopener" target="_blank">
+                      <a class="partner partner--link" href={partner.url}>
                         {partner.name}
                         <ExternalLink class="partner__icon" size={14} />
-                        <span class="visually-hidden"> {page.people.newTab}</span>
                       </a>
                     ) : (
                       <span class="partner">{partner.name}</span>

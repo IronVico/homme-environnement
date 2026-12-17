@@ -51,6 +51,8 @@ const fr = {
     shareEmail: 'Partager par email',
     shareCopy: 'Copier le lien',
     shareCopied: 'Lien copié',
+    /** Ajouté au nom de tout lien vers un autre site (src/lib/external-links.ts). */
+    newTab: '(nouvel onglet)',
     newsletterPending: "Merci. Les inscriptions ouvriront très bientôt : votre adresse n'a pas encore été enregistrée.",
   },
 
@@ -417,8 +419,6 @@ const fr = {
       /** {name} : nom du site. */
       titleLight: 'vivre {name}',
       partners: 'Partenaires du site',
-      /** Lu par les lecteurs d'écran après le nom d'un partenaire avec lien. */
-      newTab: '(nouvel onglet)',
     },
     /** Carte d'appel par défaut (site sans champ `cta`). */
     cta: {
@@ -668,8 +668,6 @@ const fr = {
     },
     partners: {
       title: 'Partenaires du projet',
-      /** Lu par les lecteurs d'écran après le nom d'un partenaire avec lien. */
-      newTab: '(nouvel onglet)',
     },
     others: {
       titleStrong: 'Projets',
@@ -1153,7 +1151,6 @@ const fr = {
         "C'est le sens du programme pilote d'Ambalakalanoro, dans l'ouest de Madagascar, que nous portons avec un nombre croissant de partenaires scientifiques.",
       ],
       partners: 'Nos partenaires de recherche',
-      newTab: '(nouvel onglet)',
       allPartners: 'Tous nos partenaires et bailleurs',
     },
     cta: {
@@ -1204,8 +1201,6 @@ const fr = {
       countMany: '{count} partenaires',
       sitesLabel: 'Site concerné :',
       website: 'Site web',
-      /** Lu par les lecteurs d'écran après « Site web ». */
-      newTab: '(nouvel onglet)',
       /** {name} : nom du partenaire, lu par les lecteurs d'écran. */
       websiteOf: 'de {name}',
       join: {
