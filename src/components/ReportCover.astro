@@ -69,6 +69,8 @@ const { featured } = t(lang).rapports;
   .cover {
     display: block;
     width: 100%;
+    /* La hauteur suit le ratio, pas l'attribut height de la vraie couverture (<img>). */
+    height: auto;
     aspect-ratio: 7 / 5;
     border-radius: 6px;
     background: var(--blanc);
