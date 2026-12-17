@@ -525,9 +525,9 @@ collections:
         widget: select
         options:
           - { label: Conservation, value: conservation }
-          - { label: Reboisement, value: reboisement }
-          - { label: Santé, value: sante }
+          - { label: Restauration, value: restauration }
           - { label: Filières durables, value: filieres }
+          - { label: Santé, value: sante }
           - { label: Éducation, value: education }
       - name: countries
         label: Pays

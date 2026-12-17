@@ -63,10 +63,8 @@ const fr = {
     footer: [
       { title: "L'ONG", links: ['Notre approche', 'Notre histoire', 'Équipe', 'Partenaires et bailleurs'] },
       { title: 'Nos sites', links: ['Madagascar', 'Burkina Faso'] },
-      {
-        title: 'Nos projets',
-        links: ['Conservation', 'Restauration', 'Santé', 'Plantes aromatiques', 'Tous les projets'],
-      },
+      // Liens : les thèmes de projets (projets.themes) puis « Tous les projets », voir navigation.ts.
+      { title: 'Nos projets', links: [] },
       { title: "S'engager", links: ['Particuliers', 'Stages et volontariat', 'Entreprises'] },
       { title: 'Ressources', links: ['Rapports et études', 'Galerie photos', 'Contact'] },
     ],
@@ -391,9 +389,9 @@ const fr = {
       titleLight: 'plusieurs sites',
       text: 'Nos méthodes sont nées à Vohimana. Les communautés de nos autres sites les ont adaptées à leur territoire, à Madagascar comme au Burkina Faso.',
       label: 'Nos projets en chiffres',
-      projects: 'projets.',
-      multiSite: 'menés sur au moins deux sites.',
-      shared: 'modèles partagés entre Madagascar et le Burkina Faso.',
+      projects: 'projets',
+      multiSite: 'menés sur au moins deux sites',
+      shared: 'modèles partagés entre Madagascar et le Burkina Faso',
     },
     list: {
       titleStrong: 'Tous nos projets',
@@ -1683,7 +1681,7 @@ const fr = {
     home: "Retour à l'accueil",
     linksTitle: 'Pages utiles',
     links: {
-      projets: { title: 'Nos projets', text: 'Conservation, reboisement, santé, plantes aromatiques : nos actions sur le terrain.' },
+      projets: { title: 'Nos projets', text: 'Conservation, restauration, filières durables, santé, éducation : nos actions sur le terrain.' },
       don: { title: 'Faire un don', text: 'Soutenir les communautés et la forêt à Madagascar et au Burkina Faso.' },
       contact: { title: 'Contact', text: 'Une question, un lien cassé à signaler ? Écrivez-nous.' },
     },

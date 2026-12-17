@@ -1,7 +1,7 @@
 import { localeUrl, t, type Lang } from '../i18n';
 import { CONTACT_FORM_ANCHOR, CONTACT_SUBJECT_PARAM, type ContactSubject } from '../lib/contact';
 import { COORDONNEES } from './coordonnees';
-import type { COUNTRIES } from './projets';
+import { PROJECT_THEMES, type COUNTRIES } from './projets';
 
 type Country = (typeof COUNTRIES)[number];
 
@@ -130,18 +130,15 @@ export function ongPath(lang: Lang, section: keyof typeof ONG_ANCHORS): string {
   return `${pagePath(lang, 'ong')}#${ONG_ANCHORS[section]}`;
 }
 
+/** Colonne « Nos projets » du footer (et sous-menu du header). */
+const PROJECTS_COLUMN = 2;
+
 const MAIN_HREFS = [PAGES.ong, '#', PAGES.projets, HOME_ENGAGE, '#', PAGES.contact];
 const FOOTER_HREFS = [
   [`${PAGES.ong}#${ONG_ANCHORS.approach}`, `${PAGES.ong}#${ONG_ANCHORS.history}`, PAGES.equipe, PAGES.partenaires],
   [PAGES.madagascar, PAGES.burkina],
-  // « Plantes aromatiques » : thème Filières durables (ylang-ylang), en attendant d'aligner le libellé.
-  [
-    projectsByTheme('conservation'),
-    projectsByTheme('restauration'),
-    projectsByTheme('sante'),
-    projectsByTheme('filieres'),
-    PAGES.projets,
-  ],
+  // Une entrée par thème de projet (PROJECT_THEMES, même ordre que les filtres), puis « Tous les projets ».
+  [...PROJECT_THEMES.map(projectsByTheme), PAGES.projets],
   [PAGES.particuliers, PAGES.stages, PAGES.entreprises],
   [PAGES.rapports, PAGES.galerie, PAGES.contact],
 ];
@@ -155,7 +152,7 @@ const LEGAL_HREFS = [PAGES.mentionsLegales, PAGES.confidentialite];
 const SUBMENUS: Partial<Record<MainSection, { column: number; count?: number }>> = {
   ong: { column: 0 },
   sites: { column: 1 },
-  projets: { column: 2 },
+  projets: { column: PROJECTS_COLUMN },
   engager: { column: 3 },
   ressources: { column: 4, count: 2 },
 };
@@ -182,10 +179,19 @@ export function getMainNav(lang: Lang): MainNavLink[] {
   });
 }
 
+/**
+ * Libellés de la colonne « Nos projets » : ceux des filtres de la page (projets.themes et
+ * « Tous les projets »), pour que menu, footer et filtres ne divergent jamais.
+ */
+function projectsColumnLabels(lang: Lang): string[] {
+  const { themes, list } = t(lang).projets;
+  return [...PROJECT_THEMES.map((theme) => themes[theme]), list.allThemes];
+}
+
 export function getFooterNav(lang: Lang): NavColumn[] {
   return t(lang).nav.footer.map((column, i) => ({
     title: column.title,
-    links: zip(lang, column.links, FOOTER_HREFS[i] ?? []),
+    links: zip(lang, i === PROJECTS_COLUMN ? projectsColumnLabels(lang) : column.links, FOOTER_HREFS[i] ?? []),
   }));
 }
 
