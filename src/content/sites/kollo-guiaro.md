@@ -12,7 +12,7 @@ fiche: false
 summary: "Trois villages de la commune de Guiaro, dans le corridor des éléphants entre Kaboré Tambi et Nazinga."
 species: []
 # Position du repère sur la carte du Burkina Faso, en % de sa largeur (x) et de sa hauteur (y).
-# TODO ONG : position indicative au centre-sud (province du Nahouri, au sud-est de Ouagadougou), à confirmer.
+# Centre-sud : commune de Guiaro, province du Nahouri, au sud-est de Ouagadougou.
 mapPosition: { x: 53.5, y: 68.5 }
 order: 1
 ---

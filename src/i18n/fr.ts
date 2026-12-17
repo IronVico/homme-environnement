@@ -267,7 +267,6 @@ const fr = {
         north: 'N',
         /** Pays voisins, dans l'ordre des positions de BurkinaMap. */
         neighbours: ['Mali', 'Niger', 'Ghana', "Côte d'Ivoire", 'Togo', 'Bénin'],
-        note: 'Position indicative, à confirmer.',
       },
     },
     cta: {
