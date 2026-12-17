@@ -32,7 +32,12 @@ where:
   - { site: fohisokina, text: "Pisciculture et apiculture." }
   - { site: kollo-guiaro, text: "Torem : 21 ruches tenues par 7 apicultrices. Kollo : petit élevage de poules." }
 partners:
-  - { name: Ga Mo Wigna (Burkina Faso) }
+  - fondation-lea-nature
+  - technicoflor
+  - as-he
+  - humy
+  - pure-trade
+  - ga-mo-wigna
 related: [produits-savane, agroforesterie, lacs-zones-humides]
 ---
 

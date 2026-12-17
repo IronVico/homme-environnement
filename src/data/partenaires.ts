@@ -19,7 +19,14 @@ export interface Partner {
   /** Identifiant stable (ancres de la page, logos, liste des partenaires de recherche de la page L'ONG). */
   id: string;
   name: string;
+  /** Nom en anglais, quand le nom français ne se lit pas tel quel en anglais (« Administration forestière malgache »). */
+  nameEn?: string;
   type: PartnerType;
+  /**
+   * Affiché sur la page Partenaires (/ong/partenaires). `false` : partenaire cité seulement sur
+   * les fiches Projet, par exemple en attendant sa description et son logo.
+   */
+  listed: boolean;
   /** Description en une ou deux phrases. Absente : non fournie par l'ONG, la ligne n'est pas affichée. */
   role?: Record<Lang, string>;
   /** Sites concernés (clé = nom du fichier dans src/content/sites). */
@@ -63,7 +70,9 @@ const schema = z.object({
       z.object({
         id: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'identifiant en minuscules, chiffres et tirets'),
         name: text,
+        nameEn: optionalText,
         type: z.enum(PARTNER_TYPES),
+        listed: z.boolean().default(true),
         role: optionalLocalized,
         sites: optionalList(text),
         countries: optionalList(z.enum(COUNTRIES)),
@@ -140,6 +149,11 @@ export function partnerMonogram(partner: Partner): string {
   const first = words[0] ?? name;
   const last = words.length > 1 ? words[words.length - 1]! : '';
   return (first.charAt(0) + last.charAt(0)).toLocaleUpperCase('fr');
+}
+
+/** Nom du partenaire dans la langue de la page. */
+export function partnerName(partner: Partner, lang: Lang): string {
+  return lang === 'en' && partner.nameEn ? partner.nameEn : partner.name;
 }
 
 /** Partenaire par identifiant ; erreur au build si l'identifiant n'existe pas. */

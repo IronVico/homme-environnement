@@ -32,8 +32,14 @@ where:
   - { site: ambalakalanoro, text: "Anacardiers autour de Besatra." }
   - { site: kollo-guiaro, text: "Koro : jardin de moringa. Kollo : jardin maraîcher à relancer." }
 partners:
+  - atelier-des-ors
+  - fondation-lea-nature
+  - bourrelier-group
+  - technicoflor
+  - as-he
   - humy
-  - { name: Ga Mo Wigna (Burkina Faso) }
+  - pure-trade
+  - ga-mo-wigna
 related: [apiculture-elevage, reboisement, gestion-communautaire]
 ---
 

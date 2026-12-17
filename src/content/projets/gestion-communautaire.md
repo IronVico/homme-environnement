@@ -32,9 +32,11 @@ where:
   - { site: ambohidravy, text: "Contrat de gestion avec l'administration forestière ; site inscrit parmi les zones à classer." }
 # TODO ONG : accord de chacun des partenaires à confirmer.
 partners:
-  - rainforest-trust
-  - { name: Impact Madagascar }
-  - { name: "Administration forestière malgache (à confirmer)" }
+  - pure-trade
+  - bourrelier-group
+  - histoires-de-parfums
+  - humy
+  - administration-forestiere
 related: [surveillance-forestiere, suivi-scientifique, corridors-ecologiques]
 ---
 

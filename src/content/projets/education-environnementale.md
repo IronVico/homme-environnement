@@ -33,9 +33,14 @@ where:
   - { site: ambalakalanoro, text: "École de Besatra (2022)." }
   - { site: kollo-guiaro, text: "Sortie « à la rencontre des éléphants » à Nazinga (2025), formations des groupements de femmes." }
 partners:
+  - efficite
+  - technicoflor
+  - as-he
+  - humy
+  - pure-trade
   - maison-familiale-rurale
-  - { name: Ga Mo Wigna }
-  - { name: AEFE }
+  - ga-mo-wigna
+  - aefe
 related: [plantes-medicinales, suivi-scientifique, corridors-ecologiques]
 ---
 

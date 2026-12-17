@@ -18,10 +18,6 @@ where:
   - { text: "Agreement with the Tangalamena (elders) since 2009, 315 ha under a conservation agreement since 2022, a protected area project with Impact Madagascar." }
   - { text: "The VOI Fomisame leads the protection of the sanctuary." }
   - { text: "Management contract with the forestry administration; the site is listed among the areas to be protected." }
-partners:
-  - ~
-  - ~
-  - { name: "Malagasy forestry administration (to be confirmed)" }
 ---
 
 Protection only lasts if the people who live next to the forest want it. On our sites, local people have organised themselves into village associations (VOI) or reached agreements with their elders.

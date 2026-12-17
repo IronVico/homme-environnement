@@ -38,7 +38,7 @@ import Waypoints from '@lucide/astro/icons/waypoints';
 import { Picture } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import { donatePath, fieldPath, pagePath, projectPath, sitePath } from '../data/navigation';
-import { PARTNERS } from '../data/partenaires';
+import { PARTNERS, partnerName } from '../data/partenaires';
 import type { PROJECT_DETAIL_ICONS } from '../data/projets';
 import { getLang, localeUrl, t } from '../i18n';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -175,12 +175,12 @@ const figures = data.figures ?? [
   { icon: 'calendar' as const, value: missing, text: page.defaultFigures.start },
 ];
 
-// Partenaires : un identifiant de src/content/partenaires.json, ou un nom (et un lien) propre au projet.
-const partners = (data.partners ?? []).map((partner) => {
-  if (typeof partner !== 'string') return partner;
-  const known = PARTNERS.find((candidate) => candidate.id === partner);
-  if (!known) throw new Error(`Projet ${project.id} : partenaire « ${partner} » absent de src/content/partenaires.json (rubrique « Partenaires » du backoffice)`);
-  return { name: known.name, url: known.url };
+// Partenaires : identifiants de src/content/partenaires.json (rubrique « Partenaires » du
+// backoffice), d'où viennent le nom et le lien.
+const partners = (data.partners ?? []).map((id) => {
+  const known = PARTNERS.find((candidate) => candidate.id === id);
+  if (!known) throw new Error(`Projet ${project.id} : partenaire « ${id} » absent de src/content/partenaires.json (rubrique « Partenaires » du backoffice)`);
+  return { name: partnerName(known, lang), url: known.url };
 });
 
 // Projets liés (`related`), sinon les trois suivants dans l'ordre de la page « Nos projets ».

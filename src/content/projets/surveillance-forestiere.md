@@ -31,6 +31,10 @@ where:
   - { site: ambalakalanoro, text: "Deux gardes pour la forêt intacte et la zone restaurée." }
   - { site: fohisokina, text: "Surveillance et pare-feux contre les feux de brousse." }
   - { site: ambohidravy, text: "Patrouilleurs communautaires face aux coupes de bois précieux." }
+partners:
+  - pure-trade
+  - bourrelier-group
+  - humy
 related: [gestion-communautaire, reboisement, suivi-scientifique]
 ---
 

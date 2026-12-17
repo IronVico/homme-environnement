@@ -33,7 +33,9 @@ where:
   - { site: fohisokina, text: "17 ha reboisés par le VOI Fomisame." }
   - { site: ambohidravy, text: "4 ha restaurés." }
 # Pas de partenaires à annoncer (ONG, décembre 2026).
-partners: []
+partners:
+  - humy
+  - pure-trade
 related: [corridors-ecologiques, lacs-zones-humides, surveillance-forestiere]
 ---
 

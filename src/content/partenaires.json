@@ -577,6 +577,43 @@
       ],
       "url": "https://www.impactmadagascar.org/",
       "logo": "/src/assets/logos/partenaires/impact-madagascar.webp"
+    },
+    {
+      "name": "Histoires de Parfums",
+      "id": "histoires-de-parfums",
+      "type": "entreprises",
+      "listed": false
+    },
+    {
+      "name": "Administration forestière malgache",
+      "nameEn": "Malagasy forestry administration",
+      "id": "administration-forestiere",
+      "type": "institutions",
+      "listed": false
+    },
+    {
+      "name": "Serena Capital",
+      "id": "serena-capital",
+      "type": "entreprises",
+      "listed": false
+    },
+    {
+      "name": "Aroma Forest",
+      "id": "aroma-forest",
+      "type": "entreprises",
+      "listed": false
+    },
+    {
+      "name": "AS HE",
+      "id": "as-he",
+      "type": "associations",
+      "listed": false
+    },
+    {
+      "name": "EffiCité",
+      "id": "efficite",
+      "type": "entreprises",
+      "listed": false
     }
   ]
 }

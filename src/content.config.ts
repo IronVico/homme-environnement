@@ -304,13 +304,12 @@ const projets = defineCollection({
       /** Projets liés, en bas de fiche (sinon, les trois suivants dans l'ordre de la page). */
       related: z.array(reference('projets')).optional(),
       /**
-       * Partenaires du projet : identifiant d'un partenaire de src/content/partenaires.json (nom et
-       * lien en viennent), ou partenaire absent de cette liste ({ name, url }).
+       * Partenaires du projet : identifiants de src/content/partenaires.json (nom et lien en
+       * viennent), choisis dans le backoffice sur la fiche Projet. Un partenaire qui n'a pas sa
+       * place sur la page Partenaires y est ajouté avec « Sur la page Partenaires » décoché.
        * Absent : « [à fournir] » ; liste vide (`[]`) : pas de bloc partenaires.
        */
-      partners: z
-        .array(z.union([z.string(), z.object({ name: z.string(), url: z.url().optional() })]))
-        .optional(),
+      partners: z.array(z.string()).optional(),
       /** Bandeau de don final (sinon, texte générique du gabarit). */
       cta: z
         .object({

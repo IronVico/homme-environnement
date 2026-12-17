@@ -32,7 +32,9 @@ where:
   - { site: ambalakalanoro, text: "Station d'accueil en projet." }
 heroLink: { label: Séjourner à Vohimana, site: vohimana }
 # Pas de partenaires (ONG, décembre 2026).
-partners: []
+partners:
+  - humy
+  - pure-trade
 related: [suivi-scientifique, artisanat, surveillance-forestiere]
 ---
 

@@ -32,7 +32,13 @@ where:
   - { site: fohisokina, text: "Suivi des grenouilles arlequin avec le Dr Devin Edmonds." }
   - { site: ambohidravy, text: "Projet de station permanente de conservation et de recherche." }
   - { site: ambalakalanoro, text: "Inventaires de la faune et des plantes médicinales." }
-partners: [mnhn, universite-mahajanga, cnarp]
+partners:
+  - mnhn
+  - cameleon-center
+  - univet-nature
+  - humy
+  - universite-mahajanga
+  - cnarp
 related: [plantes-medicinales, lacs-zones-humides, gestion-communautaire]
 ---
 
