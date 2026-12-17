@@ -1,18 +1,17 @@
 import fr from './fr';
+import { donTexts, homeMeta, homeTexts } from '../data/textes-pages';
 import type { Dictionary } from './index';
 
 /**
  * English texts (served under /en/).
- * Interface labels are translated; the home page content is still a copy of the
- * French text, to be translated and validated by the NGO before launch.
+ * Interface labels are translated. The texts of the home and donation pages are in
+ * src/content/accueil.json and don.json (back office), read by src/data/textes-pages.ts.
  */
 const en: Dictionary = {
   meta: {
     siteName: 'Man & the Environment',
-    homeTitle: 'Man & the Environment | NGO in Madagascar and Burkina Faso',
-    // TODO traduction : description à valider par l'ONG.
-    homeDescription:
-      'Founded in 1993, Man & the Environment shows in Madagascar and Burkina Faso that fighting poverty and preserving biodiversity can go hand in hand.',
+    // Home page title and description for search engines: src/content/accueil.json.
+    ...homeMeta('en'),
     skipLink: 'Skip to content',
   },
 
@@ -72,14 +71,8 @@ const en: Dictionary = {
 
   // TODO traduction : contenu de la home encore en partie en français (copie de fr.ts) ;
   // les textes revus par l'ONG en décembre 2026 sont traduits ci-dessous, à relire par l'ONG.
-  home: {
-    ...structuredClone(fr.home),
-    hero: {
-      ...fr.home.hero,
-      titleStrong: 'Solutions',
-      titleLight: 'lie within the living world',
-      lead: 'Since 1993, Man & the Environment has protected biodiversity where it is under threat, by supporting the communities around it.',
-    },
+  // Home page texts: src/content/accueil.json (back office, « Textes des pages »).
+  home: homeTexts('en', {
     statIllustrations: [
       '30 lines, one for each year in the field',
       '5 dots in a circle, one for each site',
@@ -87,74 +80,8 @@ const en: Dictionary = {
       'Growing bars for the number of trees planted',
       'Two figures, for the people supported',
     ],
-    approach: {
-      ...fr.home.approach,
-      titleStrong: 'Our approach:',
-      titleLight: 'nature, development and people, together',
-      pillars: [
-        {
-          title: 'Protecting biodiversity',
-          text: 'We protect exceptionally rich biodiversity areas, where our action makes a difference: lemurs, frogs, birds and plants found nowhere else.',
-          imageAlt: fr.home.approach.pillars[0]!.imageAlt,
-        },
-        {
-          title: 'Sustaining the local economy',
-          text: "When you earn a living from a tree's fruit, you make sure it is not cut down. Essential oils, shea, honey, crafts: our supply chains support families and ensure these ecosystems survive.",
-          imageAlt: fr.home.approach.pillars[1]!.imageAlt,
-        },
-        {
-          title: 'Empowering communities',
-          text: 'We train and support local stakeholders so that they can ensure lasting protection.',
-          imageAlt: fr.home.approach.pillars[2]!.imageAlt,
-        },
-      ],
-    },
-    actions: {
-      ...fr.home.actions,
-      title: 'Where we work',
-      madagascar: {
-        name: 'Madagascar',
-        description: '{count} sites protected by local communities, exceptionally rich in endemic species.',
-      },
-      burkina: {
-        ...fr.home.actions.burkina,
-        title: 'Burkina Faso',
-        text: 'Three villages, Kollo, Torem and Koro, along the corridor used by elephants between Kaboré Tambi and Nazinga.',
-      },
-      supported: {
-        ...fr.home.actions.supported,
-        title: 'Supported projects',
-        text: 'Nicaragua, Cameroon, Kenya, Senegal, Cambodia…',
-      },
-    },
-    engage: {
-      ...fr.home.engage,
-      eyebrow: 'Get involved',
-      cards: [
-        {
-          title: 'You are an individual',
-          text: 'Support field projects directly, as a one-off or every month.',
-          cta: 'Donate',
-        },
-        {
-          title: 'You are a company',
-          text: 'Fund the protection of an ecosystem and of the supply chains that sustain this balance, with monitored results. Reforestation, CO₂ and conservation: go beyond reducing your impact.',
-          cta: 'Act with us',
-        },
-        {
-          title: 'You want to come to the field',
-          text: 'Ecotourism, internships, volunteering and research missions: take a hands-on part in our conservation programmes.',
-          cta: 'Contact us',
-        },
-      ],
-    },
-    partners: { ...fr.home.partners, link: 'See all our partners' },
-    newsletter: {
-      titleStrong: 'News from the field,',
-      titleLight: 'a few times a year',
-      text: 'Project monitoring and results, volunteer departures, protected species, partner visits…',
-    },
-  },
+    actionsLink: fr.home.actions.link,
+  }),
 
   // TODO traduction : page Madagascar traduite, à relire par l'ONG.
   madagascar: {
@@ -849,12 +776,16 @@ const en: Dictionary = {
     },
   },
 
-  // TODO traduction : page « Faire un don » encore en français (copie de fr.ts), sauf le bandeau
-  // des chiffres au-dessus du formulaire, dont les textes viennent de chiffres-accueil.json.
-  don: {
-    ...structuredClone(fr.don),
-    recent: { ...fr.don.recent, factsLabel: "L'Homme & l'Environnement in figures" },
-  },
+  // « Faire un don » page texts: src/content/don.json (back office, « Textes des pages »). An empty
+  // English text shows the French one. TODO traduction : textes anglais à saisir par l'ONG.
+  // The provisional notes below stay in French until the figures are known (src/data/don.ts).
+  don: donTexts('en', {
+    impactTodo: fr.don.impact.todo,
+    spendingPlaceholder: fr.don.spending.placeholder,
+    spendingNote: fr.don.spending.note,
+    campaignProgress: fr.don.further.campaign.progress,
+    campaignProgressTodo: fr.don.further.campaign.progressTodo,
+  }),
 
   // TODO traduction : page « Mentions légales » encore en français (copie de fr.ts).
   mentionsLegales: structuredClone(fr.mentionsLegales),

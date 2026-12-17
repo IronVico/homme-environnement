@@ -1,0 +1,206 @@
+{
+  "hero": {
+    "eyebrow": {
+      "fr": "ONG · Madagascar · Burkina Faso · depuis 1993"
+    },
+    "titleStrong": {
+      "fr": "Les solutions",
+      "en": "Solutions"
+    },
+    "titleLight": {
+      "fr": "se trouvent au sein du vivant",
+      "en": "lie within the living world"
+    },
+    "lead": {
+      "fr": "Depuis 1993, L'Homme & l'Environnement protège la biodiversité là où elle est menacée, en soutenant les communautés qui l'entourent.",
+      "en": "Since 1993, Man & the Environment has protected biodiversity where it is under threat, by supporting the communities around it."
+    },
+    "secondaryCta": {
+      "fr": "Découvrir nos actions"
+    },
+    "imageAlt": {
+      "fr": "Une artisane tresse des fibres végétales devant sa maison, Vohimana"
+    }
+  },
+  "approach": {
+    "titleStrong": {
+      "fr": "Notre approche :",
+      "en": "Our approach:"
+    },
+    "titleLight": {
+      "fr": "la nature, le développement et l'humain, ensemble",
+      "en": "nature, development and people, together"
+    },
+    "link": {
+      "fr": "Lire notre philosophie"
+    },
+    "biodiversity": {
+      "title": {
+        "fr": "Protéger la biodiversité",
+        "en": "Protecting biodiversity"
+      },
+      "text": {
+        "fr": "Nous protégeons des zones de biodiversité d'une richesse exceptionnelle, là où notre action fait la différence : lémuriens, grenouilles, oiseaux et plantes qu'on ne trouve nulle part ailleurs.",
+        "en": "We protect exceptionally rich biodiversity areas, where our action makes a difference: lemurs, frogs, birds and plants found nowhere else."
+      },
+      "imageAlt": {
+        "fr": "Souimanga se nourrissant sur une fleur rouge, Vohimana"
+      }
+    },
+    "economy": {
+      "title": {
+        "fr": "Faire vivre l'économie locale",
+        "en": "Sustaining the local economy"
+      },
+      "text": {
+        "fr": "Quand on gagne sa vie grâce aux fruits d'un arbre, on s'assure qu'il ne sera pas coupé. Huiles essentielles, karité, miel, artisanat : nos filières font vivre les familles et assurent la survie de ces écosystèmes.",
+        "en": "When you earn a living from a tree's fruit, you make sure it is not cut down. Essential oils, shea, honey, crafts: our supply chains support families and ensure these ecosystems survive."
+      },
+      "imageAlt": {
+        "fr": "Deux femmes dansent lors d'une fête de village, Ambohidravy"
+      }
+    },
+    "communities": {
+      "title": {
+        "fr": "Rendre les communautés autonomes",
+        "en": "Empowering communities"
+      },
+      "text": {
+        "fr": "Nous formons et accompagnons les acteurs locaux, pour qu'ils puissent assurer une protection durable.",
+        "en": "We train and support local stakeholders so that they can ensure lasting protection."
+      },
+      "imageAlt": {
+        "fr": "Des élèves travaillent dans une salle de classe en bois, Vohimana"
+      }
+    }
+  },
+  "actions": {
+    "title": {
+      "fr": "Où nous agissons",
+      "en": "Where we work"
+    },
+    "madagascar": {
+      "name": {
+        "fr": "Madagascar",
+        "en": "Madagascar"
+      },
+      "description": {
+        "fr": "{count} sites protégés par les communautés locales, d'une richesse exceptionnelle en espèces endémiques.",
+        "en": "{count} sites protected by local communities, exceptionally rich in endemic species."
+      }
+    },
+    "burkina": {
+      "title": {
+        "fr": "Burkina Faso",
+        "en": "Burkina Faso"
+      },
+      "text": {
+        "fr": "Trois villages, Kollo, Torem et Koro, situés le long du corridor emprunté par les éléphants entre Kaboré Tambi et Nazinga.",
+        "en": "Three villages, Kollo, Torem and Koro, along the corridor used by elephants between Kaboré Tambi and Nazinga."
+      },
+      "imageAlt": {
+        "fr": "Un troupeau d'éléphants traverse une piste de terre rouge, Burkina Faso"
+      }
+    },
+    "supported": {
+      "title": {
+        "fr": "Projets soutenus",
+        "en": "Supported projects"
+      },
+      "text": {
+        "fr": "Nicaragua, Cameroun, Kenya, Sénégal, Cambodge…",
+        "en": "Nicaragua, Cameroon, Kenya, Senegal, Cambodia…"
+      },
+      "imageAlt": {
+        "fr": "Oiseau dans un palmier chargé de fruits, Nicaragua"
+      }
+    }
+  },
+  "engage": {
+    "eyebrow": {
+      "fr": "S'engager",
+      "en": "Get involved"
+    },
+    "titleStrong": {
+      "fr": "Chacun peut agir,"
+    },
+    "titleLight": {
+      "fr": "à sa mesure"
+    },
+    "individuals": {
+      "title": {
+        "fr": "Vous êtes un particulier",
+        "en": "You are an individual"
+      },
+      "text": {
+        "fr": "Soutenez directement les projets de terrain, ponctuellement ou chaque mois.",
+        "en": "Support field projects directly, as a one-off or every month."
+      },
+      "cta": {
+        "fr": "Faire un don",
+        "en": "Donate"
+      }
+    },
+    "companies": {
+      "title": {
+        "fr": "Vous êtes une entreprise",
+        "en": "You are a company"
+      },
+      "text": {
+        "fr": "Financez la protection d'un écosystème et des filières qui font vivre cet équilibre, avec des résultats suivis. Reboisement, CO₂ et préservation : allez au-delà de la réduction de votre impact.",
+        "en": "Fund the protection of an ecosystem and of the supply chains that sustain this balance, with monitored results. Reforestation, CO₂ and conservation: go beyond reducing your impact."
+      },
+      "cta": {
+        "fr": "Agir avec nous",
+        "en": "Act with us"
+      }
+    },
+    "field": {
+      "title": {
+        "fr": "Vous voulez venir sur le terrain",
+        "en": "You want to come to the field"
+      },
+      "text": {
+        "fr": "Écotourisme, stage, volontariat et missions de recherche : participez concrètement à nos programmes de conservation.",
+        "en": "Ecotourism, internships, volunteering and research missions: take a hands-on part in our conservation programmes."
+      },
+      "cta": {
+        "fr": "Contactez-nous",
+        "en": "Contact us"
+      }
+    }
+  },
+  "partners": {
+    "title": {
+      "fr": "Ils nous font confiance"
+    },
+    "link": {
+      "fr": "Voir tous nos partenaires",
+      "en": "See all our partners"
+    }
+  },
+  "newsletter": {
+    "titleStrong": {
+      "fr": "Des nouvelles du terrain,",
+      "en": "News from the field,"
+    },
+    "titleLight": {
+      "fr": "quelques fois par an",
+      "en": "a few times a year"
+    },
+    "text": {
+      "fr": "Suivi & résultats de projets, départs de volontariat, espèces protégées, visites de partenaires…",
+      "en": "Project monitoring and results, volunteer departures, protected species, partner visits…"
+    }
+  },
+  "seo": {
+    "title": {
+      "fr": "L'Homme & l'Environnement | ONG à Madagascar et au Burkina Faso",
+      "en": "Man & the Environment | NGO in Madagascar and Burkina Faso"
+    },
+    "description": {
+      "fr": "ONG fondée en 1993, L'Homme & l'Environnement montre à Madagascar et au Burkina Faso que lutter contre la pauvreté et préserver la biodiversité peuvent aller de pair.",
+      "en": "Founded in 1993, Man & the Environment shows in Madagascar and Burkina Faso that fighting poverty and preserving biodiversity can go hand in hand."
+    }
+  }
+}

@@ -17,9 +17,11 @@
 # Liens HelloAsso (dons, adhésion, boutique) : src/content/helloasso.json, lu par src/data/don.ts.
 # Rapports et études (page Rapports, PDF des fiches de site) : src/content/rapports.json, lu par
 # src/data/rapports.ts.
-# Ce qui est encore en TypeScript (src/data/*.ts, src/i18n/*.ts : chiffres des sites, textes de
-# l'accueil et de l'ONG) n'est pas éditable ici : voir le plan de conversion dans la PR du
-# backoffice (issue #60).
+# Textes de l'accueil et de la page Don : src/content/accueil.json et don.json, lus par
+# src/data/textes-pages.ts.
+# Ce qui est encore en TypeScript (src/data/*.ts, src/i18n/*.ts : chiffres des sites, textes des
+# autres pages) n'est pas éditable ici : voir le plan de conversion dans la PR du backoffice
+# (issue #60).
 
 backend:
   name: github
@@ -1214,3 +1216,270 @@ collections:
             required: false
             hint: "Page HelloAsso de l'ONG, qui liste tous ses formulaires : `https://www.helloasso.com/associations/association-l-homme-et-l-environnement`. Sert de repli pour chaque lien laissé vide."
             pattern: ['^https://\S+$', "L'adresse doit commencer par https://."]
+
+  # =============================================================================================
+  # Textes des pages (issue #86) : textes de l'accueil et de la page « Faire un don », en
+  # français et en anglais : src/content/accueil.json et don.json, lus et vérifiés au build par
+  # src/data/textes-pages.ts, qui les remet dans les dictionnaires (src/i18n, clés home, don, meta).
+  # Chaque texte est un objet { fr, en } ; un anglais vide prend le texte français (et
+  # inversement) : un champ vide ne casse pas la page. La mise en page, les liens, les photos,
+  # les montants et les chiffres restent dans le code.
+  # =============================================================================================
+  - name: textes
+    label: Textes des pages
+    description: >-
+      Textes de la page d'accueil et de la page « Faire un don », en français et en anglais, dans
+      l'ordre de la page. Seuls les textes changent : la mise en page, les photos et les liens
+      restent les mêmes. Un texte anglais laissé vide affiche le texte français sur la page
+      anglaise.
+    format: json
+    files:
+      # -------------------------------------------------------------------------------------------
+      - name: accueil
+        label: Page d'accueil
+        file: src/content/accueil.json
+        description: >-
+          Les chiffres clés (bande verte sous l'en-tête) se changent dans « Chiffres de l'accueil »,
+          les partenaires affichés dans « Partenaires ».
+        fields:
+          - name: hero
+            label: En-tête (grande photo)
+            widget: object
+            collapsed: true
+            hint: "Le titre a un début en gras et une suite en léger : « Les solutions » + « se trouvent au sein du vivant »."
+            fields:
+              - name: eyebrow
+                label: Sur-titre (petit texte au-dessus du titre)
+                widget: object
+                fields: &frEnCourt
+                  - { name: fr, label: En français, widget: string }
+                  - { name: en, label: En anglais, widget: string, required: false, hint: "Vide : le texte français s'affiche sur la page anglaise." }
+              - { name: titleStrong, label: Titre (début en gras), widget: object, fields: *frEnCourt }
+              - { name: titleLight, label: Titre (suite en léger), widget: object, fields: *frEnCourt }
+              - name: lead
+                label: Texte sous le titre
+                widget: object
+                fields: &frEnLong
+                  - { name: fr, label: En français, widget: text }
+                  - { name: en, label: En anglais, widget: text, required: false, hint: "Vide : le texte français s'affiche sur la page anglaise." }
+              - { name: secondaryCta, label: "Bouton vers les projets (« Découvrir nos actions »)", widget: object, fields: *frEnCourt }
+              - &photoAlt { name: imageAlt, label: Description de la photo, widget: object, hint: "Lue par les lecteurs d'écran aux personnes qui ne voient pas la photo : ce qu'on y voit, en une phrase, et le lieu.", fields: *frEnCourt }
+          - name: approach
+            label: Notre approche (trois cartes avec photo)
+            widget: object
+            collapsed: true
+            fields:
+              - { name: titleStrong, label: Titre (début en gras), widget: object, fields: *frEnCourt }
+              - { name: titleLight, label: Titre (suite en léger), widget: object, fields: *frEnCourt }
+              - { name: link, label: "Lien vers la page L'ONG (« Lire notre philosophie »)", widget: object, fields: *frEnCourt }
+              - name: biodiversity
+                label: "1re carte : biodiversité (photo du souimanga)"
+                widget: object
+                collapsed: true
+                fields: &carteAvecPhoto
+                  - { name: title, label: Titre, widget: object, fields: *frEnCourt }
+                  - { name: text, label: Texte, widget: object, fields: *frEnLong }
+                  - *photoAlt
+              - { name: economy, label: "2e carte : économie locale (photo de la fête)", widget: object, collapsed: true, fields: *carteAvecPhoto }
+              - { name: communities, label: "3e carte : communautés (photo de la classe)", widget: object, collapsed: true, fields: *carteAvecPhoto }
+          - name: actions
+            label: Où nous agissons (cartes des pays)
+            widget: object
+            collapsed: true
+            fields:
+              - { name: title, label: Titre, widget: object, fields: *frEnCourt }
+              - name: madagascar
+                label: Grande carte Madagascar
+                widget: object
+                collapsed: true
+                hint: "Les noms des sites sous le texte viennent des fiches des sites."
+                fields:
+                  - { name: name, label: Titre, widget: object, fields: *frEnCourt }
+                  - { name: description, label: Texte, widget: object, hint: "Gardez `{count}` : il est remplacé par le nombre de sites (« 5 »), réglé dans « Chiffres de l'accueil ».", fields: *frEnLong }
+              - { name: burkina, label: Carte Burkina Faso, widget: object, collapsed: true, fields: *carteAvecPhoto }
+              - { name: supported, label: Carte Projets soutenus, widget: object, collapsed: true, fields: *carteAvecPhoto }
+          - name: engage
+            label: S'engager (trois cartes)
+            widget: object
+            collapsed: true
+            fields:
+              - { name: eyebrow, label: Sur-titre, widget: object, fields: *frEnCourt }
+              - { name: titleStrong, label: Titre (début en gras), widget: object, fields: *frEnCourt }
+              - { name: titleLight, label: Titre (suite en léger), widget: object, fields: *frEnCourt }
+              - name: individuals
+                label: "1re carte : particuliers (mène à la page Faire un don)"
+                widget: object
+                collapsed: true
+                fields: &carteBouton
+                  - { name: title, label: Titre, widget: object, fields: *frEnCourt }
+                  - { name: text, label: Texte, widget: object, fields: *frEnLong }
+                  - { name: cta, label: Texte du lien, widget: object, fields: *frEnCourt }
+              - { name: companies, label: "2e carte : entreprises (mène à la page Entreprises)", widget: object, collapsed: true, fields: *carteBouton }
+              - { name: field, label: "3e carte : venir sur le terrain (mène à la page Contact)", widget: object, collapsed: true, fields: *carteBouton }
+          - name: partners
+            label: Bande des partenaires
+            widget: object
+            collapsed: true
+            fields:
+              - { name: title, label: Titre, widget: object, fields: *frEnCourt }
+              - { name: link, label: Lien vers la page Partenaires, widget: object, fields: *frEnCourt }
+          - name: newsletter
+            label: Lettre d'information (bas de page)
+            widget: object
+            collapsed: true
+            fields:
+              - { name: titleStrong, label: Titre (début en gras), widget: object, fields: *frEnCourt }
+              - { name: titleLight, label: Titre (suite en léger), widget: object, fields: *frEnCourt }
+              - { name: text, label: Texte, widget: object, fields: *frEnLong }
+          - name: seo
+            label: Résultats de recherche (Google)
+            widget: object
+            collapsed: true
+            hint: "Invisibles sur la page : titre de l'onglet du navigateur et texte affiché par Google sous le lien."
+            fields:
+              - { name: title, label: "Titre (60 signes environ)", widget: object, fields: *frEnCourt }
+              - { name: description, label: "Description (150 signes environ)", widget: object, fields: *frEnLong }
+
+      # -------------------------------------------------------------------------------------------
+      - name: don
+        label: Page Faire un don
+        file: src/content/don.json
+        description: >-
+          Les montants proposés, les parts des dépenses et l'avancement de la campagne se changent
+          dans le code (demandez à Victor) ; les liens HelloAsso dans « Liens HelloAsso ».
+        fields:
+          - name: hero
+            label: En-tête (grande photo)
+            widget: object
+            collapsed: true
+            fields:
+              - { name: eyebrow, label: Sur-titre (petit texte au-dessus du titre), widget: object, fields: *frEnCourt }
+              - { name: titleStrong, label: Titre (début en gras), widget: object, fields: *frEnCourt }
+              - { name: titleLight, label: Titre (suite en léger), widget: object, fields: *frEnCourt }
+              - { name: lead, label: Texte sous le titre, widget: object, fields: *frEnLong }
+              - *photoAlt
+          - name: recent
+            label: Bandeau au-dessus du formulaire
+            widget: object
+            collapsed: true
+            hint: "Pour l'instant, le bandeau montre les chiffres clés de l'accueil. Les derniers dons s'afficheront quand HelloAsso sera branché."
+            fields:
+              - { name: label, label: "Nom du bandeau des derniers dons (invisible, lu par les lecteurs d'écran)", widget: object, fields: *frEnCourt }
+              - { name: text, label: Phrase d'un don, widget: object, hint: "Gardez `{amount}` (montant), `{name}` (prénom) et `{city}` (ville) : ils sont remplacés pour chaque don.", fields: *frEnCourt }
+              - { name: factsLabel, label: "Nom du bandeau des chiffres clés (invisible, lu par les lecteurs d'écran)", widget: object, fields: *frEnCourt }
+          - name: form
+            label: Formulaire de don
+            widget: object
+            collapsed: true
+            hint: "Les mots entre accolades sont remplacés par la page : gardez-les tels quels, à la place qui convient dans la phrase."
+            fields:
+              - { name: label, label: "Nom du formulaire (invisible, lu par les lecteurs d'écran)", widget: object, fields: *frEnCourt }
+              - { name: title, label: Titre, widget: object, fields: *frEnCourt }
+              - { name: secure, label: "Mention à côté du titre (« Paiement sécurisé »)", widget: object, fields: *frEnCourt }
+              - { name: frequencyLabel, label: "Nom du choix de fréquence (invisible, lu par les lecteurs d'écran)", widget: object, fields: *frEnCourt }
+              - { name: once, label: "Bouton « Une fois »", widget: object, fields: *frEnCourt }
+              - { name: monthly, label: "Bouton « Chaque mois »", widget: object, fields: *frEnCourt }
+              - { name: amountLabel, label: "Nom du choix du montant (invisible, lu par les lecteurs d'écran)", widget: object, fields: *frEnCourt }
+              - { name: perMonth, label: "Après un montant mensuel (« 20 € par mois »)", widget: object, hint: "Sans espace au début : la page l'ajoute.", fields: *frEnCourt }
+              - { name: impactLead, label: "Début de l'équivalence sous les montants", widget: object, hint: "Gardez `{amount}` : le montant choisi.", fields: *frEnCourt }
+              - { name: customLabel, label: "Nom du champ de montant libre (invisible, lu par les lecteurs d'écran)", widget: object, fields: *frEnCourt }
+              - { name: customPlaceholder, label: "Texte grisé dans le champ de montant libre", widget: object, fields: *frEnCourt }
+              - { name: customError, label: Message d'erreur du montant libre, widget: object, hint: "Gardez `{min}` : le montant minimum.", fields: *frEnLong }
+              - { name: taxTitle, label: "Réduction d'impôt (en gras)", widget: object, hint: "Gardez `{net}` (coût après réduction) et `{rate}` (taux, « 66 % »).", fields: *frEnCourt }
+              - { name: taxText, label: "Réduction d'impôt (précision)", widget: object, fields: *frEnLong }
+              - { name: submit, label: Bouton pour donner, widget: object, hint: "Gardez `{amount}` : le montant choisi.", fields: *frEnCourt }
+              - { name: footnote, label: Mention sous le bouton, widget: object, fields: *frEnCourt }
+          - name: impact
+            label: Ce que permet votre don (quatre cartes, une par montant)
+            widget: object
+            collapsed: true
+            fields:
+              - { name: titleStrong, label: Titre (début en gras), widget: object, fields: *frEnCourt }
+              - { name: titleLight, label: Titre (suite en léger), widget: object, fields: *frEnCourt }
+              - { name: text, label: Texte sous le titre, widget: object, fields: *frEnLong }
+              - name: reforestation
+                label: "1re carte, plus petit montant (photo des plants)"
+                widget: object
+                collapsed: true
+                fields: &carteImpact
+                  - { name: theme, label: "Thème (à côté du montant)", widget: object, fields: *frEnCourt }
+                  - { name: title, label: Titre, widget: object, fields: *frEnCourt }
+                  - { name: text, label: Texte, widget: object, fields: *frEnLong }
+                  - *photoAlt
+              - { name: patrol, label: "2e carte (photo de l'indri)", widget: object, collapsed: true, fields: *carteImpact }
+              - { name: supplyChain, label: "3e carte (photo de l'ylang-ylang)", widget: object, collapsed: true, fields: *carteImpact }
+              - { name: education, label: "4e carte, plus gros montant (photo de la classe)", widget: object, collapsed: true, fields: *carteImpact }
+          - name: spending
+            label: Où va votre argent
+            widget: object
+            collapsed: true
+            fields:
+              - { name: titleStrong, label: Titre (début en gras), widget: object, fields: *frEnCourt }
+              - { name: titleLight, label: Titre (suite en léger), widget: object, fields: *frEnCourt }
+              - { name: text, label: Texte sous le titre, widget: object, fields: *frEnLong }
+              - { name: field, label: "1re barre (la plus longue)", widget: object, fields: *frEnCourt }
+              - { name: training, label: 2e barre, widget: object, fields: *frEnCourt }
+              - { name: operating, label: 3e barre, widget: object, fields: *frEnCourt }
+              - { name: reports, label: Lien vers les rapports, widget: object, fields: *frEnCourt }
+          - name: further
+            label: Deux façons d'aller plus loin (adhésion et campagne)
+            widget: object
+            collapsed: true
+            fields:
+              - { name: titleStrong, label: Titre (début en gras), widget: object, fields: *frEnCourt }
+              - { name: titleLight, label: Titre (suite en léger), widget: object, fields: *frEnCourt }
+              - name: member
+                label: Carte Devenir membre
+                widget: object
+                collapsed: true
+                fields:
+                  - { name: eyebrow, label: Sur-titre, widget: object, fields: *frEnCourt }
+                  - { name: title, label: Titre, widget: object, fields: *frEnCourt }
+                  - { name: text, label: Texte, widget: object, fields: *frEnLong }
+                  - { name: cta, label: Bouton, widget: object, fields: *frEnCourt }
+              - name: campaign
+                label: Carte Campagne
+                widget: object
+                collapsed: true
+                fields:
+                  - { name: badge, label: "Étiquette (« Campagne en cours »)", widget: object, fields: *frEnCourt }
+                  - { name: title, label: Titre, widget: object, fields: *frEnCourt }
+                  - *photoAlt
+                  - { name: progressLabel, label: "Nom de la barre d'avancement (invisible, lu par les lecteurs d'écran)", widget: object, fields: *frEnCourt }
+                  - { name: cta, label: Lien vers la collecte, widget: object, fields: *frEnCourt }
+                  - { name: share, label: "Nom des boutons de partage (lu par les lecteurs d'écran, et en infobulle)", widget: object, fields: *frEnCourt }
+                  - { name: shareText, label: Message proposé au partage, widget: object, hint: "Le lien de la page est ajouté à la suite.", fields: *frEnLong }
+          - name: other
+            label: Aider autrement (trois cartes)
+            widget: object
+            collapsed: true
+            fields:
+              - { name: titleStrong, label: Titre (début en gras), widget: object, fields: *frEnCourt }
+              - { name: titleLight, label: Titre (suite en léger), widget: object, fields: *frEnCourt }
+              - { name: shop, label: "1re carte : boutique", widget: object, collapsed: true, fields: *carteBouton }
+              - { name: civicService, label: "2e carte : service civique (mène à la page Stages et volontariat)", widget: object, collapsed: true, fields: *carteBouton }
+              - { name: company, label: "3e carte : entreprises (mène à la page Entreprises)", widget: object, collapsed: true, fields: *carteBouton }
+          - name: faq
+            label: Questions fréquentes
+            widget: object
+            collapsed: true
+            fields:
+              - { name: titleStrong, label: Titre (début en gras), widget: object, fields: *frEnCourt }
+              - { name: titleLight, label: Titre (suite en léger), widget: object, fields: *frEnCourt }
+              - name: items
+                label: Questions
+                label_singular: Question
+                widget: list
+                collapsed: true
+                summary: "{{question.fr}}"
+                hint: "Dans l'ordre d'affichage : faites glisser une question pour la déplacer."
+                fields:
+                  - { name: question, label: Question, widget: object, fields: *frEnCourt }
+                  - { name: answer, label: Réponse, widget: object, fields: *frEnLong }
+          - name: seo
+            label: Titre de la page et résultats de recherche (Google)
+            widget: object
+            collapsed: true
+            fields:
+              - { name: title, label: "Titre de la page", widget: object, hint: "Titre de l'onglet du navigateur et dernier mot du fil d'Ariane (« Accueil › S'engager › Faire un don »).", fields: *frEnCourt }
+              - { name: description, label: "Description (150 signes environ)", widget: object, hint: "Invisible sur la page : texte affiché par Google sous le lien.", fields: *frEnLong }

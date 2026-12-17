@@ -91,6 +91,9 @@ src/
   content/equipe.json, partenaires.json, chiffres-accueil.json
                       team, partners and home key figures (FR + EN), edited in the back office
   content/helloasso.json  HelloAsso links (donation, membership, shop, campaign), edited in the back office
+  content/accueil.json, don.json
+                      texts of the home and donation pages (FR + EN), edited in the back office,
+                      read by data/textes-pages.ts into the i18n dictionaries
   data/chiffres.ts    figures for Madagascar and each site (a single place to edit)
   scripts/stats.ts    key figures animation
   styles/
@@ -174,7 +177,7 @@ Rules to follow for every new page (WCAG 2.2 AA, light and dark modes, checks be
 - **Newsletter**: emailing tool not chosen yet. The form ([`NewsletterForm.astro`](src/components/NewsletterForm.astro)) has accessible markup but submission is blocked on the client; once the tool is chosen, fill in the `action` and remove the `preventDefault`.
 - **Contact form** (`/contact` page): see the next section.
 - **English translation** of the home page (see "Languages").
-- **Content**: sites, projects, the NGO's contact details (addresses, email, phone, social networks: [`src/content/coordonnees.json`](src/content/coordonnees.json), read by [`src/data/coordonnees.ts`](src/data/coordonnees.ts)), its HelloAsso links (donation form, membership, shop, campaign: [`src/content/helloasso.json`](src/content/helloasso.json), read by [`src/data/don.ts`](src/data/don.ts); an empty link falls back to the association's HelloAsso page) and the documents of the Reports page (PDF in `public/documents/`, list in [`src/content/rapports.json`](src/content/rapports.json), read by [`src/data/rapports.ts`](src/data/rapports.ts)) are editable in the back office (`/admin`, see "Back office"); the rest is still in `src/data/*.ts` and `src/i18n/*.ts`.
+- **Content**: sites, projects, the NGO's contact details (addresses, email, phone, social networks: [`src/content/coordonnees.json`](src/content/coordonnees.json), read by [`src/data/coordonnees.ts`](src/data/coordonnees.ts)), its HelloAsso links (donation form, membership, shop, campaign: [`src/content/helloasso.json`](src/content/helloasso.json), read by [`src/data/don.ts`](src/data/don.ts); an empty link falls back to the association's HelloAsso page) and the documents of the Reports page (PDF in `public/documents/`, list in [`src/content/rapports.json`](src/content/rapports.json), read by [`src/data/rapports.ts`](src/data/rapports.ts)) and the texts of the home and donation pages ([`src/content/accueil.json`](src/content/accueil.json) and [`don.json`](src/content/don.json), read by [`src/data/textes-pages.ts`](src/data/textes-pages.ts), which fills the `home`, `don` and `meta` keys of the dictionaries; an empty English text falls back to French) are editable in the back office (`/admin`, see "Back office"); the rest is still in `src/data/*.ts` and `src/i18n/*.ts`.
 - **Inner pages**: all links point to `#`.
 
 ## Contact form

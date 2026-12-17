@@ -7,6 +7,7 @@
  */
 import type { ImageMetadata } from 'astro';
 import { z } from 'astro/zod';
+import type { Lang } from '../i18n';
 
 /** `''`, `null` et `{}` → absent. */
 function blankToUndefined(value: unknown): unknown {
@@ -59,4 +60,50 @@ export function resolveImage(
   const image = images[key];
   if (!image) throw new Error(`Image « ${path} » introuvable (${context}).`);
   return image;
+}
+
+/**
+ * Texte d'une page en français et en anglais (src/content/accueil.json, don.json). Une langue
+ * laissée vide (ou absente) prend le texte de l'autre : anglais vide → texte français. Les deux
+ * vides → texte vide, sans arrêter le build. Le texte est gardé tel quel (espaces compris).
+ */
+export const pageText = z
+  .preprocess(
+    (value) => (value == null || value === '' ? {} : value),
+    z.object({ fr: z.string().nullish(), en: z.string().nullish() }),
+  )
+  .transform(({ fr, en }) => {
+    const frText = fr?.trim() ? fr : undefined;
+    const enText = en?.trim() ? en : undefined;
+    return { fr: frText ?? enText ?? '', en: enText ?? frText ?? '' };
+  });
+
+/** Bloc de textes d'une page : absent = tous ses textes vides. */
+export function textBlock<T extends z.ZodRawShape>(shape: T) {
+  return z.preprocess((value) => (value == null || value === '' ? {} : value), z.object(shape));
+}
+
+/** Arbre de textes FR/EN réduit à une langue : chaque `{ fr, en }` devient une chaîne. */
+export type InLang<T> = T extends { fr: string; en: string }
+  ? string
+  : T extends readonly (infer U)[]
+    ? InLang<U>[]
+    : T extends object
+      ? { [K in keyof T]: InLang<T[K]> }
+      : T;
+
+function isPageText(value: unknown): value is { fr: string; en: string } {
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) return false;
+  const keys = Object.keys(value);
+  return keys.length === 2 && typeof (value as { fr?: unknown }).fr === 'string' && typeof (value as { en?: unknown }).en === 'string';
+}
+
+/** Garde la langue `lang` de chaque texte d'un arbre lu avec `pageText`. */
+export function inLang<T>(tree: T, lang: Lang): InLang<T> {
+  if (isPageText(tree)) return tree[lang] as InLang<T>;
+  if (Array.isArray(tree)) return tree.map((item) => inLang(item, lang)) as InLang<T>;
+  if (typeof tree === 'object' && tree !== null) {
+    return Object.fromEntries(Object.entries(tree).map(([key, value]) => [key, inLang(value, lang)])) as InLang<T>;
+  }
+  return tree as InLang<T>;
 }
