@@ -1412,9 +1412,10 @@ const fr = {
       title: 'Éditeur du site',
       intro: "Ce site est édité par l'association L'Homme & l'Environnement.",
       legalForm: 'Forme juridique',
-      legalFormValue: 'Association loi 1901',
+      // Association d'Alsace-Moselle (droit local) : tribunal judiciaire du registre pas encore donné par l'ONG.
+      legalFormValue: 'Association de droit local inscrite au registre des associations',
       headOffice: 'Siège social',
-      rna: 'Numéro RNA',
+      siren: 'Numéro SIREN',
       siret: 'Numéro SIRET',
       director: 'Directeur de la publication',
       phone: 'Téléphone',
@@ -1472,7 +1473,7 @@ const fr = {
     controller: {
       title: 'Qui est responsable',
       // Phrase coupée autour de l'adresse du siège.
-      text: "Le responsable du traitement de vos données est l'association L'Homme & l'Environnement, association loi 1901, dont le siège est situé ",
+      text: "Le responsable du traitement de vos données est l'association L'Homme & l'Environnement, association de droit local inscrite au registre des associations, dont le siège est situé ",
       addressMissing: '[adresse à fournir]',
       questions: 'Pour toute question sur vos données : ',
     },
