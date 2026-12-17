@@ -1,22 +1,24 @@
 {
   "hero": {
     "eyebrow": {
-      "fr": "ONG · Madagascar · Burkina Faso · depuis 1993"
+      "fr": "ONG · Madagascar · Burkina Faso · depuis 1993",
+      "en": "NGO · Madagascar · Burkina Faso · since 1993"
     },
     "titleStrong": {
       "fr": "Les solutions",
-      "en": "Solutions"
+      "en": "The solutions"
     },
     "titleLight": {
       "fr": "se trouvent au sein du vivant",
-      "en": "lie within the living world"
+      "en": "exist within the living world"
     },
     "lead": {
       "fr": "Depuis 1993, L'Homme & l'Environnement protège la biodiversité là où elle est menacée, en soutenant les communautés qui l'entourent.",
-      "en": "Since 1993, Man & the Environment has protected biodiversity where it is under threat, by supporting the communities around it."
+      "en": "Since 1993, L'Homme & l'Environnement protects biodiversity where it is endangered by supporting local surrounding communities."
     },
     "secondaryCta": {
-      "fr": "Découvrir nos actions"
+      "fr": "Découvrir nos actions",
+      "en": "Explore our initiatives"
     },
     "imageAlt": {
       "fr": "Une artisane tresse des fibres végétales devant sa maison, Vohimana"
@@ -29,10 +31,11 @@
     },
     "titleLight": {
       "fr": "la nature, le développement et l'humain, ensemble",
-      "en": "nature, development and people, together"
+      "en": "nature, development and people, all working together"
     },
     "link": {
-      "fr": "Lire notre philosophie"
+      "fr": "Lire notre philosophie",
+      "en": "Our philosophy"
     },
     "biodiversity": {
       "title": {
@@ -41,7 +44,7 @@
       },
       "text": {
         "fr": "Nous protégeons des zones de biodiversité d'une richesse exceptionnelle, là où notre action fait la différence : lémuriens, grenouilles, oiseaux et plantes qu'on ne trouve nulle part ailleurs.",
-        "en": "We protect exceptionally rich biodiversity areas, where our action makes a difference: lemurs, frogs, birds and plants found nowhere else."
+        "en": "We protect areas of outstanding biodiversity, where our actions make a difference: lemurs, frogs, birds and plants found nowhere else."
       },
       "imageAlt": {
         "fr": "Souimanga se nourrissant sur une fleur rouge, Vohimana"
@@ -50,11 +53,11 @@
     "economy": {
       "title": {
         "fr": "Faire vivre l'économie locale",
-        "en": "Sustaining the local economy"
+        "en": "Supporting the local economy"
       },
       "text": {
-        "fr": "Quand on gagne sa vie grâce aux fruits d'un arbre, on s'assure qu'il ne sera pas coupé. Huiles essentielles, karité, miel, artisanat : nos filières font vivre les familles et assurent la survie de ces écosystèmes.",
-        "en": "When you earn a living from a tree's fruit, you make sure it is not cut down. Essential oils, shea, honey, crafts: our supply chains support families and ensure these ecosystems survive."
+        "fr": "Quand on gagne sa vie grâce aux fruits d'un arbre, on s'assure qu'il ne sera pas coupé. Huiles essentielles, karité, miel, artisanat : les filières que nous soutenons font vivre les familles et assurent la survie de ces écosystèmes.",
+        "en": "When you earn a living from the fruit of a tree, you make sure it isn't cut down. Essential oils, shea butter, honey, handicrafts: the value chains we support provide a source of income for families and secure the existence of these ecosystems."
       },
       "imageAlt": {
         "fr": "Deux femmes dansent lors d'une fête de village, Ambohidravy"
@@ -66,8 +69,8 @@
         "en": "Empowering communities"
       },
       "text": {
-        "fr": "Nous formons et accompagnons les acteurs locaux, pour qu'ils puissent assurer une protection durable.",
-        "en": "We train and support local stakeholders so that they can ensure lasting protection."
+        "fr": "Nous formons et accompagnons les acteurs locaux, pour qu'ils puissent assurer la durabilité de leur environnement.",
+        "en": "We train and support local communities so that they can ensure the sustainability of their environment."
       },
       "imageAlt": {
         "fr": "Des élèves travaillent dans une salle de classe en bois, Vohimana"
@@ -77,7 +80,7 @@
   "actions": {
     "title": {
       "fr": "Où nous agissons",
-      "en": "Where we work"
+      "en": "Where?"
     },
     "madagascar": {
       "name": {
@@ -122,10 +125,12 @@
       "en": "Get involved"
     },
     "titleStrong": {
-      "fr": "Chacun peut agir,"
+      "fr": "Chacun peut agir,",
+      "en": "Everyone can"
     },
     "titleLight": {
-      "fr": "à sa mesure"
+      "fr": "à sa mesure",
+      "en": "do their part"
     },
     "individuals": {
       "title": {
@@ -134,7 +139,7 @@
       },
       "text": {
         "fr": "Soutenez directement les projets de terrain, ponctuellement ou chaque mois.",
-        "en": "Support field projects directly, as a one-off or every month."
+        "en": "Support projects on the ground directly, either as a one-off donation or on a monthly basis."
       },
       "cta": {
         "fr": "Faire un don",
@@ -148,21 +153,21 @@
       },
       "text": {
         "fr": "Financez la protection d'un écosystème et des filières qui font vivre cet équilibre, avec des résultats suivis. Reboisement, CO₂ et préservation : allez au-delà de la réduction de votre impact.",
-        "en": "Fund the protection of an ecosystem and of the supply chains that sustain this balance, with monitored results. Reforestation, CO₂ and conservation: go beyond reducing your impact."
+        "en": "Invest in the protection of an ecosystem and the value chains that support this balance, with measurable results. Reforestation, CO₂ and conservation: go beyond simply reducing your impact."
       },
       "cta": {
         "fr": "Agir avec nous",
-        "en": "Act with us"
+        "en": "Join us"
       }
     },
     "field": {
       "title": {
-        "fr": "Vous voulez venir sur le terrain",
-        "en": "You want to come to the field"
+        "fr": "Vous souhaitez venir sur le terrain",
+        "en": "Would you like to get out into the field?"
       },
       "text": {
         "fr": "Écotourisme, stage, volontariat et missions de recherche : participez concrètement à nos programmes de conservation.",
-        "en": "Ecotourism, internships, volunteering and research missions: take a hands-on part in our conservation programmes."
+        "en": "Ecotourism, volunteering and research missions: get involved in our conservation programmes."
       },
       "cta": {
         "fr": "Contactez-nous",
@@ -172,7 +177,8 @@
   },
   "partners": {
     "title": {
-      "fr": "Ils nous font confiance"
+      "fr": "Ils nous font confiance",
+      "en": "Our partners trust us"
     },
     "link": {
       "fr": "Voir tous nos partenaires",
