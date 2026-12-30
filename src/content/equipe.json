@@ -11,39 +11,6 @@
     },
     "photo": "/src/assets/photos/equipe/olivier-behra.webp"
   },
-  "titles": {
-    "france": {
-      "titleStrong": {
-        "fr": "L'équipe exécutive",
-        "en": "Executive team"
-      },
-      "titleLight": {
-        "fr": "en France",
-        "en": "in France"
-      }
-    },
-    "madagascar": {
-      "titleStrong": {
-        "fr": "L'équipe exécutive",
-        "en": "Executive team"
-      },
-      "titleLight": {
-        "fr": "à Madagascar",
-        "en": "in Madagascar"
-      }
-    },
-    "experts": {
-      "titleStrong": {
-        "fr": "Strategic",
-        "en": "Strategic"
-      },
-      "titleLight": {
-        "fr": "board",
-        "en": "board"
-      },
-      "frInEnglish": true
-    }
-  },
   "france": [
     {
       "name": "Laurent Bignolas",
@@ -217,7 +184,7 @@
       },
       "description": {
         "fr": "Cofondatrice et présidente d'Alara Group, elle apporte son expérience de l'innovation dans le secteur de la santé.",
-        "en": "As co-founder and president of Alara Group, Fanny Carbillet has built her career in the healthcare sector, drawing on her background in innovation management, IT strategy, dosimetry, and nuclear physics. As an active member of the Ligne Verte Terre de Paix association, she met the team from Man & The Environment and Vohimana’s chief traditional healer at the Indigenous Peoples’ Forum in Strasbourg in 2025."
+        "en": "As co-founder and chair of Alara Group, she brings her experience of innovation in the healthcare sector."
       },
       "photo": "/src/assets/photos/equipe/images-1.webp"
     },
@@ -281,5 +248,38 @@
       },
       "photo": "/src/assets/photos/equipe/laura-betancourt-2026-12-10-10-34-08.webp"
     }
-  ]
+  ],
+  "titles": {
+    "experts": {
+      "frInEnglish": true,
+      "titleLight": {
+        "en": "board",
+        "fr": "board"
+      },
+      "titleStrong": {
+        "en": "Strategic",
+        "fr": "Strategic"
+      }
+    },
+    "france": {
+      "titleLight": {
+        "en": "in France",
+        "fr": "en France"
+      },
+      "titleStrong": {
+        "en": "Executive team",
+        "fr": "L'équipe exécutive"
+      }
+    },
+    "madagascar": {
+      "titleLight": {
+        "en": "in Madagascar",
+        "fr": "à Madagascar"
+      },
+      "titleStrong": {
+        "en": "Executive team",
+        "fr": "L'équipe exécutive"
+      }
+    }
+  }
 }
